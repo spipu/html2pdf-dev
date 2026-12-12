@@ -18,7 +18,7 @@ for PHP_SCRIPT in $(ls ./*.php);
 do
     PDF_FILE=`echo "$PHP_SCRIPT" | sed "s/\.php/\.pdf/g" | sed "s/\.\//\.\.\/\.\.\/results\/$PHP_VERSION\//g"`
     echo "Example $PHP_SCRIPT => $PDF_FILE"
-    php $PHP_SCRIPT > $PDF_FILE
+    php -d auto_prepend_file=/var/www/html2pdf-dev/scripts/conf/seed.php $PHP_SCRIPT > $PDF_FILE
 
     if ! head -c 8 "$PDF_FILE" | grep -q '^%PDF-1\.7'; then
         echo " => ERROR - the result file is not a PDF"

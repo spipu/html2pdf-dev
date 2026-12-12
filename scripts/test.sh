@@ -22,7 +22,7 @@ fi
 echo "====[PHP $PHP_VERSION]========================"
 
 # lxd-remove fails when the container does not exist
-if lxc info html2pdf-dev > /dev/null 2>&1; then
+if sudo lxc info html2pdf-dev > /dev/null 2>&1; then
   lxd-remove
 fi
 lxd-deploy
