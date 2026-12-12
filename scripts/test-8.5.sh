@@ -2,4 +2,4 @@
 
 cd "$( dirname "${BASH_SOURCE[0]}" )"
 
-./test.sh "7.4"
+./test.sh "8.5"

@@ -21,7 +21,10 @@ fi
 
 echo "====[PHP $PHP_VERSION]========================"
 
-lxd-remove
+# lxd-remove fails when the container does not exist
+if lxc info html2pdf-dev > /dev/null 2>&1; then
+  lxd-remove
+fi
 lxd-deploy
 
 ssh root@html2pdf-dev.lxd     /var/www/html2pdf-dev/scripts/include/provision.sh "$PHP_VERSION"

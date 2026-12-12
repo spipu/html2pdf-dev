@@ -57,10 +57,6 @@ apt-get -qq -y install \
     php${PHP_VERSION}-zip \
     > /dev/null
 
-if (( $(echo "8.0 $PHP_VERSION" | awk '{print ($1 > $2)}') )); then
-  apt-get -qq -y install php${PHP_VERSION}-json > /dev/null
-fi
-
 HOUR=$(date +%H:%M:%S)
 echo "[${HOUR}]===[PROVISION][APACHE]==="
 apt-get -qq -y install apache2 libapache2-mod-php${PHP_VERSION} > /dev/null
@@ -84,11 +80,7 @@ systemctl restart apache2
 HOUR=$(date +%H:%M:%S)
 echo "[${HOUR}]===[PROVISION][COMPOSER]==="
 
-COMPOSER_URL="https://getcomposer.org/download/latest-stable/composer.phar"
-if (( $(echo "7.2 $PHP_VERSION" | awk '{print ($1 > $2)}') )); then
-  COMPOSER_URL="https://getcomposer.org/download/latest-2.2.x/composer.phar"
-fi
-wget -q "$COMPOSER_URL"
+wget -q "https://getcomposer.org/download/latest-stable/composer.phar"
 mv ./composer.phar /usr/local/bin/composer
 chmod +x /usr/local/bin/composer
 
