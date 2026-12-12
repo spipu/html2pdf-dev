@@ -1,6 +1,7 @@
 /.idea
 /html2pdf
 /results
+/results-stable
 /.claude
 /.report
 /.tmp.claude
