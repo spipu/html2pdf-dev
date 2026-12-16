@@ -26,13 +26,25 @@ When a change of the PDF is wanted, take the PHP 8.3 PDF as the new reference:
 ./scripts/update-signatures.sh   # copies results/8.3/ into results-stable/ and computes the signatures
 ```
 
+## Compare two versions of the library
+
+Before and after a refactoring, compare more than 100 small documents between a git version of the library and its current code,
+in the container of the last test:
+
+```bash
+./scripts/compare.sh HEAD   # the changes of html2pdf/ that are not committed
+```
+
+See [scripts/comparison/README.md](scripts/comparison/README.md).
+
 ## Structure
 
 ```
-html2pdf/         clone of spipu/html2pdf (ignored by git)
-results/          generated PDF, one folder per PHP version (ignored by git)
-results-stable/   reference PDF (ignored by git)
-scripts/          LXD definition, provisioning, install, test and signature scripts
+html2pdf/             clone of spipu/html2pdf (ignored by git)
+results/              generated PDF, one folder per PHP version (ignored by git)
+results-stable/       reference PDF (ignored by git)
+results-comparison/   PDF of the last comparison (ignored by git)
+scripts/              LXD definition, provisioning, install, test, signature and comparison scripts
 ```
 
 ## License
