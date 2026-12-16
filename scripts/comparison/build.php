@@ -2,10 +2,13 @@
 
 // Generate the PDF of all the comparison cases with a version of the library.
 // Usage: php build.php <library folder> <output folder>
-// A case is a HTML content, or an array with "html", and the optional "before" and "after" functions to call on the Html2Pdf object.
+// See README.md for the format of the cases.
 // When a case raises an error, its message is saved in a .txt file instead of the PDF: it is compared too.
 
 [, $library, $output] = $argv;
+
+// same timezone as the container, for the dates of the PDF
+date_default_timezone_set('Europe/Paris');
 
 // TCPDF displays a deprecation in its constructor, and some cases are wrong HTML on purpose
 error_reporting(0);
@@ -15,10 +18,6 @@ require $library.'/vendor/autoload.php';
 foreach (glob(__DIR__.'/cases/*.php') as $file) {
     $cases = (static fn () => require $file)();
     foreach ($cases as $name => $case) {
-        if (!is_array($case)) {
-            $case = ['html' => $case];
-        }
-
         $target = $output.'/'.basename($file, '.php').'-'.$name;
 
         // same values as the examples: the same PDF at each generation

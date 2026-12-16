@@ -3,20 +3,116 @@
 require dirname(__DIR__).'/fixtures.php';
 
 return [
-    'borders-and-rotations' => '<page><div style="border:solid 1mm red;padding:3mm;margin:2mm 4mm;background:#EEE;border-radius:3mm;width:80mm">a<div style="text-align:right;border:dotted 1px blue">b</div></div><div style="rotate:90;border:solid 1px red;width:60mm;height:20mm;vertical-align:middle;text-align:center">rot90</div><div style="rotate:180;width:40mm">rot180</div><div style="rotate:270;width:40mm;height:15mm">rot270</div></page>',
-    'overflow-hidden' => '<page><div style="overflow:hidden;width:30mm;height:10mm;border:solid 1px red;text-align:right;vertical-align:bottom">'.str_repeat('long text ',30).'</div><div style="overflow:hidden;rotate:90;width:30mm;height:10mm;text-align:center;vertical-align:middle">'.str_repeat('x ',30).'</div>after</page>',
-    'positions-and-page-breaks' => '<page><div style="position:absolute;left:50mm;top:60mm;width:40mm;border:solid 1px red">abs<div style="position:relative;left:3mm">rel</div></div><div style="display:inline;width:20mm">i1</div><div style="display:inline">i2</div>t<div style="margin:auto;width:50mm;border:solid 1px">auto</div><div style="page-break-before:always">new</div><div style="page-break-after:always">last</div>end</page>',
-    'blocks-on-several-pages' => '<page backtop="10mm" backbottom="10mm"><page_header>head</page_header><page_footer>foot [[page_cu]]/[[page_nb]]</page_footer>'.str_repeat('<div style="height:40mm;border:solid 1px red">block</div>',15).'<div class="html2pdf-same-page" style="height:60mm">same</div></page>',
-    'fieldset-blockquote-pre-code' => '<page><fieldset style="border:solid 1px red;padding:3mm"><legend style="border:solid 1px blue">Leg</legend>content<fieldset><legend>In</legend>x</fieldset></fieldset><fieldset>none</fieldset><blockquote>quote</blockquote><pre>a  b
- c</pre><code>x   y</code></page>',
-    'blocks-in-cells' => '<page><table style="width:100%"><tr><td style="width:50%"><div style="overflow:hidden;width:20mm;height:8mm;text-align:center">'.str_repeat('wide ',20).'</div><div style="position:absolute;right:0;bottom:0">abs</div></td><td style="text-align:right"><div style="rotate:270;border:solid 1px">rot</div><fieldset>pre<legend>L</legend>c</fieldset></td></tr></table></page>',
-    'bigger-than-the-page' => '<page><div style="border:solid 1px red">'.str_repeat('line<br>',90).'</div><div style="width:300mm;border:solid 1px">wide</div></page>',
-    'background-image' => '<page><div style="background-image:url('.$logo.');width:60mm;height:20mm;border-radius:4mm;border:double 1mm blue">bg</div><table style="background-image:url('.$logo.')"><tr><td>bg</td></tr></table></page>',
-    'missing-certificate' => '<page><cert src="/none.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c" style="border:solid 1px;width:50mm">signed <b>x</b></cert>after</page>',
-    'unauthorized-certificate' => '<page><cert src="phar://x.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c">signed</cert></page>',
-    'pre-and-code' => "<style>pre{color:red;margin:3mm} code{font-size:8pt;background:#EEE}</style><page>a<pre style=\"border:solid 1px;padding:2mm\">x  y\n  <b>z</b>\n\tt</pre>b<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table><tr><td><pre>td\n td2</pre></td><td style=\"text-align:right\">r<code>q  r</code></td></tr></table><pre>".str_repeat("line  x\n",90)."</pre>end</page>",
-    'centered-absolute' => '<page><div style="position:absolute;margin:auto;width:50mm;top:30mm;border:solid 1px">abs auto</div><div style="position:relative;margin:auto;width:50mm;border:solid 1px">rel</div>'.$draw('position:relative;margin:auto;width:40mm;height:10mm').$draw('position:absolute;margin:auto;top:80mm;width:40mm;height:10mm').'</page>',
-    'background-repeat' => '<page><div style="background:url('.$logo.') no-repeat;width:80mm;height:30mm">a</div><div style="background:url('.$logo.') no-repeat right bottom;width:80mm;height:30mm">a</div><div style="background:url('.$logo.') repeat-x 5mm 20%;width:80mm;height:30mm">a</div><div style="background:url('.$logo.') repeat-y center;width:80mm;height:30mm">a</div></page>',
-    'border-radius-types' => '<page>'.implode('',array_map(fn($t)=>"<div style=\"border:$t 2mm red;border-radius:6mm;width:60mm;height:18mm\">$t</div><div style=\"border-left:$t 2mm red;border-top:$t 1mm blue;border-radius:6mm 0 3mm 0;width:60mm;height:15mm\">$t</div>",['dashed','dotted','double','solid'])).'</page>',
-    'legend-after-content' => '<page>a<fieldset>text first<legend>L1<br>two</legend>c</fieldset><fieldset><div>d</div><legend>L2<table><tr><td>t</td></tr></table></legend>c</fieldset></page>',
+    'borders-and-rotations' => [
+        'desc' => 'div with borders, padding, margins, background and rounded corners, then the 3 rotations',
+        'html' => '<page><div style="border:solid 1mm red;padding:3mm;margin:2mm 4mm;background:#EEE;border-radius:3mm;width:80mm">a'
+            . '<div style="text-align:right;border:dotted 1px blue">b</div></div>'
+            . '<div style="rotate:90;border:solid 1px red;width:60mm;height:20mm;vertical-align:middle;text-align:center">rot90</div>'
+            . '<div style="rotate:180;width:40mm">rot180</div><div style="rotate:270;width:40mm;height:15mm">rot270</div></page>',
+        'hash' => '23693589ba26f60f0d768ffe0e79dbbc995ac66a',
+    ],
+    'overflow-hidden' => [
+        'desc' => 'content bigger than a div with a hidden overflow: the visible part depends on the alignments (known bug: the wrong area is visible with a rotation of 90 degrees)',
+        'html' => '<page>'
+            . '<div style="overflow:hidden;width:30mm;height:10mm;border:solid 1px red;text-align:right;vertical-align:bottom">'
+            . str_repeat('long text ', 30)
+            . '</div><div style="overflow:hidden;rotate:90;width:30mm;height:10mm;text-align:center;vertical-align:middle">'
+            . str_repeat('x ', 30) . '</div>after</page>',
+        'hash' => '56f942d7c85fbfa668c23aefb2dff1791662924e',
+    ],
+    'positions-and-page-breaks' => [
+        'desc' => 'absolute, relative and inline positions, automatic margins, forced page breaks before and after a div',
+        'html' => '<page><div style="position:absolute;left:50mm;top:60mm;width:40mm;border:solid 1px red">abs'
+            . '<div style="position:relative;left:3mm">rel</div></div><div style="display:inline;width:20mm">i1</div>'
+            . '<div style="display:inline">i2</div>t<div style="margin:auto;width:50mm;border:solid 1px">auto</div>'
+            . '<div style="page-break-before:always">new</div><div style="page-break-after:always">last</div>end</page>',
+        'hash' => 'a6633111b3cea640c7c25049e897bff78c590fc0',
+    ],
+    'blocks-on-several-pages' => [
+        'desc' => 'div with a fixed height: the ones that do not fit go to the next page, except with the html2pdf-same-page class',
+        'html' => '<page backtop="10mm" backbottom="10mm"><page_header>head</page_header>'
+            . '<page_footer>foot [[page_cu]]/[[page_nb]]</page_footer>'
+            . str_repeat('<div style="height:40mm;border:solid 1px red">block</div>', 15)
+            . '<div class="html2pdf-same-page" style="height:60mm">same</div></page>',
+        'hash' => 'c5d6c898f73b9c550b9e4b63ff4ceb93478a34bd',
+    ],
+    'fieldset-blockquote-pre-code' => [
+        'desc' => 'fieldset with its legend, nested fieldset, fieldset without legend, blockquote, pre and code',
+        'html' => '<page><fieldset style="border:solid 1px red;padding:3mm"><legend style="border:solid 1px blue">Leg</legend>content'
+            . '<fieldset><legend>In</legend>x</fieldset></fieldset><fieldset>none</fieldset><blockquote>quote</blockquote>'
+            . "<pre>a  b\n c</pre><code>x   y</code></page>",
+        'hash' => '94d83a01dd4ef11f886022bdb9dd100002cb65f2',
+    ],
+    'blocks-in-cells' => [
+        'desc' => 'div with a hidden overflow, with an absolute position or with a rotation, and fieldset, in the cells of a table',
+        'html' => '<page><table style="width:100%"><tr><td style="width:50%">'
+            . '<div style="overflow:hidden;width:20mm;height:8mm;text-align:center">' . str_repeat('wide ', 20)
+            . '</div><div style="position:absolute;right:0;bottom:0">abs</div></td><td style="text-align:right">'
+            . '<div style="rotate:270;border:solid 1px">rot</div><fieldset>pre<legend>L</legend>c</fieldset></td></tr></table>'
+            . '</page>',
+        'hash' => '80f6d20d32984e6745913f464f0da60bbdae36fc',
+    ],
+    'bigger-than-the-page' => [
+        'desc' => 'div with a content higher than the page, then div wider than the page (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
+        'html' => '<page><div style="border:solid 1px red">' . str_repeat('line<br>', 90)
+            . '</div><div style="width:300mm;border:solid 1px">wide</div></page>',
+        'hash' => '0f805fb8166a9eb90a22d66421fc34e806f38c6b',
+    ],
+    'background-image' => [
+        'desc' => 'background image of a div with rounded corners and a double border, and of a table',
+        'html' => '<page><div style="background-image:url(' . $logo
+            . ');width:60mm;height:20mm;border-radius:4mm;border:double 1mm blue">bg</div><table style="background-image:url('
+            . $logo . ')"><tr><td>bg</td></tr></table></page>',
+        'hash' => 'fcf2934da52095ad123c760a1b7440bd1d03714f',
+    ],
+    'missing-certificate' => [
+        'desc' => 'cert tag with a certificate that does not exist: its content is displayed, the document is not signed',
+        'html' => '<page>'
+            . '<cert src="/none.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c" style="border:solid 1px;width:50mm">signed <b>x</b></cert>after'
+            . '</page>',
+        'hash' => '7bdafe973aa3d182d50a4b8032ed3743d5994997',
+    ],
+    'unauthorized-certificate' => [
+        'desc' => 'cert tag with a forbidden scheme: an exception is thrown',
+        'html' => '<page><cert src="phar://x.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c">signed</cert></page>',
+        'hash' => 'eb0e4c35f5d4368a3a6695e8811fce2f9ccd1e01',
+    ],
+    'pre-and-code' => [
+        'desc' => 'pre and code tags with a CSS style, empty, in a div and in cells, and pre on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
+        'html' => "<style>pre{color:red;margin:3mm} code{font-size:8pt;background:#EEE}</style><page>a"
+            . "<pre style=\"border:solid 1px;padding:2mm\">x  y\n  <b>z</b>\n\tt</pre>b"
+            . "<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table><tr><td>"
+            . "<pre>td\n td2</pre></td><td style=\"text-align:right\">r<code>q  r</code></td></tr></table><pre>"
+            . str_repeat("line  x\n", 90) . "</pre>end</page>",
+        'hash' => 'ddef0b9d364f422bdab80f59d86a92b1d1b99add',
+    ],
+    'centered-absolute' => [
+        'desc' => 'automatic margins on div and draw tags with an absolute or relative position',
+        'html' => '<page><div style="position:absolute;margin:auto;width:50mm;top:30mm;border:solid 1px">abs auto</div>'
+            . '<div style="position:relative;margin:auto;width:50mm;border:solid 1px">rel</div>'
+            . $draw('position:relative;margin:auto;width:40mm;height:10mm')
+            . $draw('position:absolute;margin:auto;top:80mm;width:40mm;height:10mm') . '</page>',
+        'hash' => 'a80dadbe1796ee0207869ea6b8fe9db6b35a9c47',
+    ],
+    'background-repeat' => [
+        'desc' => 'background image: all the repeat values, with positions in words, in mm and in percent',
+        'html' => '<page><div style="background:url(' . $logo . ') no-repeat;width:80mm;height:30mm">a</div><div style="background:url('
+            . $logo . ') no-repeat right bottom;width:80mm;height:30mm">a</div><div style="background:url(' . $logo
+            . ') repeat-x 5mm 20%;width:80mm;height:30mm">a</div><div style="background:url(' . $logo
+            . ') repeat-y center;width:80mm;height:30mm">a</div></page>',
+        'hash' => '70084d65e149637443e8b7924c825cd2b0042a54',
+    ],
+    'border-radius-types' => [
+        'desc' => 'rounded corners with each type of border, on all the sides and on two sides only (known bug: the double border on two sides is distorted)',
+        'html' => '<page>'
+            . implode('',array_map(fn($t)=>"<div style=\"border:$t 2mm red;border-radius:6mm;width:60mm;height:18mm\">$t</div><div style=\"border-left:$t 2mm red;border-top:$t 1mm blue;border-radius:6mm 0 3mm 0;width:60mm;height:15mm\">$t</div>",['dashed','dotted','double','solid']))
+            . '</page>',
+        'hash' => 'b3904849ad35a4fd53fe3dcf45459e7f80e6e9f7',
+    ],
+    'legend-after-content' => [
+        'desc' => 'legend that is not the first tag of its fieldset, and legend with a table',
+        'html' => '<page>a<fieldset>text first<legend>L1<br>two</legend>c</fieldset><fieldset><div>d</div><legend>L2<table><tr>'
+            . '<td>t</td></tr></table></legend>c</fieldset></page>',
+        'hash' => '744540aa043a2b85dfc2ec749795c6553b5ad1c4',
+    ],
 ];

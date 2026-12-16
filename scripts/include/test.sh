@@ -16,7 +16,7 @@ FAKE_SCRIPT="./.test-fake.php"
 SIGNATURES="/var/www/html2pdf-dev/scripts/conf/signatures.sha1"
 
 mkdir -p /var/www/html2pdf-dev/results/$PHP_VERSION
-rm -f    /var/www/html2pdf-dev/results/$PHP_VERSION/*
+rm -rf   /var/www/html2pdf-dev/results/$PHP_VERSION/*
 
 HOUR=$(date +%H:%M:%S)
 echo "[${HOUR}]===[TEST][PHPUNIT]==="
@@ -52,8 +52,19 @@ do
     fi
 done
 
+HOUR=$(date +%H:%M:%S)
+echo "[${HOUR}]===[TEST][CASES]==="
+
+CASES_FOLDER="/var/www/html2pdf-dev/results/$PHP_VERSION/cases"
+mkdir -p "$CASES_FOLDER"
+php /var/www/html2pdf-dev/scripts/comparison/build.php /var/www/html2pdf-dev/html2pdf "$CASES_FOLDER"
+FAILED_CASES=0
+php /var/www/html2pdf-dev/scripts/comparison/check.php "$CASES_FOLDER" || FAILED_CASES=1
+
 if [[ -n "$FAILED_EXAMPLES" ]]; then
     echo "ERROR - examples in error:$FAILED_EXAMPLES"
+fi
+if [[ -n "$FAILED_EXAMPLES" || "$FAILED_CASES" == "1" ]]; then
     exit 1
 fi
 

@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Take the PDF generated with PHP 8.3 as the new reference:
-# copy them into results-stable/, then compute their signatures into conf/signatures.sha1.
+# copy them into results-stable/, then compute their signatures into conf/signatures.sha1,
+# and the ones of the comparison cases into comparison/cases/.
 # To launch on the host, after scripts/test-8.3.sh or scripts/test-all.sh.
 
 set -e
@@ -33,3 +34,5 @@ cp "$SOURCE_FOLDER"/*.pdf "$STABLE_FOLDER"/
 php ./include/signature.php "$STABLE_FOLDER"/*.pdf > "$SIGNATURES"
 
 echo "$NB_PDF PDF copied into $STABLE_FOLDER, signatures written into $SIGNATURES"
+
+php ./comparison/check.php "$SOURCE_FOLDER/cases" --update

@@ -1,7 +1,21 @@
-# Compare two versions of the library
+# Comparison cases
 
-`scripts/compare.sh` generates more than 100 small PDF with two versions of Html2Pdf, and lists the ones that are different.
-Use it before and after a refactoring, or a change of the PDF engine.
+More than 100 small HTML contents, used in two ways:
+
+* **check the signatures**: `scripts/include/test.sh`, launched by each `test-x.x.sh`, generates the PDF of each case
+  and compares its signature with the one saved in the case. It lists the cases that changed, with their description
+* **compare two versions**: `scripts/compare.sh` generates the PDF with two versions of Html2Pdf, and lists the ones that are different.
+  Use it to see what changed, or before and after a change of the PDF engine
+
+## After a fix
+
+1. Launch the tests: the cases that changed are listed.
+2. Launch `./scripts/compare.sh HEAD`, and look at each changed PDF, before and after.
+3. If all the changes are wanted, launch `./scripts/update-signatures.sh`: `git diff` shows the signatures that changed.
+   Remove the `(known bug: ...)` of the fixed cases.
+
+The signatures are the ones of the container: the PDF generated on another computer can be different.
+They do not depend on the version of TCPDF, as long as the content of the PDF is the same.
 
 ## What it checks, and what it does not
 
@@ -59,16 +73,28 @@ pdftoppm -r 100 -png results-comparison/new/tables-nested-tables-and-lists.pdf /
 
 ## Add a case
 
-The cases are in `cases/`, one file per theme. Add a line with a name and a HTML content:
+The cases are in `cases/`, one file per theme. Each case is an array, with one key per line:
 
 ```php
-'table-in-a-list' => '<page><ul><li><table><tr><td>cell</td></tr></table></li></ul></page>',
+'table-in-a-list' => [
+    'desc' => 'table in an item of a list',
+    'html' => '<page><ul><li><table><tr><td>cell</td></tr></table></li></ul></page>',
+    'hash' => '',
+],
 ```
 
-To call methods of Html2Pdf, use an array, with `before` (before `writeHTML`) or `after`:
+* `desc`: what the case tests. If the result is wrong because of a bug that is not fixed yet, add `(known bug: ...)`
+* `html`: the HTML content, cut on several lines if it is long
+* `before` and `after` (optional): functions that call methods of Html2Pdf, before or after `writeHTML`
+* `hash`: the signature of the right result. Leave it empty, look at the PDF, then launch `scripts/update-signatures.sh`
 
 ```php
-'missing-image' => ['html' => '<img src="/missing.gif">', 'before' => static fn ($pdf) => $pdf->setTestIsImage(false)],
+'missing-image' => [
+    'desc' => 'image that does not exist, without the test of the images',
+    'html' => '<img src="/missing.gif">',
+    'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
+    'hash' => '',
+],
 ```
 
 The HTML contents used by several cases are in `fixtures.php`. Add a case for each bug that the comparison did not see.
@@ -77,6 +103,9 @@ The HTML contents used by several cases are in `fixtures.php`. Add a case for ea
 
 These bugs are fixed since this version:
 
+* `blocks-blocks-in-cells`, `blocks-borders-and-rotations`, `blocks-centered-absolute`, `blocks-fieldset-*`, `blocks-legend-*`,
+  `blocks-positions-*`, `blocks-pre-and-code`, `images-float-and-table`, `images-in-text`, `pages-formats-*`, `pages-hidden-*`,
+  `pages-page-groups`, `texts-alignments-*`, `texts-on-several-pages`, `texts-tags-*`: a block starts a new line, at the left of its parent
 * `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`
 * `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only
 * `forms-input-default-type`: the `multiple` attribute without value is used
