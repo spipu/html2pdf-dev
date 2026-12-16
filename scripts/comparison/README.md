@@ -75,9 +75,11 @@ The HTML contents used by several cases are in `fixtures.php`. Add a case for ea
 
 ## Expected differences with 36d9357
 
-These bugs are fixed by the extraction of the tags:
+These bugs are fixed since this version:
 
 * `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`
+* `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only
+* `forms-input-default-type`: the `multiple` attribute without value is used
 * `lists-long-numbers`: `az` instead of `` b` ``
 * `lists-image-bullets`: the fill color set before the image is not the same, but the display is identical
 * `pages-end-last-page-after-aligned-text`: the last line is no longer stretched
