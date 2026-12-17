@@ -9,7 +9,7 @@ return [
             . "<td>$links</td></tr></table><div style=\"text-align:justify;width:70mm\">$links"
             . "<a href=\"http://long\">$lorem</a></div><ul><li>$links</li></ul></page><page><a name=\"in\">target</a>"
             . "<a href=\"#n2\">back</a></page>",
-        'hash' => 'f30ce4abb343c7b56a37e5b4179dc21f7054d3b3',
+        'hash' => '028ef68738c76c14c87607e49357cd37fbcf35b6',
     ],
     'link-in-page-header' => [
         'desc' => 'internal and external links in the header of each page',

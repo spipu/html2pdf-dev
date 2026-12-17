@@ -93,6 +93,6 @@ return [
             )) . 'some&nbsp;words to write on&nbsp;the first line with non&nbsp;breaking&nbsp;spaces</div>',
             ['justify', 'right', 'center']
         )) . '</page>',
-        'hash' => 'fa5fec1a65717af9d581077349d7defeb3c7b302',
+        'hash' => '418961a092ff58cfceff73e7e53fe92c420cbce1',
     ],
 ];

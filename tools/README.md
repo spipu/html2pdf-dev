@@ -46,6 +46,17 @@ tools/measure-impact.py .tmp.claude/try     # about one minute
 
 `example09` is ignored, it needs the web server of the container.
 
+## check-justified-lines.php: are the justified lines right?
+
+Draws random justified texts, with inline tags, images and `&nbsp;`, and checks the end of each line and the spaces between the texts:
+
+```bash
+php tools/check-justified-lines.php                             # 1000 texts, a few seconds
+php tools/check-justified-lines.php .tmp.claude/try 3000        # with a copy of the library
+```
+
+To launch after each change of the line breaks or of the alignments: it finds what the examples and the cases do not show.
+
 ## draw-cases.py: the changed cases, before and after
 
 Draws `avant-apres.png`, with the pages that changed since the last commit:

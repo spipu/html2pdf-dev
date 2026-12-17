@@ -48,7 +48,7 @@ return [
                 substr($lorem, 0, 83) . ' <div style="display:inline;width:40mm;background:#DFD">div</div> ' . substr($lorem, 0, 55),
             ]
         )) . '</page>',
-        'hash' => '35bf8cf1435322cfe4a9a4eee05d9771ace9b74f',
+        'hash' => '7cb3d84225f9cd5bb91418f85d44def54499aaeb',
     ],
     'in-text' => [
         'desc' => 'images in a text on several lines, in a centered text, in a text aligned on the right, and in a div with a hidden overflow',
