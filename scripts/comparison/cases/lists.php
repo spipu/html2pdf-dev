@@ -68,10 +68,11 @@ return [
                 '<ul style="background:#CFC;text-align:right"><li>' . substr($lorem, 0, 83) . '</li></ul>',
                 '<ul style="background:#CFC;border:solid 1mm #090;padding:2mm"><li>' . substr($lorem, 0, 83) . '</li></ul>',
                 '<ul style="background:#CFC"><li style="border:solid 1mm #090;padding:2mm">' . substr($lorem, 0, 83) . '</li></ul>',
+                '<ul style="background:#CFC"><li>a</li><li style="padding:2mm 2mm 2mm 5mm;background:#CCF">' . substr($lorem, 0, 83) . '</li><li>c</li></ul>',
                 '<ul style="background:#CFC;width:50mm"><li>' . substr($lorem, 0, 83) . '</li></ul>',
                 '<ul style="background:#CFC"><li style="width:50%">' . substr($lorem, 0, 47) . '</li></ul>',
             ]
         )) . '</page>',
-        'hash' => '57e4a064828a4c86e187cd0df636747c6bc52583',
+        'hash' => '9d92cdca3ed11fe519bc43e3e626e467dbbc2417',
     ],
 ];
