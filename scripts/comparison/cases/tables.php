@@ -49,6 +49,15 @@ return [
         'html' => '<page><table></table>x</page>',
         'hash' => 'ed96cbb64d46b5d425cb14b5f48d151f27484196',
     ],
+    'without-row' => [
+        'desc' => 'tables with only a header, only a footer, or both, without any other row, in the page and at its end',
+        'html' => '<page>a<table border="1"><thead><tr><td>head</td></tr></thead></table>'
+            . 'b<table border="1"><tfoot><tr><td>foot</td></tr></tfoot></table>'
+            . 'c<table border="1"><thead><tr><td>head</td></tr></thead><tfoot><tr><td>foot</td></tr></tfoot><tbody></tbody></table>'
+            . str_repeat('d<br>', 64) . '<table border="1"><thead><tr><td>head</td></tr></thead><tfoot><tr><td>foot</td></tr></tfoot></table>'
+            . 'e</page>',
+        'hash' => '264b0d23f87816c634697c9b180a92aaae2842c7',
+    ],
     'border-collapse-on-several-pages' => [
         'desc' => 'table with collapsed borders, header and footer, on several pages',
         'html' => '<page backtop="10mm"><table style="border-collapse:collapse;width:100%"><thead><tr>'
@@ -101,6 +110,6 @@ return [
         'desc' => 'col tags without width, table with a header only, and empty row',
         'html' => '<page><table><col><col style="color:red"><col style="width:20mm"><tr><td colspan="2">a</td><td>b</td></tr></table>'
             . '<table><thead><tr><td>only head</td></tr></thead></table><table><tr></tr></table>x</page>',
-        'hash' => 'e1cc6281a93c91d72e22b5786264bfc41f091087',
+        'hash' => 'd6fe3a14dcbf9c2a43acd117da827da71a5238cc',
     ],
 ];
