@@ -26,7 +26,7 @@ They do not depend on the version of TCPDF, as long as the content of the PDF is
 It completes the other tests:
 
 * the PHPUnit tests of the library check that a precise result is right
-* the 29 examples (`test-x.x.sh`) are compared with reference signatures, on each PHP version
+* the 30 examples (`test-x.x.sh`) are compared with reference signatures, on each PHP version
 * these cases cover what the examples do not: page breaks at bad places, nested tables, very long texts, wrong HTML...
 
 They are not PHPUnit tests because two versions of the same classes can not be loaded in one PHP process,

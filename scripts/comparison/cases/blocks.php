@@ -150,4 +150,24 @@ return [
         )) . '</page>',
         'hash' => 'b1d1b5f54e90557298cd5e05b4f4ad78d98e0653',
     ],
+    'background-size' => [
+        'desc' => 'background image with each type of size, repeated or not, centered or not, with rounded corners, and in a cell',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($style) => '<div style="width:80mm;height:22mm;border:solid 1px #900;background-image:url(' . $logo . ');' . $style . '">'
+                . $style . '</div>',
+            [
+                'background-repeat:no-repeat',
+                'background-size:contain',
+                'background-size:contain;background-repeat:no-repeat;background-position:center center',
+                'background-size:cover',
+                'background-size:cover;background-repeat:no-repeat;background-position:center center;border-radius:5mm',
+                'background-size:20mm',
+                'background-size:25% 50%;background-repeat:repeat-x',
+                'background-size:auto 10mm;background-repeat:no-repeat;background-position:right bottom',
+                'background-size:-10mm;background-repeat:no-repeat',
+            ]
+        )) . '<table><tr><td style="width:80mm;height:22mm;border:solid 1px #900;background:url(' . $logo
+            . ') no-repeat center center;background-size:50%">td</td></tr></table></page>',
+        'hash' => 'bdafbc7ff7e9dfc0d2fc8cd3d124b3cf693a2abf',
+    ],
 ];
