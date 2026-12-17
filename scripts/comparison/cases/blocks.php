@@ -9,7 +9,7 @@ return [
             . '<div style="text-align:right;border:dotted 1px blue">b</div></div>'
             . '<div style="rotate:90;border:solid 1px red;width:60mm;height:20mm;vertical-align:middle;text-align:center">rot90</div>'
             . '<div style="rotate:180;width:40mm">rot180</div><div style="rotate:270;width:40mm;height:15mm">rot270</div></page>',
-        'hash' => 'ec9fd83d9db19f0d47e3ada7111243d42247e362',
+        'hash' => '3af1153038fd61f4a8d5fdafbfd1dcdd15026e9f',
     ],
     'overflow-hidden' => [
         'desc' => 'content bigger than a div with a hidden overflow: the visible part depends on the alignments',
@@ -26,7 +26,7 @@ return [
             . '<div style="position:relative;left:3mm">rel</div></div><div style="display:inline;width:20mm">i1</div>'
             . '<div style="display:inline">i2</div>t<div style="margin:auto;width:50mm;border:solid 1px">auto</div>'
             . '<div style="page-break-before:always">new</div><div style="page-break-after:always">last</div>end</page>',
-        'hash' => 'e65fbdce10ed33a965ab1bfd64459f1aab2ec6dd',
+        'hash' => '591d6baed1d6651a0a1bfc2ccd7cca7523f9a313',
     ],
     'blocks-on-several-pages' => [
         'desc' => 'div with a fixed height: the ones that do not fit go to the next page, except with the html2pdf-same-page class',
@@ -41,7 +41,7 @@ return [
         'html' => '<page><fieldset style="border:solid 1px red;padding:3mm"><legend style="border:solid 1px blue">Leg</legend>content'
             . '<fieldset><legend>In</legend>x</fieldset></fieldset><fieldset>none</fieldset><blockquote>quote</blockquote>'
             . "<pre>a  b\n c</pre><code>x   y</code></page>",
-        'hash' => 'ddeacd7332db85ed52a1d5b64d4c401fd5d9d7e1',
+        'hash' => '7ea88caef653ec477ca83acda59a0d2ec7dc3c47',
     ],
     'blocks-in-cells' => [
         'desc' => 'div with a hidden overflow, with an absolute position or with a rotation, and fieldset, in the cells of a table',
@@ -133,6 +133,21 @@ return [
         'desc' => 'legend that is not the first tag of its fieldset, and legend with a table',
         'html' => '<page>a<fieldset>text first<legend>L1<br>two</legend>c</fieldset><fieldset><div>d</div><legend>L2<table><tr>'
             . '<td>t</td></tr></table></legend>c</fieldset></page>',
-        'hash' => '1ea2853f29c70bbcb52e85a160bc4891c172389c',
+        'hash' => 'e56989a43f0d97a1556850d8235e402e02aa391b',
+    ],
+    'content-in-percent' => [
+        'desc' => 'blocks with a padding or a border, that contain a table, a list, an image or another block with a width of 100%',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($content) => '<div style="padding:3mm;background:#FCC">' . $content . '</div><br>'
+                . '<div style="width:70mm;padding:3mm;border:solid 1mm #900;background:#FCC">' . $content . '</div><br>',
+            [
+                'text only',
+                '<table style="width:100%;background:#CFC"><tr><td style="width:100%">table</td></tr></table>',
+                '<ul style="background:#CFC"><li>list</li></ul>',
+                '<img src="' . $logo . '" style="width:100%;height:5mm">',
+                '<div style="background:#CCF;padding:2mm"><table style="width:100%;background:#CFC"><tr><td style="width:100%">table</td></tr></table></div>',
+            ]
+        )) . '</page>',
+        'hash' => 'b1d1b5f54e90557298cd5e05b4f4ad78d98e0653',
     ],
 ];

@@ -107,6 +107,8 @@ These bugs are fixed since this version:
   `pages-page-groups`, `texts-alignments-*`, `texts-on-several-pages`, `texts-tags-*`: a block starts a new line, at the left of its parent
 * `blocks-background-image`, `blocks-border-radius-types`, `blocks-double-border-radius`: the double borders with rounded corners
 * `blocks-overflow-hidden`: the content of a block with a rotation of 90 degrees has the width of the block
+* `blocks-borders-and-rotations`, `blocks-content-in-percent`, `blocks-fieldset-*`, `blocks-legend-after-content`, `blocks-positions-*`, `lists-width`,
+  `paragraphs-paragraphs`, `texts-alignments-*`, `texts-tags-*`: the content of a block with a padding or a border does not enlarge it
 * `blocks-higher-than-the-page`: a block that does not fit on one page is refused
 * `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`
 * `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only

@@ -16,7 +16,7 @@ return [
             . "<div style=\"width:40mm;text-align:right\">$spaces</div>"
             . "<div style=\"width:40mm;text-align:center;line-height:8mm\">$accents</div><p style=\"width:30mm\">a "
             . str_repeat('b ', 80) . "</p></page>",
-        'hash' => '56a20fcb45e26d091f5b6381548cb16f76dd51bf',
+        'hash' => '22c865a333e28cdf74b1f8573949f4f6bb18ec45',
     ],
     'styles' => [
         'desc' => 'styles of the texts: text-transform, backgrounds, sup, sub, big, small, bold, italic, underline, sizes, and markers of the pages',
@@ -68,7 +68,7 @@ return [
         'html' => '<page><div style="text-align:right">abc <table><tr><th>t</th></tr></table> def <ul><li>x</li></ul> ghi '
             . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a'
             . '<page_header>z</page_header>b</p></page>',
-        'hash' => 'd768164b377baf1b248a4e7776879293f7ab02e0',
+        'hash' => '00363db0842130b80f8bd1708ca72ca1c73c580a',
     ],
     'aligned-paragraphs-on-several-pages' => [
         'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',
