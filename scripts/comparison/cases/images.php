@@ -33,7 +33,22 @@ return [
                 . $image('float:right;width:30mm;margin:2mm') . "\n    " . substr($lorem, 0, 360) . '</div><br>',
             ['justify', 'right', 'center']
         )) . '</page>',
-        'hash' => '07ed7ad8db2164102fc243920fb27f389d43c97d',
+        'hash' => '251884bbc16faee1713525cf60af3f29e744b833',
+    ],
+    'justified-lines-with-images' => [
+        'desc' => 'justified lines before, with and after an image, a draw and an inline div: only the last line of each text is not justified',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($content) => '<div style="text-align:justify;width:80mm;border:solid 1px #999">' . $content . '</div><br>',
+            [
+                substr($lorem, 0, 83) . ' ' . $image('width:40mm') . ' ' . substr($lorem, 0, 109),
+                substr($lorem, 0, 83) . $image('width:40mm') . substr($lorem, 0, 109),
+                $image('width:12mm') . ' ' . substr($lorem, 0, 109),
+                'lorem ' . $image('width:12mm') . ' ipsum ' . $image('width:12mm') . ' ' . $image('width:12mm') . ' ' . substr($lorem, 0, 109),
+                substr($lorem, 0, 83) . ' <draw style="display:inline;width:40mm;height:5mm;background:#DDF"></draw> ' . substr($lorem, 0, 55),
+                substr($lorem, 0, 83) . ' <div style="display:inline;width:40mm;background:#DFD">div</div> ' . substr($lorem, 0, 55),
+            ]
+        )) . '</page>',
+        'hash' => '35bf8cf1435322cfe4a9a4eee05d9771ace9b74f',
     ],
     'in-text' => [
         'desc' => 'images in a text on several lines, in a centered text, in a text aligned on the right, and in a div with a hidden overflow',
@@ -49,7 +64,7 @@ return [
                 . $image('width:22mm') . ' and the end</div><br>',
             ['left', 'right', 'center', 'justify']
         )) . '</page>',
-        'hash' => '0fbff2304b991151e0feba776b6a9417ef232235',
+        'hash' => 'b15488b1ecd988c53d0e341a2898cfa0c4aff077',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',

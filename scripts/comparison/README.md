@@ -113,6 +113,7 @@ These bugs are fixed since this version:
 * `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only
 * `forms-input-default-type`: the `multiple` attribute without value is used
 * `images-aligned-texts-around-floats`, `images-in-text`, `texts-in-cells`: the position of the floating images, and the alignment of the texts next to them
+* `images-justified-lines-with-images`: the justified lines before, with and after an image, a `draw` or an inline `div`
 * `images-at-the-start-of-a-line`, `images-sizes`: the position and the height of a line that starts with an image
 * `links-links-and-anchors`: the link to an anchor that contains a `#` is right
 * `lists-long-numbers`: `az` instead of `` b` ``
