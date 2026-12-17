@@ -24,12 +24,23 @@ return [
             . $image('float:left;width:20mm') . 'y' . $lorem . $image('width:20mm','align="right"') . $lorem . '</page>',
         'hash' => '29330e14371ac4da18bfec5540a1d66d4a8aed90',
     ],
+    'aligned-texts-around-floats' => [
+        'desc' => 'justified, right and centered texts around a floating image, with a line break between the image and the text in the HTML',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($align) => '<div style="text-align:' . $align . ';width:100mm;border:solid 1px #999">'
+                . $image('float:left;width:30mm;margin:2mm') . "\n    " . substr($lorem, 0, 360) . '</div><br>'
+                . '<div style="text-align:' . $align . ';width:100mm;border:solid 1px #999">'
+                . $image('float:right;width:30mm;margin:2mm') . "\n    " . substr($lorem, 0, 360) . '</div><br>',
+            ['justify', 'right', 'center']
+        )) . '</page>',
+        'hash' => '07ed7ad8db2164102fc243920fb27f389d43c97d',
+    ],
     'in-text' => [
         'desc' => 'images in a text on several lines, in a centered text, in a text aligned on the right, and in a div with a hidden overflow',
         'html' => '<page>' . str_repeat('word '.$image('width:45mm'),30) . '<div style="text-align:center">c' . $image('width:20mm')
             . '</div><div style="text-align:right">r' . $image('width:20mm') . $image('float:right;width:20mm')
             . '</div><div style="overflow:hidden;width:30mm;height:10mm">' . $image('width:60mm') . '</div></page>',
-        'hash' => 'b8b134d4f4f6ed9483f4522ad2a6e753f05e6eb1',
+        'hash' => '288edf43c8ab2dccef5206c6def9646025eab327',
     ],
     'at-the-start-of-a-line' => [
         'desc' => 'images that do not fit at the end of a line, in texts on the left, on the right, centered and justified',

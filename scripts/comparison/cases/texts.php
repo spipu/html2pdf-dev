@@ -39,7 +39,7 @@ return [
         'html' => "<page><table border=\"1\"><tr><td style=\"width:40mm;text-align:justify\">$lorem</td>"
             . "<td style=\"width:20mm\">$longWord b</td><td style=\"width:60mm;text-align:center\">$spaces</td></tr></table>"
             . "<div style=\"text-align:justify;width:60mm\">" . $image('float:left;width:20mm') . "$lorem</div></page>",
-        'hash' => 'e28d256bcefd84f8fdb140073637a4679d2cdbbf',
+        'hash' => '65ab97f5fc97006ed972127055dbbf755786c236',
     ],
     'long-sentence' => [
         'desc' => 'sentence of 1100 words with one word per line: it has more lines than the limit, an exception is thrown',
