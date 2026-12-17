@@ -118,6 +118,8 @@ These bugs are fixed since this version:
 * `images-justified-lines-with-images`: the justified lines before, with and after an image, a `draw` or an inline `div`
 * `images-at-the-start-of-a-line`, `images-sizes`: the position and the height of a line that starts with an image
 * `links-links-and-anchors`: the link to an anchor that contains a `#` is right
+* `texts-justified-unicode-fonts`, `links-links-and-anchors`: the texts with a Unicode font are justified, and the underline has the width of the text
+* all the other cases with a justified text: the spacing of the words is written by TCPDF, with more decimals, but the display is identical
 * `texts-lines-cut-next-to-inline-tags`: the lines that are cut before or after an inline tag, or that contain a `&nbsp;`, are aligned
 * `lists-in-centered-text`, `lists-nested`, `lists-width`, `paragraphs-paragraphs`, `tables-nested-tables-and-lists`,
   `texts-containers-on-several-pages`, `texts-tags-that-end-a-line`: a list has the width of its parent

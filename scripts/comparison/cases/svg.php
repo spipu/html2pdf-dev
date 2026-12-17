@@ -38,7 +38,7 @@ return [
         'html' => '<page><div style="text-align:justify;width:60mm">' . str_repeat('lorem ipsum ', 12) . '<br>a b c'
             . $draw('width:10mm;height:5mm') . 'd</div><div style="text-align:right">z '
             . $draw('display:inline;width:10mm;height:5mm') . '</div></page>',
-        'hash' => '5a360f2ea5d51377eccd218d2313564670729c6a',
+        'hash' => '8005eed2215e77db9304ea38aac600923ec4b415',
     ],
     'draw-in-draw' => [
         'desc' => 'draw tag in a draw tag: an exception is thrown',

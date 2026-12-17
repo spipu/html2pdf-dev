@@ -33,7 +33,7 @@ return [
                 . $image('float:right;width:30mm;margin:2mm') . "\n    " . substr($lorem, 0, 360) . '</div><br>',
             ['justify', 'right', 'center']
         )) . '</page>',
-        'hash' => '251884bbc16faee1713525cf60af3f29e744b833',
+        'hash' => 'd842623493d32c880256a29e8c2cd0e3b2bbe3aa',
     ],
     'justified-lines-with-images' => [
         'desc' => 'justified lines before, with and after an image, a draw and an inline div: only the last line of each text is not justified',
@@ -48,7 +48,7 @@ return [
                 substr($lorem, 0, 83) . ' <div style="display:inline;width:40mm;background:#DFD">div</div> ' . substr($lorem, 0, 55),
             ]
         )) . '</page>',
-        'hash' => '7cb3d84225f9cd5bb91418f85d44def54499aaeb',
+        'hash' => '207c9e93c1d53798e5eec6b0963d81e452037996',
     ],
     'in-text' => [
         'desc' => 'images in a text on several lines, in a centered text, in a text aligned on the right, and in a div with a hidden overflow',
@@ -64,7 +64,7 @@ return [
                 . $image('width:22mm') . ' and the end</div><br>',
             ['left', 'right', 'center', 'justify']
         )) . '</page>',
-        'hash' => 'b15488b1ecd988c53d0e341a2898cfa0c4aff077',
+        'hash' => 'c3feb588f12aac5ae72047af13cadb75e0f9ca21',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',

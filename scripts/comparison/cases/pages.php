@@ -63,7 +63,7 @@ return [
         'html' => '<page><div style="text-align:justify;width:60mm">' . str_repeat('lorem ipsum ', 12)
             . '<br>to be justified<end_last_page end_height="20mm">e f g</end_last_page></div><p style="text-align:right">r s'
             . '<end_last_page end_height="10mm">t</end_last_page></p></page>',
-        'hash' => '27ca1d98b39f786d6236e9ce1c48b1c216f928fa',
+        'hash' => '2e91981957df9764ac57cd5a730cf9ffbc70d111',
     ],
     'rich-header' => [
         'desc' => 'header with an image, a list and a drawing, above a table on several pages',

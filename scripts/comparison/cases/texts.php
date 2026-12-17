@@ -8,7 +8,7 @@ return [
         'html' => '<page><div style="text-align:justify;width:70mm">' . str_repeat('lorem ipsum dolor ', 20)
             . '<table><tr><td>x</td></tr></table>' . str_repeat('sit amet ', 20)
             . "</div><pre style=\"border:solid 1px\">a\n  b</pre><pre>c</pre></page>",
-        'hash' => '22f641c98a0aaa1c1554a65d23c74f8765174d4b',
+        'hash' => 'ec2889de551e99724f8ec5db19cc7e44f8ab4c74',
     ],
     'alignments-and-long-words' => [
         'desc' => 'left, justified, right and centered texts, and words longer than the line',
@@ -16,7 +16,7 @@ return [
             . "<div style=\"width:40mm;text-align:right\">$spaces</div>"
             . "<div style=\"width:40mm;text-align:center;line-height:8mm\">$accents</div><p style=\"width:30mm\">a "
             . str_repeat('b ', 80) . "</p></page>",
-        'hash' => '22c865a333e28cdf74b1f8573949f4f6bb18ec45',
+        'hash' => '88e8a981dea11d2247e1c9f06d13be0f90d26ba2',
     ],
     'styles' => [
         'desc' => 'styles of the texts: text-transform, backgrounds, sup, sub, big, small, bold, italic, underline, sizes, and markers of the pages',
@@ -32,14 +32,14 @@ return [
         'html' => "<page backbottom=\"15mm\"><page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem, 14)
             . "<div style=\"overflow:hidden;height:20mm;text-align:justify\">" . str_repeat($lorem, 3)
             . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
-        'hash' => 'f5f427fe7d96d7372b3f4055d493c4da79deb5ab',
+        'hash' => '85e96345436baa4d92ba4ad97911a2ff3eb6d556',
     ],
     'in-cells' => [
         'desc' => 'long texts, long word and multiple spaces in cells, and justified text around a floating image',
         'html' => "<page><table border=\"1\"><tr><td style=\"width:40mm;text-align:justify\">$lorem</td>"
             . "<td style=\"width:20mm\">$longWord b</td><td style=\"width:60mm;text-align:center\">$spaces</td></tr></table>"
             . "<div style=\"text-align:justify;width:60mm\">" . $image('float:left;width:20mm') . "$lorem</div></page>",
-        'hash' => 'ddffa4cd544f22fe699e3d58315a911a182b58f2',
+        'hash' => 'b4d6f65ede54c5db52b00582c68e7f22238ee5ca',
     ],
     'long-sentence' => [
         'desc' => 'sentence of 1100 words with one word per line: it has more lines than the limit, an exception is thrown',
@@ -61,7 +61,7 @@ return [
         'html' => '<page><div style="width:21mm">' . str_repeat(' a   bbbbbbbbb  c ', 20)
             . '</div><div style="width:30mm;text-align:justify">   ' . str_repeat('xx  yyyyyyyyyyyyyy   ', 20)
             . '</div><div style="width:15mm">' . str_repeat('     ', 60) . '</div></page>',
-        'hash' => '347f7e59678b54fac4d7ff5caa7073e16debe585',
+        'hash' => '52fd8bccda131e674cd5abecbd5c83a1538cf1b8',
     ],
     'tags-that-end-a-line' => [
         'desc' => 'all the tags that end a line, in a text aligned on the right and in a centered paragraph',
@@ -75,7 +75,7 @@ return [
         'html' => '<page backtop="10mm"><p style="text-align:right;margin:0 60mm">' . str_repeat($lorem, 9)
             . '</p><p style="text-align:justify">' . str_repeat($lorem, 12)
             . '</p><p style="text-align:center">' . str_repeat('aa bb cccccc ', 900) . '</p></page>',
-        'hash' => 'd91fd4ef7808c6107e4dc5a53bd914422e24b8be',
+        'hash' => 'a309cbbfaed5cd4b76aafe3a76680739c1249b68',
     ],
     'containers-on-several-pages' => [
         'desc' => 'long texts in a list, a title, and a span with a background, on several pages',
@@ -93,6 +93,18 @@ return [
             )) . 'some&nbsp;words to write on&nbsp;the first line with non&nbsp;breaking&nbsp;spaces</div>',
             ['justify', 'right', 'center']
         )) . '</page>',
-        'hash' => '418961a092ff58cfceff73e7e53fe92c420cbce1',
+        'hash' => 'e04b601e1cb0acfc681e9b77eb5c4229bb8f72b1',
+    ],
+    'justified-unicode-fonts' => [
+        'desc' => 'justified texts with Unicode fonts, with inline tags, links, underlined texts, non breaking spaces and an image, and a paragraph',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($font) => '<div style="text-align:justify;width:90mm;border-right:solid 1px #F00;font-family:' . $font . '">'
+                . $font . ': some words with accents, <b>été à la mer</b> and <u>an underlined text that is cut at the end of the line</u>, then '
+                . '<a href="https://www.html2pdf.fr">a long link that is cut at the end of the line too</a>, '
+                . '<del>a deleted text that is long enough</del>, some&nbsp;non&nbsp;breaking&nbsp;spaces, and ' . $image('width:10mm')
+                . ' an image in the text before the end</div><br>',
+            ['helvetica', 'dejavusans', 'freesans', 'dejavuserif']
+        )) . '<p style="text-align:justify;font-family:dejavusans">' . substr($lorem, 0, 900) . '</p></page>',
+        'hash' => '1ad55ef9e84d76583f2e9ec91286fe251898878e',
     ],
 ];
