@@ -35,19 +35,19 @@ return [
         'hash' => '3cc8cb551da9a5e454046db6199f9278aed0058b',
     ],
     'horizontal-lines' => [
-        'desc' => 'br and hr tags with sizes, colors and borders, in the page, in cells and in aligned texts (known bug: the width of a hr tag is ignored)',
+        'desc' => 'br and hr tags with sizes, colors and borders, in the page, in cells and in aligned texts',
         'html' => "<page>$horizontalLines<table border=\"1\"><tr><td style=\"width:50mm\">$horizontalLines</td>"
             . "<td>$horizontalLines</td></tr></table>"
             . "<div style=\"text-align:center;width:80mm;font-size:20pt\">$horizontalLines</div>"
             . "<p style=\"text-align:right\">$horizontalLines</p></page>",
-        'hash' => '3035ad850829ef50284427590b38af77bc4a84b9',
+        'hash' => '3043842cedd04cd19d120655ea5dafb032df46b4',
     ],
     'horizontal-lines-on-several-pages' => [
-        'desc' => 'hr and br tags on several pages, then hr tag next to a floating image (known bug: this hr tag goes out of the page)',
+        'desc' => 'hr and br tags on several pages, then hr tag next to a floating image',
         'html' => '<page backbottom="10mm">' . str_repeat('x<hr>', 60) . str_repeat('<br>', 80)
             . '<div style="overflow:hidden;height:10mm">' . str_repeat('o<br>', 9) . '</div>' . $image('float:left;width:30mm')
             . 'f<br>g<hr>h<br></page>',
-        'hash' => 'cc8a74b3c938f3a04f34de44fcba0877503aabf7',
+        'hash' => '0ff56fb18b3bef5e4cd669d8452f015ce075c62d',
     ],
     'without-margins' => [
         'desc' => 'paragraphs and title without margin',
