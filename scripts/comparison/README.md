@@ -106,6 +106,7 @@ These bugs are fixed since this version:
 * `blocks-blocks-in-cells`, `blocks-borders-and-rotations`, `blocks-centered-absolute`, `blocks-fieldset-*`, `blocks-legend-*`,
   `blocks-positions-*`, `blocks-pre-and-code`, `images-float-and-table`, `images-in-text`, `pages-formats-*`, `pages-hidden-*`,
   `pages-page-groups`, `texts-alignments-*`, `texts-on-several-pages`, `texts-tags-*`: a block starts a new line, at the left of its parent
+* `blocks-background-image`, `blocks-border-radius-types`, `blocks-double-border-radius`: the double borders with rounded corners
 * `blocks-overflow-hidden`: the content of a block with a rotation of 90 degrees has the width of the block
 * `blocks-higher-than-the-page`: a block that does not fit on one page is refused
 * `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`

@@ -67,7 +67,7 @@ return [
         'html' => '<page><div style="background-image:url(' . $logo
             . ');width:60mm;height:20mm;border-radius:4mm;border:double 1mm blue">bg</div><table style="background-image:url('
             . $logo . ')"><tr><td>bg</td></tr></table></page>',
-        'hash' => 'fcf2934da52095ad123c760a1b7440bd1d03714f',
+        'hash' => '0a07b05feb50b70d661e14c0a9ae170291420dd7',
     ],
     'missing-certificate' => [
         'desc' => 'cert tag with a certificate that does not exist: its content is displayed, the document is not signed',
@@ -114,11 +114,20 @@ return [
         'hash' => '70084d65e149637443e8b7924c825cd2b0042a54',
     ],
     'border-radius-types' => [
-        'desc' => 'rounded corners with each type of border, on all the sides and on two sides only (known bug: the double border on two sides is distorted)',
+        'desc' => 'rounded corners with each type of border, on all the sides and on two sides only',
         'html' => '<page>'
             . implode('',array_map(fn($t)=>"<div style=\"border:$t 2mm red;border-radius:6mm;width:60mm;height:18mm\">$t</div><div style=\"border-left:$t 2mm red;border-top:$t 1mm blue;border-radius:6mm 0 3mm 0;width:60mm;height:15mm\">$t</div>",['dashed','dotted','double','solid']))
             . '</page>',
-        'hash' => 'b3904849ad35a4fd53fe3dcf45459e7f80e6e9f7',
+        'hash' => 'bd2e4286e3d4b8b2a089b0036733839cf96d0901',
+    ],
+    'double-border-radius' => [
+        'desc' => 'double borders with one rounded corner, with a radius smaller than the border, with two colors, and next to a solid border',
+        'html' => '<page><div style="border:double 2mm red;border-radius:8mm 0 0 0;width:70mm;height:20mm">a</div>'
+            . '<div style="border:double 2mm red;border-radius:0 0 8mm 0;width:70mm;height:20mm">b</div>'
+            . '<div style="border:double 3mm red;border-radius:2mm;width:70mm;height:20mm">c</div>'
+            . '<div style="border-left:double 3mm red;border-top:double 1mm blue;border-radius:9mm 0 0 0;width:70mm;height:20mm">d</div>'
+            . '<div style="border:solid 2mm red;border-top:double 2mm blue;border-radius:8mm;width:70mm;height:20mm">e</div></page>',
+        'hash' => '1e9f3593859db841e1f1ef727c59a83eb763f940',
     ],
     'legend-after-content' => [
         'desc' => 'legend that is not the first tag of its fieldset, and legend with a table',
