@@ -4,12 +4,12 @@ require dirname(__DIR__).'/fixtures.php';
 
 return [
     'links-and-anchors' => [
-        'desc' => 'external links, internal links and anchors, in a text, in cells, in a justified text and in a list (known bug: an anchor with a # gives a PDF with a syntax error)',
+        'desc' => 'external links, internal links and anchors, in a text, in cells, in a justified text and in a list',
         'html' => "<style>a{font-size:14pt}</style><page>$links<table border=\"1\"><tr><td style=\"width:60mm\">$links</td>"
             . "<td>$links</td></tr></table><div style=\"text-align:justify;width:70mm\">$links"
             . "<a href=\"http://long\">$lorem</a></div><ul><li>$links</li></ul></page><page><a name=\"in\">target</a>"
             . "<a href=\"#n2\">back</a></page>",
-        'hash' => 'ebbbfae6b938f8f3127ebaf2a39575eb97e02c1c',
+        'hash' => 'f30ce4abb343c7b56a37e5b4179dc21f7054d3b3',
     ],
     'link-in-page-header' => [
         'desc' => 'internal and external links in the header of each page',
