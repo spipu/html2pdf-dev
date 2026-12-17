@@ -52,12 +52,17 @@ return [
             . '</page>',
         'hash' => '80f6d20d32984e6745913f464f0da60bbdae36fc',
     ],
-    'bigger-than-the-page' => [
-        'desc' => 'div with a content higher than the page, then div wider than the page (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page><div style="border:solid 1px red">' . str_repeat('line<br>', 90)
-            . '</div><div style="width:300mm;border:solid 1px">wide</div></page>',
-        'hash' => '0f805fb8166a9eb90a22d66421fc34e806f38c6b',
+    'higher-than-the-page' => [
+        'desc' => 'div with a content higher than the page: an exception is thrown',
+        'html' => '<page><div style="border:solid 1px red">' . str_repeat('line<br>', 90) . '</div></page>',
+        'hash' => 'dda35cd73bc26d2b767a36d0d761c40c23e28a90',
     ],
+    'wider-than-the-page' => [
+        'desc' => 'div wider than the page: it is cut by the page',
+        'html' => '<page><div style="width:300mm;border:solid 1px">wide</div>after</page>',
+        'hash' => 'd89c2fbce9d75f4cc68f6082d0e4747b5261a243',
+    ],
+
     'background-image' => [
         'desc' => 'background image of a div with rounded corners and a double border, and of a table',
         'html' => '<page><div style="background-image:url(' . $logo
@@ -78,13 +83,13 @@ return [
         'hash' => 'eb0e4c35f5d4368a3a6695e8811fce2f9ccd1e01',
     ],
     'pre-and-code' => [
-        'desc' => 'pre and code tags with a CSS style, empty, in a div and in cells, and pre on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
+        'desc' => 'pre and code tags with a CSS style, empty, in a div and in cells, and pre that goes to the next page',
         'html' => "<style>pre{color:red;margin:3mm} code{font-size:8pt;background:#EEE}</style><page>a"
             . "<pre style=\"border:solid 1px;padding:2mm\">x  y\n  <b>z</b>\n\tt</pre>b"
             . "<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table><tr><td>"
             . "<pre>td\n td2</pre></td><td style=\"text-align:right\">r<code>q  r</code></td></tr></table><pre>"
-            . str_repeat("line  x\n", 90) . "</pre>end</page>",
-        'hash' => 'ddef0b9d364f422bdab80f59d86a92b1d1b99add',
+            . str_repeat("line  x\n", 60) . "</pre>end</page>",
+        'hash' => '6dffa4bf12a5eb403f2481bc968ed90e6b40695d',
     ],
     'centered-absolute' => [
         'desc' => 'automatic margins on div and draw tags with an absolute or relative position',

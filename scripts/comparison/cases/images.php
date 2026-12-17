@@ -66,11 +66,11 @@ return [
         'hash' => 'ec0cb4733463a43f0957000b0cc62bfdfbf8bd23',
     ],
     'on-several-pages' => [
-        'desc' => 'images, paragraphs and horizontal lines in blocks with a border, on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page><div style="border:solid 1px">' . str_repeat('text '.$image('width:30mm'),90)
-            . '</div><div style="border:solid 1px">' . str_repeat('<p>par</p><hr>', 60) . '</div></page>',
-        'hash' => '64842b05426ef171864949e4eb2851094b09e517',
+        'desc' => 'images in a text, paragraphs and horizontal lines, on several pages',
+        'html' => '<page>' . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
+        'hash' => '22ba034fefa8c58cf1540a64d1a53897dd5ed215',
     ],
+
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
         'html' => $missingImages,

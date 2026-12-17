@@ -106,6 +106,7 @@ These bugs are fixed since this version:
 * `blocks-blocks-in-cells`, `blocks-borders-and-rotations`, `blocks-centered-absolute`, `blocks-fieldset-*`, `blocks-legend-*`,
   `blocks-positions-*`, `blocks-pre-and-code`, `images-float-and-table`, `images-in-text`, `pages-formats-*`, `pages-hidden-*`,
   `pages-page-groups`, `texts-alignments-*`, `texts-on-several-pages`, `texts-tags-*`: a block starts a new line, at the left of its parent
+* `blocks-higher-than-the-page`: a block that does not fit on one page is refused
 * `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`
 * `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only
 * `forms-input-default-type`: the `multiple` attribute without value is used

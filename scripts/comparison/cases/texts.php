@@ -29,11 +29,12 @@ return [
     ],
     'on-several-pages' => [
         'desc' => 'long texts on several pages, div with a hidden overflow, justified text with page numbers, footer on several lines (known bug: the page number is the one of the first page)',
-        'html' => "<page backbottom=\"15mm\"><page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem,14)
-            . "<div style=\"overflow:hidden;height:20mm;text-align:justify\">" . str_repeat($lorem,3)
-            . "</div><div style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</div></page>",
-        'hash' => 'bc65be4eca50c3bd52a9711cfad85faedc87da0b',
+        'html' => "<page backbottom=\"15mm\"><page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem, 14)
+            . "<div style=\"overflow:hidden;height:20mm;text-align:justify\">" . str_repeat($lorem, 3)
+            . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
+        'hash' => '36456c92d305ee7b97e4ca2d7e91e8013262757a',
     ],
+
     'in-cells' => [
         'desc' => 'long texts, long word and multiple spaces in cells, and justified text around a floating image',
         'html' => "<page><table border=\"1\"><tr><td style=\"width:40mm;text-align:justify\">$lorem</td>"
@@ -42,20 +43,22 @@ return [
         'hash' => 'e28d256bcefd84f8fdb140073637a4679d2cdbbf',
     ],
     'long-sentence' => [
-        'desc' => 'sentence of 1100 words in a narrow div: the limit of the number of lines is not reached (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page><div style="width:10mm">' . str_repeat('word ', 1100) . '</div></page>',
-        'hash' => '3c4e93994138fa3973a10ed0322c4241d70e3797',
+        'desc' => 'sentence of 1100 words with one word per line: it has more lines than the limit, an exception is thrown',
+        'html' => '<page><p style="margin-left:189mm">' . str_repeat('word ', 1100) . '</p></page>',
+        'hash' => '4a5f16e9f4a95c38b493346cb66e4e5c17c6dbd5',
     ],
+
     'long-preformatted' => [
         'desc' => 'long lines in pre and code tags: they are not cut',
         'html' => "<page><pre>$longWord $lorem</pre><code>$lorem</code></page>",
         'hash' => '648df0e2fbaf85c6cf69e18cc07b0204947cd664',
     ],
-    'narrow-block-on-several-pages' => [
-        'desc' => 'div with the width of one word, on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page><div style="width:8mm">' . $words . '</div></page>',
-        'hash' => '9bd4fca8444965f234fdb9bec6115b9a7e75b78e',
+    'narrow-paragraph-on-several-pages' => [
+        'desc' => 'paragraph with the width of some words, on many pages',
+        'html' => '<page><p style="margin-left:150mm">' . $words . '</p></page>',
+        'hash' => '1a53b646aa33fb6250e103501393c43bfeb83c56',
     ],
+
     'multiple-spaces' => [
         'desc' => 'multiple spaces in narrow div, justified or not, and div with spaces only',
         'html' => '<page><div style="width:21mm">' . str_repeat(' a   bbbbbbbbb  c ', 20)
@@ -70,18 +73,19 @@ return [
             . '<page_header>z</page_header>b</p></page>',
         'hash' => '2406253899fb5b12cde161c2b9f8d4342c8f7ce7',
     ],
-    'blocks-on-several-pages' => [
-        'desc' => 'justified and centered texts in blocks with a border and a background, on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page backtop="10mm"><div style="border:solid 1px red;width:60mm;background:#EEE">' . str_repeat($lorem,9)
-            . '</div><p style="text-align:justify">' . str_repeat($lorem,12)
-            . '</p><div style="text-align:center;border:solid 1px">' . str_repeat("aa bb cccccc ", 900) . '</div></page>',
-        'hash' => '09283c4fecab0bba6a17edd76af2cfe9ff49ad39',
+    'aligned-paragraphs-on-several-pages' => [
+        'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',
+        'html' => '<page backtop="10mm"><p style="text-align:right;margin:0 60mm">' . str_repeat($lorem, 9)
+            . '</p><p style="text-align:justify">' . str_repeat($lorem, 12)
+            . '</p><p style="text-align:center">' . str_repeat('aa bb cccccc ', 900) . '</p></page>',
+        'hash' => 'd91fd4ef7808c6107e4dc5a53bd914422e24b8be',
     ],
+
     'containers-on-several-pages' => [
-        'desc' => 'long texts in a list, a title, a blockquote and a span with a background, on several pages (known bug: the width, the border and the left margin of a block taller than a page are wrong)',
-        'html' => '<page><ul><li>' . str_repeat($lorem,4) . '</li></ul><h1>' . str_repeat('title ', 300)
-            . '</h1><blockquote style="border:solid 1px">' . str_repeat('quote ', 3000)
-            . '</blockquote><span style="background:yellow">' . str_repeat('span ', 2500) . '</span></page>',
-        'hash' => 'ad3f89ef4293d09be2421038c94d53ac4abaeb9b',
+        'desc' => 'long texts in a list, a title, and a span with a background, on several pages',
+        'html' => '<page><ul><li>' . str_repeat($lorem, 4) . '</li></ul><h1>' . str_repeat('title ', 300)
+            . '</h1><span style="background:yellow">' . str_repeat('span ', 2500) . '</span></page>',
+        'hash' => 'dc72ac364680525c401e7edba4d262f7f6edccbb',
     ],
+
 ];
