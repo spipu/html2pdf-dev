@@ -34,7 +34,6 @@ return [
             . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
         'hash' => '36456c92d305ee7b97e4ca2d7e91e8013262757a',
     ],
-
     'in-cells' => [
         'desc' => 'long texts, long word and multiple spaces in cells, and justified text around a floating image',
         'html' => "<page><table border=\"1\"><tr><td style=\"width:40mm;text-align:justify\">$lorem</td>"
@@ -47,7 +46,6 @@ return [
         'html' => '<page><p style="margin-left:189mm">' . str_repeat('word ', 1100) . '</p></page>',
         'hash' => '4a5f16e9f4a95c38b493346cb66e4e5c17c6dbd5',
     ],
-
     'long-preformatted' => [
         'desc' => 'long lines in pre and code tags: they are not cut',
         'html' => "<page><pre>$longWord $lorem</pre><code>$lorem</code></page>",
@@ -58,7 +56,6 @@ return [
         'html' => '<page><p style="margin-left:150mm">' . $words . '</p></page>',
         'hash' => '1a53b646aa33fb6250e103501393c43bfeb83c56',
     ],
-
     'multiple-spaces' => [
         'desc' => 'multiple spaces in narrow div, justified or not, and div with spaces only',
         'html' => '<page><div style="width:21mm">' . str_repeat(' a   bbbbbbbbb  c ', 20)
@@ -80,7 +77,6 @@ return [
             . '</p><p style="text-align:center">' . str_repeat('aa bb cccccc ', 900) . '</p></page>',
         'hash' => 'd91fd4ef7808c6107e4dc5a53bd914422e24b8be',
     ],
-
     'containers-on-several-pages' => [
         'desc' => 'long texts in a list, a title, and a span with a background, on several pages',
         'html' => '<page><ul><li>' . str_repeat($lorem, 4) . '</li></ul><h1>' . str_repeat('title ', 300)

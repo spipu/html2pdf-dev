@@ -66,10 +66,16 @@ return [
         'hash' => 'b4a71d0711be324b9c5ebeac01ce1613da844af9',
     ],
     'table-in-thead' => [
-        'desc' => 'table with its own header in the header of a table, on several pages (known bug: the rows are drawn over the header)',
+        'desc' => 'table with its own header in the header of a table, on several pages',
         'html' => '<page><table border="1"><thead><tr><td><table border="1"><thead><tr><td>in</td></tr></thead><tr>'
             . '<td>x</td></tr></table></td></tr></thead>' . str_repeat('<tr><td>row<br>row</td></tr>', 50) . '</table></page>',
-        'hash' => '6c2c1463367654d4a8ebcb478bc2feda3ba46d85',
+        'hash' => '7d3e0c230808823a9dbbc91a3617360bf1953bb0',
+    ],
+    'table-in-tfoot' => [
+        'desc' => 'table with its own footer in the footer of a table, on several pages',
+        'html' => '<page><table border="1"><tfoot><tr><td><table border="1"><tfoot><tr><td>in</td></tr></tfoot>'
+            . '<tr><td>x</td></tr></table></td></tr></tfoot>' . str_repeat('<tr><td>row<br>row</td></tr>', 50) . '</table></page>',
+        'hash' => '48465e423afd8df95e9b6feaa56e53d7dc9c89ec',
     ],
     'table-in-page-header' => [
         'desc' => 'table in the header of the page, above a table on several pages',

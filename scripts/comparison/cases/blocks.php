@@ -62,7 +62,6 @@ return [
         'html' => '<page><div style="width:300mm;border:solid 1px">wide</div>after</page>',
         'hash' => 'd89c2fbce9d75f4cc68f6082d0e4747b5261a243',
     ],
-
     'background-image' => [
         'desc' => 'background image of a div with rounded corners and a double border, and of a table',
         'html' => '<page><div style="background-image:url(' . $logo

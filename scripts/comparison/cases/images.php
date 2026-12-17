@@ -70,7 +70,6 @@ return [
         'html' => '<page>' . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
         'hash' => '22ba034fefa8c58cf1540a64d1a53897dd5ed215',
     ],
-
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
         'html' => $missingImages,

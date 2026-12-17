@@ -38,8 +38,13 @@ foreach (glob(__DIR__ . '/cases/*.php') as $file) {
             '/(\n    \'' . preg_quote($name, '/') . '\' => \[\n.*?\n        \'hash\' => \')[0-9a-f]*\'/s',
             '${1}' . $hash . '\'',
             $code,
-            1
+            1,
+            $nbReplacements
         );
+        if ($isUpdate && ($nbReplacements !== 1)) {
+            fwrite(STDERR, "ERROR - can not write the signature of $theme-$name: one key per line is needed, see README.md\n");
+            exit(1);
+        }
     }
 
     if ($isUpdate) {

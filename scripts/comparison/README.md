@@ -113,6 +113,7 @@ These bugs are fixed since this version:
 * `lists-long-numbers`: `az` instead of `` b` ``
 * `lists-image-bullets`: the fill color set before the image is not the same, but the display is identical
 * `pages-end-last-page-after-aligned-text`: the last line is no longer stretched
+* `tables-table-in-thead`, `tables-table-in-tfoot`: the nested header and footer are complete
 * `svg-*`: a `draw` tag in a measured content, or that starts a new line, no longer raises an error
 
 ## With another PDF engine (tc-lib-pdf)
