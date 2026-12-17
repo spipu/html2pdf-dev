@@ -4,10 +4,10 @@ require dirname(__DIR__).'/fixtures.php';
 
 return [
     'table-in-centered-paragraph' => [
-        'desc' => 'table in a centered paragraph and in a centered div (known bug: the text after the table is no longer centered)',
+        'desc' => 'table in a centered paragraph and in a centered div',
         'html' => '<page><p style="text-align:center">before <table><tr><td>t</td></tr></table> after</p>'
             . '<div style="text-align:center">x<table align="center"><tr><td>t</td></tr></table></div></page>',
-        'hash' => '6f25b504d14d1fe49a2e3a8f4fc4d100df9513b7',
+        'hash' => '9912ef9e8e7f70c7bd8e9a9bc63563e58c66c420',
     ],
     'headings' => [
         'desc' => 'h1 to h6, with and without CSS style, in the page, in cells and in a div',

@@ -37,7 +37,7 @@ return [
     'form-in-nobreak' => [
         'desc' => 'form in a nobreak tag: its content is measured before being drawn',
         'html' => "<page><nobreak><form>$fields</form></nobreak></page>",
-        'hash' => 'e0a22ce19670a95ae03ac2e49e1b6cd5d7b61bd4',
+        'hash' => '78901fc682dc879b4e821dd2c18a0f3ce2b7e01a',
     ],
     'select-at-the-end-of-line' => [
         'desc' => 'select tag that does not fit at the end of the line, with spaces between its options',

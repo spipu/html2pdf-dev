@@ -50,7 +50,7 @@ return [
         'desc' => 'list in a centered text, item with an image only, and empty item',
         'html' => '<page><div style="text-align:center">a<ul style="width:50mm"><li>b</li><li><img src="' . $logo
             . '" style="width:10mm"></li></ul></div><ul><li></li><li>x <b>y</b><br>z</li></ul></page>',
-        'hash' => 'db8c0ed52303e7b0f37cad6724e818ffaae258fe',
+        'hash' => 'd590a0f8eecee9b22e8e72050a6997d03a2a1dd8',
     ],
     'roman-limit' => [
         'desc' => 'upper case roman numbers around their limit of 3999',

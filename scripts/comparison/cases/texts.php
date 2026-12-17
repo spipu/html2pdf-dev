@@ -8,7 +8,7 @@ return [
         'html' => '<page><div style="text-align:justify;width:70mm">' . str_repeat('lorem ipsum dolor ', 20)
             . '<table><tr><td>x</td></tr></table>' . str_repeat('sit amet ', 20)
             . "</div><pre style=\"border:solid 1px\">a\n  b</pre><pre>c</pre></page>",
-        'hash' => 'd33345752082093aa4b1c49df0558e671a66ac90',
+        'hash' => 'd8f8b79b26b5ae93a0e748db7e35e4515e1a75ff',
     ],
     'alignments-and-long-words' => [
         'desc' => 'left, justified, right and centered texts, and words longer than the line (known bug: the width of a p tag is ignored)',
@@ -64,11 +64,11 @@ return [
         'hash' => '347f7e59678b54fac4d7ff5caa7073e16debe585',
     ],
     'tags-that-end-a-line' => [
-        'desc' => 'all the tags that end a line, in a text aligned on the right and in a centered paragraph (known bug: the text after a table or a nobreak tag is no longer aligned)',
+        'desc' => 'all the tags that end a line, in a text aligned on the right and in a centered paragraph',
         'html' => '<page><div style="text-align:right">abc <table><tr><th>t</th></tr></table> def <ul><li>x</li></ul> ghi '
             . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a'
             . '<page_header>z</page_header>b</p></page>',
-        'hash' => '2406253899fb5b12cde161c2b9f8d4342c8f7ce7',
+        'hash' => '6fd59f2e386af00506807d5590a4afaa7419459d',
     ],
     'aligned-paragraphs-on-several-pages' => [
         'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',
