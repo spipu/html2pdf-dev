@@ -58,6 +58,14 @@ return [
             . 'e</page>',
         'hash' => '264b0d23f87816c634697c9b180a92aaae2842c7',
     ],
+    'at-the-end-of-the-page' => [
+        'desc' => 'table with a header and a footer that starts at the end of a page: it goes to the next page if the first row does not fit',
+        'html' => '<page>' . str_repeat('a<br>', 70) . '<table border="1" style="background:#EEE"><thead><tr><td>head</td></tr></thead>'
+            . '<tfoot><tr><td>foot</td></tr></tfoot><tr><td>row 1</td></tr><tr><td>row 2</td></tr></table>after</page>'
+            . '<page>' . str_repeat('a<br>', 72) . '<table border="1" style="background:#EEE"><thead><tr><td>head</td></tr></thead>'
+            . '<tfoot><tr><td>foot</td></tr></tfoot><tr><td>row 1</td></tr><tr><td>row 2</td></tr></table>after</page>',
+        'hash' => 'd4e72cbc52f747f3289c0871cc6ab54b5f73d70c',
+    ],
     'border-collapse-on-several-pages' => [
         'desc' => 'table with collapsed borders, header and footer, on several pages',
         'html' => '<page backtop="10mm"><table style="border-collapse:collapse;width:100%"><thead><tr>'
