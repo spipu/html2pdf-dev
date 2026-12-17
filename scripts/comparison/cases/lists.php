@@ -72,6 +72,6 @@ return [
                 '<ul style="background:#CFC"><li style="width:50%">' . substr($lorem, 0, 47) . '</li></ul>',
             ]
         )) . '</page>',
-        'hash' => '1bfc6997b641172259d8386df8e2352ce2b077ff',
+        'hash' => '57e4a064828a4c86e187cd0df636747c6bc52583',
     ],
 ];

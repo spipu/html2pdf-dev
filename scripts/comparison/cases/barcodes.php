@@ -8,7 +8,7 @@ return [
         'html' => "<page>$barcodes<table border=\"1\"><tr><td>$barcodes</td>"
             . "<td style=\"width:60mm\">x<barcode value=\"1\"></barcode></td></tr></table>"
             . "<div style=\"text-align:right\">z<barcode value=\"2\" style=\"width:30mm\"></barcode></div></page>",
-        'hash' => '445ef5c048fe463ea5472484c30ec8ed73055f56',
+        'hash' => 'e21d9b27f2394b400151e8454fd362bd2e3ecc49',
     ],
     'qrcodes' => [
         'desc' => 'qrcode tags: error correction levels, sizes, colors, with or without border, empty value, in a table, a centered text and a list',

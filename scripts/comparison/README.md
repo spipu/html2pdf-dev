@@ -128,6 +128,8 @@ These bugs are fixed since this version:
 * `pages-end-last-page-after-aligned-text`: the last line is no longer stretched
 * `paragraphs-horizontal-lines`, `paragraphs-horizontal-lines-on-several-pages`: the width of a `hr` tag is used, and it stays in its parent
 * `paragraphs-table-in-centered-paragraph`, `texts-justified-with-table`: the text after a table is aligned
+* `barcodes-barcodes`, `links-links-and-anchors`, `lists-width`, `paragraphs-horizontal-lines`, `tables-border-collapse`, `tables-cells-size`,
+  `texts-in-cells`: the padding and the borders of a cell are added once to its size
 * `tables-col-without-width`, `tables-without-row`: the header and the footer of a table without row are displayed
 * `tables-table-in-thead`, `tables-table-in-tfoot`: the nested header and footer are complete
 * `svg-*`: a `draw` tag in a measured content, or that starts a new line, no longer raises an error

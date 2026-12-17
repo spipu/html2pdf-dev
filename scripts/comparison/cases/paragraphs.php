@@ -40,7 +40,7 @@ return [
             . "<td>$horizontalLines</td></tr></table>"
             . "<div style=\"text-align:center;width:80mm;font-size:20pt\">$horizontalLines</div>"
             . "<p style=\"text-align:right\">$horizontalLines</p></page>",
-        'hash' => '3043842cedd04cd19d120655ea5dafb032df46b4',
+        'hash' => 'cb07a7408eb1c444ff5bfd6a546d6932a91de020',
     ],
     'horizontal-lines-on-several-pages' => [
         'desc' => 'hr and br tags on several pages, then hr tag next to a floating image',

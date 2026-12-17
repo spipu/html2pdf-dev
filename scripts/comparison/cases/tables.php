@@ -19,7 +19,7 @@ return [
             . '<th style="border:solid 1px">i</th></tr></thead><tr><td style="border:solid 1px">1</td>'
             . '<td style="border:solid 1px;width:30mm">2</td></tr><tr><td style="border:solid 1px">3</td>'
             . '<td style="border:solid 1px">4</td></tr></table></page>',
-        'hash' => '006668502888b4cbecec294680363bbe92504e91',
+        'hash' => 'eb518187eb346e79a628d6dd3a3bef1653650255',
     ],
     'table-on-several-pages' => [
         'desc' => 'table with a border and a background on several pages: the header and the footer are on each page',
@@ -119,5 +119,16 @@ return [
         'html' => '<page><table><col><col style="color:red"><col style="width:20mm"><tr><td colspan="2">a</td><td>b</td></tr></table>'
             . '<table><thead><tr><td>only head</td></tr></thead></table><table><tr></tr></table>x</page>',
         'hash' => 'd6fe3a14dcbf9c2a43acd117da827da71a5238cc',
+    ],
+    'cells-size' => [
+        'desc' => 'cells with a fixed width and height, or with a width in percent, with paddings and borders, under a div with the same size',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($style) => '<div style="width:50mm;height:8mm;background:#FCC;' . $style . '">div</div>'
+                . '<table cellspacing="0"><tr><td style="width:50mm;height:8mm;background:#CFC;' . $style . '">td</td></tr></table>'
+                . '<div style="width:60mm"><table cellspacing="0" style="width:100%"><tr><td style="width:100%;background:#CCF;' . $style
+                . '">a text that is on one line only</td></tr></table></div><br>',
+            ['padding:0', 'padding:5mm', 'padding:0;border:solid 1mm #900', 'padding:2mm 4mm 1mm 3mm;border:solid 1mm #900']
+        )) . '<table><tr><th style="width:20mm;border:solid 1px">a</th><td style="width:20mm;border:solid 1px">b</td></tr></table></page>',
+        'hash' => 'b2830edf90c9d19923921ac4277f69e803c5125c',
     ],
 ];
