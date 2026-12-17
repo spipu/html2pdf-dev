@@ -40,7 +40,6 @@ and because the content of a PDF depends on the environment (PHP, zlib, GD): bot
 ```bash
 ./scripts/compare.sh HEAD      # the changes that are not committed
 ./scripts/compare.sh HEAD~1    # the last commit too
-./scripts/compare.sh 36d9357   # the code before the extraction of the tags into extensions
 ```
 
 The git version must have the `setGenerationDateTime` and `getTcpdf` methods of `Html2Pdf` (not the case of v5.4.0).
@@ -97,42 +96,6 @@ The cases are in `cases/`, one file per theme. Each case is an array, with one k
 ```
 
 The HTML contents used by several cases are in `fixtures.php`. Add a case for each bug that the comparison did not see.
-
-## Expected differences with 36d9357
-
-These bugs are fixed since this version:
-
-* `blocks-blocks-in-cells`, `blocks-borders-and-rotations`, `blocks-centered-absolute`, `blocks-fieldset-*`, `blocks-legend-*`,
-  `blocks-positions-*`, `blocks-pre-and-code`, `images-float-and-table`, `images-in-text`, `pages-formats-*`, `pages-hidden-*`,
-  `pages-page-groups`, `texts-alignments-*`, `texts-on-several-pages`, `texts-tags-*`: a block starts a new line, at the left of its parent
-* `blocks-background-image`, `blocks-border-radius-types`, `blocks-double-border-radius`: the double borders with rounded corners
-* `blocks-overflow-hidden`: the content of a block with a rotation of 90 degrees has the width of the block
-* `blocks-borders-and-rotations`, `blocks-content-in-percent`, `blocks-fieldset-*`, `blocks-legend-after-content`, `blocks-positions-*`, `lists-width`,
-  `paragraphs-paragraphs`, `texts-alignments-*`, `texts-tags-*`: the content of a block with a padding or a border does not enlarge it
-* `blocks-higher-than-the-page`: a block that does not fit on one page is refused
-* `forms-empty-option`, `forms-empty-textarea`, `forms-option-without-value`
-* `forms-aligned-fields`, `forms-fields-*`, `forms-form-in-*`: the fields with `readonly="readonly"` are read only
-* `forms-input-default-type`: the `multiple` attribute without value is used
-* `images-aligned-texts-around-floats`, `images-in-text`, `texts-in-cells`: the position of the floating images, and the alignment of the texts next to them
-* `images-justified-lines-with-images`, `links-links-and-anchors`: the spaces of a justified line have all the same width
-* `images-justified-lines-with-images`: the justified lines before, with and after an image, a `draw` or an inline `div`
-* `images-at-the-start-of-a-line`, `images-sizes`: the position and the height of a line that starts with an image
-* `links-links-and-anchors`: the link to an anchor that contains a `#` is right
-* `texts-justified-unicode-fonts`, `links-links-and-anchors`: the texts with a Unicode font are justified, and the underline has the width of the text
-* all the other cases with a justified text: the spacing of the words is written by TCPDF, with more decimals, but the display is identical
-* `texts-lines-cut-next-to-inline-tags`: the lines that are cut before or after an inline tag, or that contain a `&nbsp;`, are aligned
-* `lists-in-centered-text`, `lists-nested`, `lists-width`, `paragraphs-paragraphs`, `tables-nested-tables-and-lists`,
-  `texts-containers-on-several-pages`, `texts-tags-that-end-a-line`: a list has the width of its parent
-* `lists-long-numbers`: `az` instead of `` b` ``
-* `lists-image-bullets`: the fill color set before the image is not the same, but the display is identical
-* `pages-end-last-page-after-aligned-text`: the last line is no longer stretched
-* `paragraphs-horizontal-lines`, `paragraphs-horizontal-lines-on-several-pages`: the width of a `hr` tag is used, and it stays in its parent
-* `paragraphs-table-in-centered-paragraph`, `texts-justified-with-table`: the text after a table is aligned
-* `barcodes-barcodes`, `links-links-and-anchors`, `lists-width`, `paragraphs-horizontal-lines`, `tables-border-collapse`, `tables-cells-size`,
-  `texts-in-cells`: the padding and the borders of a cell are added once to its size
-* `tables-col-without-width`, `tables-without-row`: the header and the footer of a table without row are displayed
-* `tables-table-in-thead`, `tables-table-in-tfoot`: the nested header and footer are complete
-* `svg-*`: a `draw` tag in a measured content, or that starts a new line, no longer raises an error
 
 ## With another PDF engine (tc-lib-pdf)
 
