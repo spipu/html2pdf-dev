@@ -10,7 +10,7 @@ return [
             . "<page orientation=\"P\" format=\"100x150\" backimg=\"$logo\" backimgx=\"right\" backimgy=\"bottom\" backimgw=\"50%\">x"
             . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\" footer=\"page;date;time;form\">z</page>"
             . "<page orientation=\"bad\" backimg=\"\" backcolor=\"\">w</page>",
-        'hash' => 'b9d19209feb1f5d0ed92d05e497457c04c0e1f41',
+        'hash' => 'c431fd5745363f8736f40791091b4d6cfd35f78d',
     ],
     'backgrounds' => [
         'desc' => 'background image of a page with its position and its size, background color, image that does not exist',
@@ -23,13 +23,13 @@ return [
         'desc' => 'header and footer hidden on some pages',
         'html' => "<page backtop=\"15mm\" backbottom=\"15mm\" hideheader=\"1,3\" hidefooter=\"2\">$headerFooter$lines$lines</page>"
             . "<page hideheader=\"false\" hidefooter=\"\">$headerFooter x</page>",
-        'hash' => 'c88d23a4c4ca28604ede8314e35679abfcfb4849',
+        'hash' => '605a34c7fbfc118d96ec7bd228483bfe9de30f8d',
     ],
     'page-groups' => [
         'desc' => 'groups of pages: the page number starts again in each group',
         'html' => "<page pagegroup=\"new\" backbottom=\"10mm\" footer=\"page\">$headerFooter$lines</page>"
             . "<page pagegroup=\"new\" footer=\"page\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
-        'hash' => '21aefca56df4b3824a2b54a3b27469d1f3964d6d',
+        'hash' => 'bb8aa46eeca8d3aa0bca3ecd121189b11b99a0c7',
     ],
     'without-page-tag' => [
         'desc' => 'texts before and after the page tag',

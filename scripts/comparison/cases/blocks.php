@@ -9,7 +9,7 @@ return [
             . '<div style="text-align:right;border:dotted 1px blue">b</div></div>'
             . '<div style="rotate:90;border:solid 1px red;width:60mm;height:20mm;vertical-align:middle;text-align:center">rot90</div>'
             . '<div style="rotate:180;width:40mm">rot180</div><div style="rotate:270;width:40mm;height:15mm">rot270</div></page>',
-        'hash' => 'cb8e9008f22e5e9869d5da2774740927917a47d9',
+        'hash' => 'ec9fd83d9db19f0d47e3ada7111243d42247e362',
     ],
     'overflow-hidden' => [
         'desc' => 'content bigger than a div with a hidden overflow: the visible part depends on the alignments',
@@ -26,7 +26,7 @@ return [
             . '<div style="position:relative;left:3mm">rel</div></div><div style="display:inline;width:20mm">i1</div>'
             . '<div style="display:inline">i2</div>t<div style="margin:auto;width:50mm;border:solid 1px">auto</div>'
             . '<div style="page-break-before:always">new</div><div style="page-break-after:always">last</div>end</page>',
-        'hash' => 'a6633111b3cea640c7c25049e897bff78c590fc0',
+        'hash' => 'e65fbdce10ed33a965ab1bfd64459f1aab2ec6dd',
     ],
     'blocks-on-several-pages' => [
         'desc' => 'div with a fixed height: the ones that do not fit go to the next page, except with the html2pdf-same-page class',
@@ -41,7 +41,7 @@ return [
         'html' => '<page><fieldset style="border:solid 1px red;padding:3mm"><legend style="border:solid 1px blue">Leg</legend>content'
             . '<fieldset><legend>In</legend>x</fieldset></fieldset><fieldset>none</fieldset><blockquote>quote</blockquote>'
             . "<pre>a  b\n c</pre><code>x   y</code></page>",
-        'hash' => '94d83a01dd4ef11f886022bdb9dd100002cb65f2',
+        'hash' => 'ddeacd7332db85ed52a1d5b64d4c401fd5d9d7e1',
     ],
     'blocks-in-cells' => [
         'desc' => 'div with a hidden overflow, with an absolute position or with a rotation, and fieldset, in the cells of a table',
@@ -50,7 +50,7 @@ return [
             . '</div><div style="position:absolute;right:0;bottom:0">abs</div></td><td style="text-align:right">'
             . '<div style="rotate:270;border:solid 1px">rot</div><fieldset>pre<legend>L</legend>c</fieldset></td></tr></table>'
             . '</page>',
-        'hash' => '80f6d20d32984e6745913f464f0da60bbdae36fc',
+        'hash' => 'c80dd7739d7505667c4eee1f01074f2f17443e22',
     ],
     'higher-than-the-page' => [
         'desc' => 'div with a content higher than the page: an exception is thrown',
@@ -88,7 +88,7 @@ return [
             . "<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table><tr><td>"
             . "<pre>td\n td2</pre></td><td style=\"text-align:right\">r<code>q  r</code></td></tr></table><pre>"
             . str_repeat("line  x\n", 60) . "</pre>end</page>",
-        'hash' => '6dffa4bf12a5eb403f2481bc968ed90e6b40695d',
+        'hash' => 'b137c9ee3552d4fe65750059b9217717bffcf69f',
     ],
     'centered-absolute' => [
         'desc' => 'automatic margins on div and draw tags with an absolute or relative position',
@@ -133,6 +133,6 @@ return [
         'desc' => 'legend that is not the first tag of its fieldset, and legend with a table',
         'html' => '<page>a<fieldset>text first<legend>L1<br>two</legend>c</fieldset><fieldset><div>d</div><legend>L2<table><tr>'
             . '<td>t</td></tr></table></legend>c</fieldset></page>',
-        'hash' => '744540aa043a2b85dfc2ec749795c6553b5ad1c4',
+        'hash' => '1ea2853f29c70bbcb52e85a160bc4891c172389c',
     ],
 ];

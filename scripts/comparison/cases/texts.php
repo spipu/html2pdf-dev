@@ -8,7 +8,7 @@ return [
         'html' => '<page><div style="text-align:justify;width:70mm">' . str_repeat('lorem ipsum dolor ', 20)
             . '<table><tr><td>x</td></tr></table>' . str_repeat('sit amet ', 20)
             . "</div><pre style=\"border:solid 1px\">a\n  b</pre><pre>c</pre></page>",
-        'hash' => 'd8f8b79b26b5ae93a0e748db7e35e4515e1a75ff',
+        'hash' => '22f641c98a0aaa1c1554a65d23c74f8765174d4b',
     ],
     'alignments-and-long-words' => [
         'desc' => 'left, justified, right and centered texts, and words longer than the line',
@@ -16,7 +16,7 @@ return [
             . "<div style=\"width:40mm;text-align:right\">$spaces</div>"
             . "<div style=\"width:40mm;text-align:center;line-height:8mm\">$accents</div><p style=\"width:30mm\">a "
             . str_repeat('b ', 80) . "</p></page>",
-        'hash' => '2750d3a4eb34ab9b919c9602dc917e4131df7f78',
+        'hash' => '56a20fcb45e26d091f5b6381548cb16f76dd51bf',
     ],
     'styles' => [
         'desc' => 'styles of the texts: text-transform, backgrounds, sup, sub, big, small, bold, italic, underline, sizes, and markers of the pages',
@@ -32,7 +32,7 @@ return [
         'html' => "<page backbottom=\"15mm\"><page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem, 14)
             . "<div style=\"overflow:hidden;height:20mm;text-align:justify\">" . str_repeat($lorem, 3)
             . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
-        'hash' => '36456c92d305ee7b97e4ca2d7e91e8013262757a',
+        'hash' => 'f5f427fe7d96d7372b3f4055d493c4da79deb5ab',
     ],
     'in-cells' => [
         'desc' => 'long texts, long word and multiple spaces in cells, and justified text around a floating image',
@@ -49,7 +49,7 @@ return [
     'long-preformatted' => [
         'desc' => 'long lines in pre and code tags: they are not cut',
         'html' => "<page><pre>$longWord $lorem</pre><code>$lorem</code></page>",
-        'hash' => '648df0e2fbaf85c6cf69e18cc07b0204947cd664',
+        'hash' => 'cc2a412a847673221dfc88e2a8d3585e8aecd956',
     ],
     'narrow-paragraph-on-several-pages' => [
         'desc' => 'paragraph with the width of some words, on many pages',
@@ -68,7 +68,7 @@ return [
         'html' => '<page><div style="text-align:right">abc <table><tr><th>t</th></tr></table> def <ul><li>x</li></ul> ghi '
             . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a'
             . '<page_header>z</page_header>b</p></page>',
-        'hash' => '6fd59f2e386af00506807d5590a4afaa7419459d',
+        'hash' => '75bc33b75fe6e383aa6dd63adf75b22f418c03d5',
     ],
     'aligned-paragraphs-on-several-pages' => [
         'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',

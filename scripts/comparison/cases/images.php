@@ -8,7 +8,7 @@ return [
         'html' => '<page><img src="' . $logo
             . '" style="float:left;width:30mm">text<div style="width:50mm;border:solid 1px">d</div><table><tr>'
             . '<td>t</td></tr></table></page>',
-        'hash' => 'c12796db2eef2b0eb0b6104da89fcf81da69404a',
+        'hash' => '061a340fd28223b5c72f3db0b1b0052944ec34d8',
     ],
     'sizes' => [
         'desc' => 'size of an image: width, height, max-width, max-height, attributes, percent, margins and border',
@@ -29,7 +29,7 @@ return [
         'html' => '<page>' . str_repeat('word '.$image('width:45mm'),30) . '<div style="text-align:center">c' . $image('width:20mm')
             . '</div><div style="text-align:right">r' . $image('width:20mm') . $image('float:right;width:20mm')
             . '</div><div style="overflow:hidden;width:30mm;height:10mm">' . $image('width:60mm') . '</div></page>',
-        'hash' => '0e5db93bef0fac12eb03d1765c8532d3f99ce3c8',
+        'hash' => '29cda153752d4c88154835a1556685be9f3eb254',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',

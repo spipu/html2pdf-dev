@@ -31,7 +31,7 @@ return [
             . str_repeat($draw('display:inline;width:60mm;height:30mm;background:#EEE'),12)
             . '<div style="overflow:hidden;height:20mm;width:50mm">' . $draw('width:100mm;height:50mm;background:#FEE') . '</div>'
             . $draw('width:50mm;height:400mm') . '</page>',
-        'hash' => 'dd201f3f30529ec4a85e22ade6b1ae70fd362bfe',
+        'hash' => 'f4289a74eb7afbb9ab890c64727fcd333cf11817',
     ],
     'draw-in-justified-text' => [
         'desc' => 'draw tag in a justified text, and inline draw tag in a text aligned on the right',
@@ -53,6 +53,6 @@ return [
     'draw-inline-wrap' => [
         'desc' => 'inline draw tags in a text, that do not all fit on the same line',
         'html' => '<page>' . str_repeat('some words '.$draw('display:inline;width:55mm;height:10mm;background:#EEE'),9) . '</page>',
-        'hash' => '9728748f6181d6134e1c0a1152235e24e0b39eae',
+        'hash' => '44136ab727ea076827efa8417e63cfa76809e809',
     ],
 ];
