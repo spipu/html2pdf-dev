@@ -83,5 +83,16 @@ return [
             . '</h1><span style="background:yellow">' . str_repeat('span ', 2500) . '</span></page>',
         'hash' => 'b910d20abc4559fe4ce09e2d1fcaa8933f61e67c',
     ],
-
+    'lines-cut-next-to-inline-tags' => [
+        'desc' => 'lines cut just before and just after each inline tag, in justified, right and centered texts, and with non breaking spaces',
+        'html' => '<page style="font-size:8pt">' . implode('', array_map(
+            static fn ($align) => '<div style="text-align:' . $align . ';width:60mm;border-right:solid 1px #F00">' . implode('', array_map(
+                static fn ($tag) => 'some words to write on the first line <' . $tag . '>' . strtok($tag, ' ') . ' longlonglong word</' . strtok($tag, ' ')
+                    . '> and the end of the text<br>',
+                ['a href="#a"', 'b', 'big', 'code', 'del', 'i', 'small', 'span', 'sub', 'sup', 'u']
+            )) . 'some&nbsp;words to write on&nbsp;the first line with non&nbsp;breaking&nbsp;spaces</div>',
+            ['justify', 'right', 'center']
+        )) . '</page>',
+        'hash' => 'fa5fec1a65717af9d581077349d7defeb3c7b302',
+    ],
 ];
