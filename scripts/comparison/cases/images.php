@@ -16,7 +16,7 @@ return [
             . $image('max-width:15mm') . $image('width:50mm;max-height:8mm')
             . $image('width:50mm;max-width:30mm;height:20mm;max-height:10mm') . $image('','width="50" height="20"') . 'c<br>'
             . $image('width:10mm;margin:3mm;border:solid 1mm red') . $image('width:50%') . '</page>',
-        'hash' => 'afc9c37efa3cab34f902ae905850dce05bf6c701',
+        'hash' => 'ee1ce6f08012c052fb957e9d2fe124178c772a8f',
     ],
     'floats' => [
         'desc' => 'texts around images with a float on the left, on the right, and with the align attribute',
@@ -29,7 +29,16 @@ return [
         'html' => '<page>' . str_repeat('word '.$image('width:45mm'),30) . '<div style="text-align:center">c' . $image('width:20mm')
             . '</div><div style="text-align:right">r' . $image('width:20mm') . $image('float:right;width:20mm')
             . '</div><div style="overflow:hidden;width:30mm;height:10mm">' . $image('width:60mm') . '</div></page>',
-        'hash' => '29cda153752d4c88154835a1556685be9f3eb254',
+        'hash' => 'b8b134d4f4f6ed9483f4522ad2a6e753f05e6eb1',
+    ],
+    'at-the-start-of-a-line' => [
+        'desc' => 'images that do not fit at the end of a line, in texts on the left, on the right, centered and justified',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($align) => '<div style="text-align:' . $align . ';width:70mm;border:solid 1px #999">a text that is long before an image '
+                . $image('width:22mm') . ' and the end</div><br>',
+            ['left', 'right', 'center', 'justify']
+        )) . '</page>',
+        'hash' => '6e7557e0a7159e0bde9b006b1312fa5fb81b9b89',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',
@@ -57,7 +66,7 @@ return [
     'bigger-than-the-page' => [
         'desc' => 'image wider and higher than the page',
         'html' => '<page>a' . $image('width:300mm;height:500mm') . 'b</page>',
-        'hash' => 'a215c380835a8731a14e31cc85680da6cd63c0d4',
+        'hash' => '706fe3105b05c236a146af9d2a6be461ee3bcb56',
     ],
     'height-only' => [
         'desc' => 'image with a height only: its width is calculated, limited by max-width',
@@ -68,7 +77,7 @@ return [
     'on-several-pages' => [
         'desc' => 'images in a text, paragraphs and horizontal lines, on several pages',
         'html' => '<page>' . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
-        'hash' => '22ba034fefa8c58cf1540a64d1a53897dd5ed215',
+        'hash' => 'e5f07cbe69d78330b18edae00df8a19471f6e715',
     ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
