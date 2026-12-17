@@ -98,6 +98,13 @@ return [
             . $draw('position:absolute;margin:auto;top:80mm;width:40mm;height:10mm') . '</page>',
         'hash' => 'a80dadbe1796ee0207869ea6b8fe9db6b35a9c47',
     ],
+    'text-after-absolute' => [
+        'desc' => 'texts before and after absolute div and draw tags with automatic margins: they are not moved',
+        'html' => '<page>a<div style="position:absolute;margin:auto;width:50mm;top:30mm;background:#EEE">abs</div>b<br>'
+            . '<div style="position:absolute;margin:auto;width:50mm;top:40mm;background:#EEE">abs</div>c<br>'
+            . '<draw style="position:absolute;margin:auto;width:50mm;height:5mm;top:50mm;background:#EEE"></draw>d</page>',
+        'hash' => 'b27f4440916a9574f07070de1fc7070e85bd48cf',
+    ],
     'background-repeat' => [
         'desc' => 'background image: all the repeat values, with positions in words, in mm and in percent',
         'html' => '<page><div style="background:url(' . $logo . ') no-repeat;width:80mm;height:30mm">a</div><div style="background:url('
