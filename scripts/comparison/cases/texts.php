@@ -68,7 +68,7 @@ return [
         'html' => '<page><div style="text-align:right">abc <table><tr><th>t</th></tr></table> def <ul><li>x</li></ul> ghi '
             . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a'
             . '<page_header>z</page_header>b</p></page>',
-        'hash' => '75bc33b75fe6e383aa6dd63adf75b22f418c03d5',
+        'hash' => 'd768164b377baf1b248a4e7776879293f7ab02e0',
     ],
     'aligned-paragraphs-on-several-pages' => [
         'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',
@@ -81,7 +81,7 @@ return [
         'desc' => 'long texts in a list, a title, and a span with a background, on several pages',
         'html' => '<page><ul><li>' . str_repeat($lorem, 4) . '</li></ul><h1>' . str_repeat('title ', 300)
             . '</h1><span style="background:yellow">' . str_repeat('span ', 2500) . '</span></page>',
-        'hash' => 'dc72ac364680525c401e7edba4d262f7f6edccbb',
+        'hash' => 'b910d20abc4559fe4ce09e2d1fcaa8933f61e67c',
     ],
 
 ];

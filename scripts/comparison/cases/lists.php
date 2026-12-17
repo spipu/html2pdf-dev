@@ -13,7 +13,7 @@ return [
         'html' => '<page>a<ul style="width:60mm"><li>one</li><li>two<ol style="list-style-type:upper-roman"><li>i</li><li>ii '
             . str_repeat('long ', 30) . '</li></ol></li></ul><ol><li style="list-style:square">sq</li><li>n</li></ol>'
             . str_repeat('<ul><li>'.str_repeat('item ', 80).'</li></ul>', 30) . '</page>',
-        'hash' => '7846db712a2bf336fbebfac611472d176c4b2282',
+        'hash' => '9ad1800b9358358fb1cfc4887def2c559bdddce7',
     ],
     'styles' => [
         'desc' => 'all the list styles, and an unknown one, for ul and ol, nested, with a start number',
@@ -25,7 +25,7 @@ return [
         'html' => '<page><ul style="list-style-image:url(' . $logo . ');border:solid 1px red;background:#EEE">'
             . '<li style="border:solid 1px blue;background:#FEE;text-transform:uppercase">a b</li><li>c</li></ul>'
             . '<ul style="text-transform:uppercase"><li>up</li></ul></page>',
-        'hash' => '444ee5a60ca052d29d9fdafcb5ffba5d94a6f32a',
+        'hash' => '597d313f0e80a2bbc074318a397ef0438176208d',
     ],
     'around-other-tags' => [
         'desc' => 'lists after a text, a paragraph or another list, and in a div, in a cell and in an item',
@@ -50,11 +50,28 @@ return [
         'desc' => 'list in a centered text, item with an image only, and empty item',
         'html' => '<page><div style="text-align:center">a<ul style="width:50mm"><li>b</li><li><img src="' . $logo
             . '" style="width:10mm"></li></ul></div><ul><li></li><li>x <b>y</b><br>z</li></ul></page>',
-        'hash' => 'd590a0f8eecee9b22e8e72050a6997d03a2a1dd8',
+        'hash' => '2a84f09dba4a3ea0f26a320d0df23734b7e1138d',
     ],
     'roman-limit' => [
         'desc' => 'upper case roman numbers around their limit of 3999',
         'html' => '<page><ol style="list-style-type:upper-roman;start:3998"><li>a</li><li>b</li><li>c</li></ol></page>',
         'hash' => '7b93628ec1c917bc7ccdfb44a7600c6888cac7e7',
+    ],
+    'width' => [
+        'desc' => 'lists in a block of 70 mm, nested, aligned on the right, with borders and paddings on the lists and on the items, and with a width',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($list) => '<div style="width:70mm;background:#FCC">' . $list . '</div>',
+            [
+                'block without list',
+                '<ul style="background:#CFC"><li>' . substr($lorem, 0, 83) . '</li><li>b</li></ul>',
+                '<ol style="background:#CFC"><li>a<ul style="background:#CCF"><li>' . substr($lorem, 0, 83) . '</li></ul></li></ol>',
+                '<ul style="background:#CFC;text-align:right"><li>' . substr($lorem, 0, 83) . '</li></ul>',
+                '<ul style="background:#CFC;border:solid 1mm #090;padding:2mm"><li>' . substr($lorem, 0, 83) . '</li></ul>',
+                '<ul style="background:#CFC"><li style="border:solid 1mm #090;padding:2mm">' . substr($lorem, 0, 83) . '</li></ul>',
+                '<ul style="background:#CFC;width:50mm"><li>' . substr($lorem, 0, 83) . '</li></ul>',
+                '<ul style="background:#CFC"><li style="width:50%">' . substr($lorem, 0, 47) . '</li></ul>',
+            ]
+        )) . '</page>',
+        'hash' => '547aabfcbfde2468dfb5ec1ee7a3b0863760c11f',
     ],
 ];

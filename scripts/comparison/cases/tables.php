@@ -32,7 +32,7 @@ return [
         'html' => '<page>txt<table border="1"><tr><td><table border="1"><thead><tr><td>nh</td></tr></thead><tr><td><ul><li>x<ol>'
             . '<li>y</li></ol></li></ul></td></tr></table></td><td><div style="border:solid 1px red;width:30mm">d<table><tr>'
             . '<td>z</td></tr></table></div></td></tr></table></page>',
-        'hash' => '90cc11b2a2ad19ac1399a1d1f3f9b834bb6e09e9',
+        'hash' => '40bf43c73912859c3023a067dceaa8c7ac8f4348',
     ],
     'cell-too-long' => [
         'desc' => 'cell higher than the page: an exception is thrown',

@@ -19,7 +19,7 @@ return [
         'desc' => 'paragraphs with margins, padding, indent and alignments, in the page, in cells and in a div',
         'html' => "<page>$paragraphs<table style=\"width:100%\"><tr><td style=\"width:50%\">$paragraphs</td>"
             . "<td>$paragraphs</td></tr></table><div style=\"width:80mm\">$paragraphs</div></page>",
-        'hash' => '541fc89eeabd1f7be177977889dd7522dacc91a3',
+        'hash' => '97919629bed64ef1545f246ace673210dc25f25d',
     ],
     'on-several-pages' => [
         'desc' => 'long paragraph with a margin and an indent, long title, and many small paragraphs, on several pages',
