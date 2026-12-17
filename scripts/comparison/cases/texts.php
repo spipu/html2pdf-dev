@@ -11,12 +11,12 @@ return [
         'hash' => 'd8f8b79b26b5ae93a0e748db7e35e4515e1a75ff',
     ],
     'alignments-and-long-words' => [
-        'desc' => 'left, justified, right and centered texts, and words longer than the line (known bug: the width of a p tag is ignored)',
+        'desc' => 'left, justified, right and centered texts, and words longer than the line',
         'html' => "<page>$lorem$longWord $lorem<div style=\"width:40mm;text-align:justify\">$lorem $longWord x</div>"
             . "<div style=\"width:40mm;text-align:right\">$spaces</div>"
             . "<div style=\"width:40mm;text-align:center;line-height:8mm\">$accents</div><p style=\"width:30mm\">a "
             . str_repeat('b ', 80) . "</p></page>",
-        'hash' => '3a27e07cba2e64756b4e1fa71a5914dd66cfd16e',
+        'hash' => '2750d3a4eb34ab9b919c9602dc917e4131df7f78',
     ],
     'styles' => [
         'desc' => 'styles of the texts: text-transform, backgrounds, sup, sub, big, small, bold, italic, underline, sizes, and markers of the pages',
