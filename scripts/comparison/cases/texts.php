@@ -28,7 +28,7 @@ return [
         'hash' => '6d8512dbb49059b8b67b2cc3800380c4622b0b20',
     ],
     'on-several-pages' => [
-        'desc' => 'long texts on several pages, div with a hidden overflow, justified text with page numbers, footer on several lines (known bug: the page number is the one of the first page)',
+        'desc' => 'long texts on several pages, div with a hidden overflow, justified text with page numbers, footer on several lines. The page number of a text is the one of the page on which it starts',
         'html' => "<page backbottom=\"15mm\"><page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem, 14)
             . "<div style=\"overflow:hidden;height:20mm;text-align:justify\">" . str_repeat($lorem, 3)
             . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
