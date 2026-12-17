@@ -6,3 +6,4 @@
 /.claude
 /.report
 /.tmp.claude
+__pycache__

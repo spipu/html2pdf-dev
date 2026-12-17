@@ -64,11 +64,10 @@ The name is `<theme>-<case>`. In `results-comparison/` (ignored by git, deleted 
 * `old.sha1` and `new.sha1`: the signatures, without the random ids of the PDF
 * `library/`: the code of the old version
 
-To see a difference, convert both PDF into images:
+To see the differences, draw the pages that changed, see [tools/README.md](../../tools/README.md):
 
 ```bash
-pdftoppm -r 100 -png results-comparison/old/tables-nested-tables-and-lists.pdf /tmp/old
-pdftoppm -r 100 -png results-comparison/new/tables-nested-tables-and-lists.pdf /tmp/new
+tools/draw-cases.py --all
 ```
 
 ## Add a case
@@ -116,6 +115,8 @@ These bugs are fixed since this version:
 * `images-justified-lines-with-images`: the justified lines before, with and after an image, a `draw` or an inline `div`
 * `images-at-the-start-of-a-line`, `images-sizes`: the position and the height of a line that starts with an image
 * `links-links-and-anchors`: the link to an anchor that contains a `#` is right
+* `lists-in-centered-text`, `lists-nested`, `lists-width`, `paragraphs-paragraphs`, `tables-nested-tables-and-lists`,
+  `texts-containers-on-several-pages`, `texts-tags-that-end-a-line`: a list has the width of its parent
 * `lists-long-numbers`: `az` instead of `` b` ``
 * `lists-image-bullets`: the fill color set before the image is not the same, but the display is identical
 * `pages-end-last-page-after-aligned-text`: the last line is no longer stretched

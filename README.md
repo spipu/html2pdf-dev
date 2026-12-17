@@ -40,6 +40,11 @@ in the container of the last test:
 
 See [scripts/comparison/README.md](scripts/comparison/README.md).
 
+## Work on a display bug
+
+Draw an HTML content before and after a fix, measure the position of each text, list what a fix changes:
+see [tools/README.md](tools/README.md).
+
 ## Structure
 
 ```
@@ -48,6 +53,7 @@ results/              generated PDF, one folder per PHP version (ignored by git)
 results-stable/       reference PDF (ignored by git)
 results-comparison/   PDF of the last comparison (ignored by git)
 scripts/              LXD definition, provisioning, install, test, signature and comparison scripts
+tools/                tools to draw and to measure a display bug
 ```
 
 ## License
