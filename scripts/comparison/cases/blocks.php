@@ -9,16 +9,16 @@ return [
             . '<div style="text-align:right;border:dotted 1px blue">b</div></div>'
             . '<div style="rotate:90;border:solid 1px red;width:60mm;height:20mm;vertical-align:middle;text-align:center">rot90</div>'
             . '<div style="rotate:180;width:40mm">rot180</div><div style="rotate:270;width:40mm;height:15mm">rot270</div></page>',
-        'hash' => '23693589ba26f60f0d768ffe0e79dbbc995ac66a',
+        'hash' => 'cb8e9008f22e5e9869d5da2774740927917a47d9',
     ],
     'overflow-hidden' => [
-        'desc' => 'content bigger than a div with a hidden overflow: the visible part depends on the alignments (known bug: the wrong area is visible with a rotation of 90 degrees)',
+        'desc' => 'content bigger than a div with a hidden overflow: the visible part depends on the alignments',
         'html' => '<page>'
             . '<div style="overflow:hidden;width:30mm;height:10mm;border:solid 1px red;text-align:right;vertical-align:bottom">'
             . str_repeat('long text ', 30)
             . '</div><div style="overflow:hidden;rotate:90;width:30mm;height:10mm;text-align:center;vertical-align:middle">'
             . str_repeat('x ', 30) . '</div>after</page>',
-        'hash' => '56f942d7c85fbfa668c23aefb2dff1791662924e',
+        'hash' => 'e97d3d9b0fa4d78541d66bcf99dbf5acdb8524eb',
     ],
     'positions-and-page-breaks' => [
         'desc' => 'absolute, relative and inline positions, automatic margins, forced page breaks before and after a div',
