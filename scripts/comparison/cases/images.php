@@ -38,7 +38,7 @@ return [
                 . $image('width:22mm') . ' and the end</div><br>',
             ['left', 'right', 'center', 'justify']
         )) . '</page>',
-        'hash' => '6e7557e0a7159e0bde9b006b1312fa5fb81b9b89',
+        'hash' => '0fbff2304b991151e0feba776b6a9417ef232235',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',
