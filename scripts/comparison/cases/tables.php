@@ -131,4 +131,22 @@ return [
         )) . '<table><tr><th style="width:20mm;border:solid 1px">a</th><td style="width:20mm;border:solid 1px">b</td></tr></table></page>',
         'hash' => 'b2830edf90c9d19923921ac4277f69e803c5125c',
     ],
+    'many-rows-100' => [
+        'desc' => 'table with 100 rows of 4 cells, to follow the generation time',
+        'html' => '<page><table border="1">' . $invoiceRows(100) . '</table></page>',
+        'hash' => '3ea448e34b293248e98d2aee6f8f42e330387a1f',
+        'time' => 0.399,
+    ],
+    'many-rows-500' => [
+        'desc' => 'table with 500 rows of 4 cells, to follow the generation time',
+        'html' => '<page><table border="1">' . $invoiceRows(500) . '</table></page>',
+        'hash' => 'eb961f2d9de91dc1d8df9fb625f63b67826387d3',
+        'time' => 2.967,
+    ],
+    'many-rows-1000' => [
+        'desc' => 'table with 1000 rows of 4 cells, to follow the generation time',
+        'html' => '<page><table border="1">' . $invoiceRows(1000) . '</table></page>',
+        'hash' => '3466dafe241a983c39c157a49579483e4127b7f8',
+        'time' => 7.491,
+    ],
 ];

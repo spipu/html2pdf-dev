@@ -5,6 +5,7 @@
 $logo = dirname(__DIR__, 2).'/html2pdf/examples/res/logo.gif';
 $fields = '<input type="text"><input type="text" name="Foo" value="v" readonly="readonly"><input type="checkbox"><input type="checkbox" name="c" value="x" checked="checked"><input type="radio" name="r" value="1"><input type="radio" name="r" checked="checked"><input type="hidden" name="h" value="1"><br><input type="submit" value="Go"><input type="reset" value="R" style="width:30mm;height:12mm"><input type="button" value="B" onclick="print()"><input type="unknown" value="u"><br><select><option value="1">one</option><option value="2">two</option></select><select name="m" multiple="multiple"><option value="1">one</option></select><select name="s4" size="4" style="width:20mm"><option value="1">one</option></select><textarea>hello</textarea><textarea name="t" rows="2" cols="10" readonly="readonly">world</textarea>';
 $tableRows = fn ($number) => str_repeat('<tr><td style="width:50%">cell '.$number.' lorem ipsum dolor sit amet</td><td>b</td></tr>', $number);
+$invoiceRows = fn ($number) => str_repeat('<tr><td style="width:30mm">REF-123</td><td style="width:40mm">2026-12-18</td><td style="width:30mm;text-align:right">12.50 EUR</td><td style="width:60mm">Item number</td></tr>', $number);
 $lists = '';
 foreach (['lower-alpha', 'upper-alpha', 'upper-roman', 'lower-roman', 'decimal', 'square', 'circle', 'disc', 'none', 'bad'] as $style) {
     $lists .= "<ul style=\"list-style-type:$style\"><li>a</li><li>b<ol style=\"list-style-type:$style\"><li>c</li></ol></li></ul>";

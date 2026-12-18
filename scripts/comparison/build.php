@@ -14,29 +14,16 @@ date_default_timezone_set('Europe/Paris');
 error_reporting(0);
 
 require $library.'/vendor/autoload.php';
+require __DIR__.'/functions.php';
 
-foreach (glob(__DIR__.'/cases/*.php') as $file) {
-    $cases = (static fn () => require $file)();
-    foreach ($cases as $name => $case) {
-        $target = $output.'/'.basename($file, '.php').'-'.$name;
+$allCases = loadCases();
+$nbDone = 0;
+foreach ($allCases as $caseName => $case) {
+    [$extension, $content] = buildCase($case);
+    file_put_contents($output.'/'.$caseName.'.'.$extension, $content);
 
-        // same values as the examples: the same PDF at each generation
-        mt_srand(42);
-
-        try {
-            $html2pdf = new Spipu\Html2Pdf\Html2Pdf('P', 'A4', 'fr');
-            $html2pdf->setGenerationDateTime(new DateTimeImmutable('2027-07-14 12:45:30'));
-            $html2pdf->getTcpdf()->setCompression(false);
-            if (isset($case['before'])) {
-                $case['before']($html2pdf);
-            }
-            $html2pdf->writeHTML($case['html']);
-            if (isset($case['after'])) {
-                $case['after']($html2pdf);
-            }
-            file_put_contents($target.'.pdf', $html2pdf->output('case.pdf', 'S'));
-        } catch (Throwable $exception) {
-            file_put_contents($target.'.txt', get_class($exception).': '.$exception->getMessage()."\n");
-        }
-    }
+    $nbDone++;
+    displayProgress($nbDone, count($allCases));
 }
+
+displayResources();

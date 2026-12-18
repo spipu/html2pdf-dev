@@ -85,6 +85,11 @@ The cases are in `cases/`, one file per theme. Each case is an array, with one k
 * `html`: the HTML content, cut on several lines if it is long
 * `before` and `after` (optional): functions that call methods of Html2Pdf, before or after `writeHTML`
 * `hash`: the signature of the right result. Leave it empty, look at the PDF, then launch `scripts/update-signatures.sh`
+* `time` (optional): the average generation time, in seconds. After `build.php`, `timing.php` generates each case
+  with a time 10 times, and averages them without the fastest and the slowest one. `check.php` then displays an alert
+  when this average differs by more than 10 %.
+  Put `0.0`, then launch `scripts/update-signatures.sh`: it updates the time of the cases that have one.
+  The time depends on the computer and on its load: compare it on the same computer, when it does nothing else
 
 ```php
 'missing-image' => [
