@@ -59,10 +59,14 @@ CASES_FOLDER="/var/www/html2pdf-dev/results/$PHP_VERSION/cases"
 mkdir -p "$CASES_FOLDER"
 php /var/www/html2pdf-dev/scripts/comparison/build.php /var/www/html2pdf-dev/html2pdf "$CASES_FOLDER"
 
-HOUR=$(date +%H:%M:%S)
-echo "[${HOUR}]===[TEST][CASES TIMES]==="
+# the generation time depends a lot on the version of PHP: it is only measured with one
+if [[ "$PHP_VERSION" == "8.5" ]]; then
+    HOUR=$(date +%H:%M:%S)
+    echo "[${HOUR}]===[TEST][CASES TIMES]==="
 
-php /var/www/html2pdf-dev/scripts/comparison/timing.php /var/www/html2pdf-dev/html2pdf "$CASES_FOLDER"
+    php /var/www/html2pdf-dev/scripts/comparison/timing.php /var/www/html2pdf-dev/html2pdf "$CASES_FOLDER"
+fi
+
 FAILED_CASES=0
 php /var/www/html2pdf-dev/scripts/comparison/check.php "$CASES_FOLDER" || FAILED_CASES=1
 
