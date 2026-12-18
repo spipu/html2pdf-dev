@@ -22,11 +22,11 @@ Each one must have the same signature as the reference PDF (`scripts/conf/signat
 The PDF of the comparison cases are saved in `results/{php-version}/cases/`: more than 100 small HTML contents,
 with their description and their signature, see [scripts/comparison/README.md](scripts/comparison/README.md).
 
-When a change of the PDF is wanted, take the PHP 8.3 PDF as the new reference:
+When a change of the PDF is wanted, take the PHP 8.5 PDF as the new reference:
 
 ```bash
-./scripts/test-8.3.sh
-./scripts/update-signatures.sh   # copies results/8.3/ into results-stable/, and writes the signatures of the examples and of the cases
+./scripts/test-8.5.sh
+./scripts/update-signatures.sh   # copies results/8.5/ into results-stable/, and writes the signatures of the examples and the signatures and times of the cases
 ```
 
 ## Compare two versions of the library
