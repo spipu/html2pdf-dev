@@ -77,7 +77,7 @@ return [
         'desc' => 'images in external links and in internal links',
         'html' => '<page><a name="top">t</a><a href="http://x.y/?a=1&amp;b=2">l' . $image('width:20mm') . '</a><a href="#down">d'
             . $image('width:10mm') . '</a>' . $image('width:5mm') . '<br><br><a name="down">down</a><a href="#top">up</a></page>',
-        'hash' => '84c99250d42311b26ba4ec192c6803dc304e529a',
+        'hash' => '140a0e4630bf1a0d88a8ab822c0d7c9f2cfe5ff3',
     ],
     'data-uri' => [
         'desc' => 'image given with its content, in a data URI',
