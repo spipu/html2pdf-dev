@@ -107,4 +107,16 @@ return [
         )) . '<p style="text-align:justify;font-family:dejavusans">' . substr($lorem, 0, 900) . '</p></page>',
         'hash' => '1ad55ef9e84d76583f2e9ec91286fe251898878e',
     ],
+    'added-font-without-styles' => [
+        'desc' => 'font added with a file but without its bold and italic styles, used in b and i tags',
+        'html' => '<style>.my{font-family:myfont}</style><page><p class="my">regular <b>bold</b> <i>italic</i> <b><i>both</i></b></p>'
+            . '<p>helvetica <i class="my">italic tag with the font</i></p></page>',
+        'before' => static fn ($pdf) => $pdf->addFont('myfont', '', K_PATH_FONTS . 'dejavusans.php'),
+        'hash' => '5eed6c3566296c145b47d013237a8aae81fad1ef',
+    ],
+    'span-at-start' => [
+        'desc' => 'document that starts with a span followed by a text, without page tag',
+        'html' => '<span style="color:red">red</span> text <span>span</span> end',
+        'hash' => 'ad81885dd4bc1ef2c6a0ca1a1ce17442da44cb00',
+    ],
 ];
