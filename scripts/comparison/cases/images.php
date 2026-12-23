@@ -129,4 +129,9 @@ return [
             . implode('', array_map(static fn ($k) => '<p>paragraph ' . $k . '</p>', range(1, 80))) . '</page>',
         'hash' => '7e6c7a56200578925f438c12602eafb9ec9a6327',
     ],
+    'float-paragraph-below' => [
+        'desc' => 'paragraph that starts next to a floating image and continues under it: its lines go back to the left',
+        'html' => '<page>' . $image('float:left;width:30mm') . '<p>' . str_repeat('word ', 300) . '</p></page>',
+        'hash' => '984d86ed0f507d0efd841d4f434c8b8c40f43dbd',
+    ],
 ];
