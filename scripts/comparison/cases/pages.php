@@ -72,4 +72,11 @@ return [
             . "<td>t</td></tr></thead>" . str_repeat('<tr><td>r<br>r</td></tr>', 70) . "</table></page>",
         'hash' => '8fecee96ad88157ce1df5ab995d9ca040aefb45f',
     ],
+    'header-with-default-font' => [
+        'desc' => 'header and footer with the default font given by setDefaultFont()',
+        'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
+            . '<p>content</p></page>',
+        'before' => static fn ($pdf) => $pdf->setDefaultFont('courier'),
+        'hash' => 'b81cd6fef0234c0e67be201fdbc28ef7424722d8',
+    ],
 ];
