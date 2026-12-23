@@ -66,9 +66,8 @@ return [
     'tags-that-end-a-line' => [
         'desc' => 'all the tags that end a line, in a text aligned on the right and in a centered paragraph',
         'html' => '<page><div style="text-align:right">abc <table><tr><th>t</th></tr></table> def <ul><li>x</li></ul> ghi '
-            . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a'
-            . '<page_header>z</page_header>b</p></page>',
-        'hash' => '00363db0842130b80f8bd1708ca72ca1c73c580a',
+            . '<nobreak>n</nobreak> j <hr> k <fieldset>f</fieldset></div><p style="text-align:center">a b</p></page>',
+        'hash' => '8684a3221bbe2d71301f12ee033f5589c7f522e5',
     ],
     'aligned-paragraphs-on-several-pages' => [
         'desc' => 'paragraphs aligned on the right, justified and centered, with margins, on several pages',

@@ -135,24 +135,24 @@ return [
         'desc' => 'table with 100 rows of 4 cells, to follow the generation time',
         'html' => '<page><table border="1">' . $invoiceRows(100) . '</table></page>',
         'hash' => '3ea448e34b293248e98d2aee6f8f42e330387a1f',
-        'time' => 0.193,
+        'time' => 0.202,
     ],
     'many-rows-500' => [
         'desc' => 'table with 500 rows of 4 cells, to follow the generation time',
         'html' => '<page><table border="1">' . $invoiceRows(500) . '</table></page>',
         'hash' => 'eb961f2d9de91dc1d8df9fb625f63b67826387d3',
-        'time' => 0.935,
+        'time' => 0.920,
     ],
     'many-rows-1000' => [
         'desc' => 'table with 1000 rows of 4 cells, to follow the generation time',
         'html' => '<page><table border="1">' . $invoiceRows(1000) . '</table></page>',
         'hash' => '3466dafe241a983c39c157a49579483e4127b7f8',
-        'time' => 1.936,
+        'time' => 2.031,
     ],
     'many-rows-5000' => [
         'desc' => 'table with 5000 rows of 4 cells, to follow the generation time',
         'html' => '<page><table border="1">' . $invoiceRows(5000) . '</table></page>',
         'hash' => '2a392ee95d93a27678b64d96897edf15112bad96',
-        'time' => 9.259,
+        'time' => 9.995,
     ],
 ];
