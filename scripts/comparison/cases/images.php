@@ -123,4 +123,10 @@ return [
         'before' => static fn ($pdf) => $pdf->setTestIsImage(false)->setFallbackImage('/missing.gif'),
         'hash' => '64138c50d82e1bdc7e1c31e387fdc927e1125400',
     ],
+    'float-on-two-pages' => [
+        'desc' => 'floating image after a line break, then paragraphs on two pages: the float is used only on its page',
+        'html' => '<page>intro<br>' . $image('float:left;width:30mm')
+            . implode('', array_map(static fn ($k) => '<p>paragraph ' . $k . '</p>', range(1, 80))) . '</page>',
+        'hash' => '7e6c7a56200578925f438c12602eafb9ec9a6327',
+    ],
 ];
