@@ -79,4 +79,19 @@ return [
         'before' => static fn ($pdf) => $pdf->setDefaultFont('courier'),
         'hash' => 'b81cd6fef0234c0e67be201fdbc28ef7424722d8',
     ],
+    'watermark-default' => [
+        'desc' => 'watermark with the default style, over the content, on two pages with a header and a footer',
+        'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
+            . '<page_watermark>CONFIDENTIAL</page_watermark>' . str_repeat('<p>Some text of the page.</p>', 50) . '</page>',
+        'hash' => '4c43fb6f320caeb869b0c044b2a8f63c5ffc51d9',
+    ],
+    'watermark-styles' => [
+        'desc' => 'watermark under the content with a style, hidden on page 2 and kept by pageset old, then a rotated one in landscape',
+        'html' => '<style>.wm{color:#0000FF;opacity:0.5;font-size:30pt;font-weight:bold;text-decoration:underline}</style>'
+            . '<page hidewatermark="2"><page_watermark layer="under" rotate="0" class="wm">UNDER</page_watermark>'
+            . '<div style="background:#EEE;height:148mm">background</div>' . str_repeat('<div style="height:250mm">a</div>', 2) . '</page>'
+            . '<page pageset="old">b</page>'
+            . '<page orientation="L"><page_watermark rotate="-30" style="font-family:courier;font-style:italic">LANDSCAPE</page_watermark>c</page>',
+        'hash' => '65cab680da4a832a1984c65f548fc97ea6786adc',
+    ],
 ];

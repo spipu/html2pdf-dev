@@ -13,7 +13,7 @@ return [
         'html' => '<page>a<ul style="width:60mm"><li>one</li><li>two<ol style="list-style-type:upper-roman"><li>i</li><li>ii '
             . str_repeat('long ', 30) . '</li></ol></li></ul><ol><li style="list-style:square">sq</li><li>n</li></ol>'
             . str_repeat('<ul><li>'.str_repeat('item ', 80).'</li></ul>', 30) . '</page>',
-        'hash' => '9ad1800b9358358fb1cfc4887def2c559bdddce7',
+        'hash' => '79487bae7ee1cca8fa981158cefeb41d01dd3daf',
     ],
     'styles' => [
         'desc' => 'all the list styles, and an unknown one, for ul and ol, nested, with a start number',
@@ -74,5 +74,11 @@ return [
             ]
         )) . '</page>',
         'hash' => '9d92cdca3ed11fe519bc43e3e626e467dbbc2417',
+    ],
+    'end-of-page' => [
+        'desc' => 'lists that end at the bottom of a page, before a new page and at the end of the document, without an empty page',
+        'html' => '<style>li{padding-bottom:2mm}</style><page><ul>' . str_repeat('<li>line</li>', 48) . '</ul></page>'
+            . '<page pageset="old">next</page><page><ul>' . str_repeat('<li>line</li>', 48) . '</ul></page>',
+        'hash' => 'b2b4c7e7b00a7151549cde4fa4cf1bf9d7221392',
     ],
 ];
