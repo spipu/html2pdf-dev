@@ -4,7 +4,7 @@ Tools to look at a display bug of Html2Pdf: draw it, measure it, and know what a
 They are launched on the host, with the code of `html2pdf/`. They need PHP, `pdftoppm` (poppler-utils) and Python 3 with Pillow.
 
 The images are written in `.tmp.claude/comparison-review/` (ignored by git), always with the same names:
-keep them opened in a viewer that reloads them. Their labels are in French.
+keep them opened in a viewer that reloads them.
 
 In the HTML given to the tools, `LOGO` is replaced by the path of an image.
 
@@ -20,7 +20,7 @@ Only for the standard fonts (helvetica, times, courier).
 
 ## draw-html.py: one HTML content, two displays
 
-Draws `exemple.png`:
+Draws `example.png`:
 
 ```bash
 # expected and current display, the expected one is given by another HTML content
@@ -59,7 +59,7 @@ To launch after each change of the line breaks or of the alignments: it finds wh
 
 ## draw-cases.py: the changed cases, before and after
 
-Draws `avant-apres.png`, with the pages that changed since the last commit:
+Draws `before-after.png`, with the pages that changed since the last commit:
 
 ```bash
 ./scripts/compare.sh HEAD

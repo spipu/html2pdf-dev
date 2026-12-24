@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw exemple.png: an HTML content, before and after a change, or the expected display and the current one.
+"""Draw example.png: an HTML content, before and after a change, or the expected display and the current one.
 
 Before and after the changes that are not committed:
     tools/draw-html.py "<title>" "<html>"
@@ -86,15 +86,15 @@ def main():
 
         if (arguments.expected is not None) or (arguments.library is not None):
             panels = [
-                document('ATTENDU', 'green', arguments.library or common.LIBRARY, arguments.expected or arguments.html),
-                document('OBTENU', 'red', common.LIBRARY, arguments.html),
+                document('EXPECTED', 'green', arguments.library or common.LIBRARY, arguments.expected or arguments.html),
+                document('CURRENT', 'red', common.LIBRARY, arguments.html),
             ]
         else:
             old = os.path.join(folder, 'library')
             common.copy_version(arguments.version, old)
             panels = [
-                document('AVANT', 'red', old, arguments.html),
-                document('MAINTENANT', 'green', common.LIBRARY, arguments.html),
+                document('BEFORE', 'red', old, arguments.html),
+                document('AFTER', 'green', common.LIBRARY, arguments.html),
             ]
 
         if arguments.pages > 0:
@@ -103,7 +103,7 @@ def main():
             image = draw_tops(panels, arguments.height)
 
     common.write_text(image, (MARGIN, 8), arguments.title, 20)
-    common.save(image, 'exemple.png')
+    common.save(image, 'example.png')
 
 
 main()

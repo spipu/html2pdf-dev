@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw avant-apres.png: the pages that changed in some comparison cases, before and after.
+"""Draw before-after.png: the pages that changed in some comparison cases, before and after.
 
 Launch ./scripts/compare.sh first, then:
     tools/draw-cases.py <case> [<case>...]
@@ -66,7 +66,7 @@ def main():
             changed = common.get_changed_pages(old, new)
             print(f'{name}: {changed or "same display"}')
             for number in changed:
-                rows.append((f'{name}, page {number}: AVANT | MAINTENANT', get_page(old, number), get_page(new, number)))
+                rows.append((f'{name}, page {number}: BEFORE | AFTER', get_page(old, number), get_page(new, number)))
 
     if not rows:
         return
@@ -81,7 +81,7 @@ def main():
         result.paste(new, (width + 10, top + LABEL))
         top += max(old.size[1], new.size[1]) + LABEL
 
-    common.save(result, 'avant-apres.png')
+    common.save(result, 'before-after.png')
 
 
 main()
