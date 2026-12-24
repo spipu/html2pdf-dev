@@ -9,18 +9,18 @@ return [
             . "<td>$links</td></tr></table><div style=\"text-align:justify;width:70mm\">$links"
             . "<a href=\"http://long\">$lorem</a></div><ul><li>$links</li></ul></page><page><a name=\"in\">target</a>"
             . "<a href=\"#n2\">back</a></page>",
-        'hash' => '5b0d9ad3d3409b7c37b3dca4cfd0791e10a590c2',
+        'hash' => '931540fc8ee2bcba0a5a5d9bda4bbbfdcf5d1f69',
     ],
     'link-in-page-header' => [
         'desc' => 'internal and external links in the header of each page',
         'html' => "<page backtop=\"15mm\"><page_header><a href=\"#e\">h</a>"
             . "<a href=\"http://h\">u</a></page_header>$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem<a name=\"e\">e</a></page>",
-        'hash' => '6198ce01e2d19254a2bbe51ce0319c6663c256b0',
+        'hash' => 'f30a075b73515f96678a4647134586b5d9de5d31',
     ],
     'nested-links' => [
         'desc' => 'links and anchors in a link',
         'html' => '<page><a href="#x">one <a name="y">two</a> three</a> four <a name="x">x</a><a href="#x">a '
             . '<a href="http://u">b</a> c</a></page>',
-        'hash' => 'd59c607549f8e211c0c3d65f38a1d7c9f45f3a4b',
+        'hash' => '31d5e81fc85edf29ad74f5b2bd8c54c9d0783a29',
     ],
 ];

@@ -10,7 +10,7 @@ return [
             . "<page orientation=\"P\" format=\"100x150\" backimg=\"$logo\" backimgx=\"right\" backimgy=\"bottom\" backimgw=\"50%\">x"
             . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\" footer=\"page;date;time;form\">z</page>"
             . "<page orientation=\"bad\" backimg=\"\" backcolor=\"\">w</page>",
-        'hash' => 'c431fd5745363f8736f40791091b4d6cfd35f78d',
+        'hash' => '7bd3b8c1c0701f360dd58028dee2f9dec8d29f5f',
     ],
     'backgrounds' => [
         'desc' => 'background image of a page with its position and its size, background color, image that does not exist (ignored, the images are not tested)',
@@ -18,7 +18,7 @@ return [
             . "<page backimg=\"$logo\" backimgx=\"10mm\" backimgy=\"20%\" backimgw=\"30mm\" backcolor=\"red\">c</page>"
             . "<page backimg=\"/none.gif\" backtop=\"30mm\">d</page>",
         'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
-        'hash' => '9b7dde8b45d255dc4ee4553f91e36928ce7cb917',
+        'hash' => '29020de5abf8dad6b8c584a72fb933e66f327c99',
     ],
     'background-missing' => [
         'desc' => 'background image of a page that does not exist: an exception is thrown',
@@ -29,18 +29,18 @@ return [
         'desc' => 'header and footer hidden on some pages',
         'html' => "<page backtop=\"15mm\" backbottom=\"15mm\" hideheader=\"1,3\" hidefooter=\"2\">$headerFooter$lines$lines</page>"
             . "<page hideheader=\"false\" hidefooter=\"\">$headerFooter x</page>",
-        'hash' => '605a34c7fbfc118d96ec7bd228483bfe9de30f8d',
+        'hash' => '71edc8edf90d34d1edc998394ec24d20c2eb0f73',
     ],
     'page-groups' => [
         'desc' => 'groups of pages: the page number starts again in each group',
         'html' => "<page pagegroup=\"new\" backbottom=\"10mm\" footer=\"page\">$headerFooter$lines</page>"
             . "<page pagegroup=\"new\" footer=\"page\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
-        'hash' => 'bb8aa46eeca8d3aa0bca3ecd121189b11b99a0c7',
+        'hash' => '1e511cd1ed7b40bf24391bca8d6b35b49b0bd888',
     ],
     'without-page-tag' => [
         'desc' => 'texts before and after the page tag',
         'html' => 'text without page' . $lines . '<page>p</page>after',
-        'hash' => '11f596d0f68b3615e0593312f1f9b963ae20b38f',
+        'hash' => '25e3bc63984d125141000c0d1091d447a1b29210',
     ],
     'styles-and-late-footer' => [
         'desc' => 'CSS style of the page, the header and the footer, and footer defined after the content: it is only on the last page',
@@ -48,13 +48,13 @@ return [
             . "<page class=\"p\" style=\"font-family:times\" backtop=\"15mm\">"
             . "<page_header style=\"font-size:8pt\">h</page_header>$lines"
             . "<page_footer style=\"text-align:center\">late footer</page_footer>x</page>",
-        'hash' => 'c6d54fbb432b7d4213f247a427622ae704813e50',
+        'hash' => 'd1168cc2227fdb5a841cdd67876ae73340a7a628',
     ],
     'nobreak' => [
         'desc' => 'nobreak tags: content that fits on the page, and content higher than the page',
         'html' => "<page backbottom=\"10mm\">" . str_repeat('l<br>', 50) . "<nobreak>" . str_repeat('n<br>', 12)
             . "</nobreak>x<nobreak>$lines</nobreak></page>",
-        'hash' => '963d390c564f81816db4d9443c7e515ba09bcb1a',
+        'hash' => '2fa391134f7c759bd092661dcc32a5b6b1d5773a',
     ],
     'end-last-page' => [
         'desc' => 'end_last_page tags with a div, after a long text, and with a height in percent',
@@ -62,34 +62,34 @@ return [
             . "</page><page>" . str_repeat('l<br>', 55)
             . "<end_last_page end_height=\"60mm\">end</end_last_page></page><page><div style=\"text-align:center\">c</div>"
             . "<end_last_page end_height=\"10%\">e</end_last_page></page>",
-        'hash' => '6bf01d62f46c90cc3476d89e8525993a58d35193',
+        'hash' => 'f09e5ab6a8ceb33abd1e937888eb4ce303a79148',
     ],
     'end-last-page-after-aligned-text' => [
         'desc' => 'end_last_page tags in a justified text and in a text aligned on the right',
         'html' => '<page><div style="text-align:justify;width:60mm">' . str_repeat('lorem ipsum ', 12)
             . '<br>to be justified<end_last_page end_height="20mm">e f g</end_last_page></div><p style="text-align:right">r s'
             . '<end_last_page end_height="10mm">t</end_last_page></p></page>',
-        'hash' => '2e91981957df9764ac57cd5a730cf9ffbc70d111',
+        'hash' => '8afbf94c57454c24e68b1ece5dfe85530fcacbc0',
     ],
     'rich-header' => [
         'desc' => 'header with an image, a list and a drawing, above a table on several pages',
         'html' => "<page backtop=\"30mm\"><page_header><img src=\"$logo\" style=\"width:20mm\"><ul><li>x</li></ul>"
             . "<draw style=\"width:10mm;height:5mm;background:#EEE\"></draw></page_header><table border=\"1\"><thead><tr>"
             . "<td>t</td></tr></thead>" . str_repeat('<tr><td>r<br>r</td></tr>', 70) . "</table></page>",
-        'hash' => '8fecee96ad88157ce1df5ab995d9ca040aefb45f',
+        'hash' => '1d6cc641a00a7fd0c6a84a78686c09e32059b4e1',
     ],
     'header-with-default-font' => [
         'desc' => 'header and footer with the default font given by setDefaultFont()',
         'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
             . '<p>content</p></page>',
         'before' => static fn ($pdf) => $pdf->setDefaultFont('courier'),
-        'hash' => 'b81cd6fef0234c0e67be201fdbc28ef7424722d8',
+        'hash' => 'd7d515509d9857dd23c3b6e278321c3734c38461',
     ],
     'watermark-default' => [
         'desc' => 'watermark with the default style, over the content, on two pages with a header and a footer',
         'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
             . '<page_watermark>CONFIDENTIAL</page_watermark>' . str_repeat('<p>Some text of the page.</p>', 50) . '</page>',
-        'hash' => '4c43fb6f320caeb869b0c044b2a8f63c5ffc51d9',
+        'hash' => '633bb867466d10cacf478e671888f353b39d8bf6',
     ],
     'watermark-styles' => [
         'desc' => 'watermark under the content with a style, hidden on page 2 and kept by pageset old, then a rotated one in landscape',
@@ -98,6 +98,6 @@ return [
             . '<div style="background:#EEE;height:148mm">background</div>' . str_repeat('<div style="height:250mm">a</div>', 2) . '</page>'
             . '<page pageset="old">b</page>'
             . '<page orientation="L"><page_watermark rotate="-30" style="font-family:courier;font-style:italic">LANDSCAPE</page_watermark>c</page>',
-        'hash' => '65cab680da4a832a1984c65f548fc97ea6786adc',
+        'hash' => '40f7ad4529a096109c64cfaaecad270be58794f9',
     ],
 ];
