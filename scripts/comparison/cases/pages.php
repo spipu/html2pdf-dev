@@ -13,11 +13,17 @@ return [
         'hash' => 'c431fd5745363f8736f40791091b4d6cfd35f78d',
     ],
     'backgrounds' => [
-        'desc' => 'background image of a page with its position and its size, background color, image that does not exist',
+        'desc' => 'background image of a page with its position and its size, background color, image that does not exist (ignored, the images are not tested)',
         'html' => "<page backimg=\"$logo\" backimgx=\"left\" backimgy=\"top\">a</page><page backimg=\"$logo\">b</page>"
             . "<page backimg=\"$logo\" backimgx=\"10mm\" backimgy=\"20%\" backimgw=\"30mm\" backcolor=\"red\">c</page>"
             . "<page backimg=\"/none.gif\" backtop=\"30mm\">d</page>",
+        'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
         'hash' => '9b7dde8b45d255dc4ee4553f91e36928ce7cb917',
+    ],
+    'background-missing' => [
+        'desc' => 'background image of a page that does not exist: an exception is thrown',
+        'html' => '<page backimg="/none.gif">a</page>',
+        'hash' => '5ffa96f33d004e8648ddae697557e7c044810884',
     ],
     'hidden-headers-and-footers' => [
         'desc' => 'header and footer hidden on some pages',
