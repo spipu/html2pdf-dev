@@ -26,7 +26,7 @@ They do not depend on the version of TCPDF, as long as the content of the PDF is
 It completes the other tests:
 
 * the PHPUnit tests of the library check that a precise result is right
-* the 30 examples (`test-x.x.sh`) are compared with reference signatures, on each PHP version
+* the examples (`test-x.x.sh`) are compared with reference signatures, on each PHP version
 * these cases cover what the examples do not: page breaks at bad places, nested tables, very long texts, wrong HTML...
 
 They are not PHPUnit tests because two versions of the same classes can not be loaded in one PHP process,
@@ -34,7 +34,7 @@ and because the content of a PDF depends on the environment (PHP, zlib, GD): bot
 
 ## Usage
 
-1. Start a container, with the PHP version to use: `./scripts/test-8.5.sh`. The one of the last test can be used.
+1. Prepare the container: `./scripts/prepare-lxd.sh` (it is kept from one test to the next). The comparison uses PHP 8.5.
 2. Compare the current code of `html2pdf/` with a git version:
 
 ```bash
@@ -50,13 +50,13 @@ The exit code is 0 if all the cases are identical, else 1.
 ## Read the result
 
 ```
-Different cases, see results-comparison/old and results-comparison/new:
+Different cases, see .results/comparison/old and .results/comparison/new:
  - forms-empty-textarea
  - svg-draw-in-table
 ERROR - 2 different cases / 114
 ```
 
-The name is `<theme>-<case>`. In `results-comparison/` (ignored by git, deleted at each comparison):
+The name is `<theme>-<case>`. In `.results/comparison/` (ignored by git, deleted at each comparison):
 
 * `old/` and `new/`: the PDF of each version, not compressed, so `diff -a` can be used on them
 * a `.txt` file instead of the PDF when the case raises an error, with its message

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Take the PDF generated with PHP 8.5 as the new reference:
-# copy them into results-stable/, then compute their signatures into conf/signatures.sha1,
+# copy them into .results/stable/, then compute their signatures into conf/signatures.sha1,
 # and the signatures and the times of the comparison cases into comparison/cases/.
 # To launch on the host, after scripts/test-8.5.sh or scripts/test-all.sh.
 
@@ -9,8 +9,8 @@ set -e
 
 cd "$( dirname "${BASH_SOURCE[0]}" )"
 
-SOURCE_FOLDER="../results/8.5"
-STABLE_FOLDER="../results-stable"
+SOURCE_FOLDER="../.results/current/8.5"
+STABLE_FOLDER="../.results/stable"
 SIGNATURES="./conf/signatures.sha1"
 
 NB_EXAMPLES=$(ls ../html2pdf/examples/*.php | wc -l)

@@ -14,7 +14,7 @@ from PIL import Image, ImageChops
 
 import common
 
-RESULTS = common.ROOT + '/results-comparison'
+RESULTS = common.ROOT + '/.results/comparison'
 LABEL = 20
 
 
@@ -61,7 +61,7 @@ def main():
             old = read_case('old', name, folder)
             new = read_case('new', name, folder)
             if not old and not new:
-                sys.exit(f'ERROR - no PDF for the case {name} in results-comparison/')
+                sys.exit(f'ERROR - no PDF for the case {name} in .results/comparison/')
 
             changed = common.get_changed_pages(old, new)
             print(f'{name}: {changed or "same display"}')
