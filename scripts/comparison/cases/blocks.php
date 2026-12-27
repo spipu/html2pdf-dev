@@ -170,6 +170,23 @@ return [
             . ') no-repeat center center;background-size:50%">td</td></tr></table></page>',
         'hash' => '40fbca3ebb24ed6c4be21e3bcd5331b121df395e',
     ],
+    'background-position-zero' => [
+        'desc' => 'background positions with a 0, a single 0, several spaces, and a position written before the image',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($position) => '<div style="width:80mm;height:22mm;border:solid 1px #900;background:url(' . $logo . ') no-repeat '
+                . $position . '">' . $position . '</div>',
+            [
+                '0 10mm',
+                '10mm 0',
+                '0 0',
+                '0',
+                '0    10mm',
+            ]
+        )) . '<div style="width:80mm;height:22mm;border:solid 1px #090;background:5mm 10mm url(' . $logo . ') no-repeat">before</div>'
+            . '<div style="width:80mm;height:22mm;border:solid 1px #009;background-image:url(' . $logo . ');background-repeat:no-repeat;'
+            . 'background-position:0">background-position: 0</div></page>',
+        'hash' => 'dae3f82037d38853fc46cb6f14827f8cd6bd1293',
+    ],
     'attributes-in-values' => [
         'desc' => 'a width and a height written inside the values of other attributes are not read: the div has the full width',
         'html' => '<page><div title="width=300" data-height="40" style="border:solid 1px #900">div without width and height</div>'
