@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Prepare the LXD container shared by all the PHP versions, kept from one run to the next:
-# built when it does not exist or when its provisioning has changed, started when it is stopped,
+# built when it does not exist, when its provisioning has changed or when it is more than one week old, started when it is stopped,
 # and its packages and Composer upgraded when the last upgrade is more than 4 hours old.
 
 set -e
@@ -22,6 +22,7 @@ if [[ "$STATUS" == "STOPPED" ]]; then
 fi
 
 CURRENT_SIGNATURE=""
+BUILD_DATE=""
 if [[ "$STATUS" == "RUNNING" ]]; then
   # just after a start, SSH can need a few seconds: an unreadable signature would build a new container
   for _ in $(seq 1 15); do
@@ -31,9 +32,14 @@ if [[ "$STATUS" == "RUNNING" ]]; then
     sleep 2
   done
   CURRENT_SIGNATURE=$(ssh root@html2pdf-dev.lxd cat /root/html2pdf-dev-provision.sha1 2> /dev/null) || true
+  BUILD_DATE=$(ssh root@html2pdf-dev.lxd cat /root/html2pdf-dev-provision.date 2> /dev/null) || true
 fi
 
-if [[ "$CURRENT_SIGNATURE" != "$SIGNATURE" ]]; then
+# timestamp written by provision.sh: a container more than one week old is built again
+BUILD_LIMIT=604800
+if [[ "$CURRENT_SIGNATURE" != "$SIGNATURE" ]] \
+  || [[ ! "$BUILD_DATE" =~ ^[0-9]+$ ]] \
+  || (( $(date +%s) - BUILD_DATE > BUILD_LIMIT )); then
   echo "====[BUILD THE CONTAINER]========================"
   if [[ "$STATUS" != "" ]]; then
     lxd-remove

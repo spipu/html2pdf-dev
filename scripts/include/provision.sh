@@ -87,6 +87,7 @@ mv ./composer.phar /usr/local/bin/composer
 chmod +x /usr/local/bin/composer
 
 # written in last: a provisioning that fails leaves no signature, and the next run builds a new container
+date +%s > /root/html2pdf-dev-provision.date
 echo "$SIGNATURE" > /root/html2pdf-dev-provision.sha1
 
 HOUR=$(date +%H:%M:%S)

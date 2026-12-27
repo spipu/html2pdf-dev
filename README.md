@@ -5,7 +5,7 @@ it installs the library, runs the PHPUnit suite, generates the PDF of every exam
 and checks their signatures against the reference ones.
 
 All the PHP versions are installed in a single LXD container (Ubuntu 24.04, PHP from packages.sury.org), kept from one run to the next:
-it is built again only when its provisioning changes, and its packages and Composer are upgraded when the last upgrade is more than 4 hours old.
+it is built again when its provisioning changes or when it is more than one week old, and its packages and Composer are upgraded when the last upgrade is more than 4 hours old.
 
 ## Requirements
 
