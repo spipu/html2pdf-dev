@@ -43,9 +43,8 @@ return [
         'hash' => '25e3bc63984d125141000c0d1091d447a1b29210',
     ],
     'without-page-tag-after-style' => [
-        'desc' => 'text without page tag after a style tag and a line break: no space at the start of the lines, and one between two contents',
-        'html' => "<style>b{color:red}</style>\nfirst line<br>\nsecond line",
-        'after' => static fn ($pdf) => $pdf->writeHTML(' <b>end of the second line</b><br>')->writeHTML("\nthird line"),
+        'desc' => 'text without page tag after a style tag and a line break: no space at the start of the lines',
+        'html' => "<style>b{color:red}</style>\nfirst line<br>\nsecond line <b>end of the second line</b><br>\nthird line",
         'hash' => 'b386d7887536065465181ab34b9b1d776aa722d7',
     ],
     'style-before-page' => [

@@ -193,4 +193,9 @@ return [
             . '<div style="border:solid 1px #090">next div</div></page>',
         'hash' => 'f792be1665789f830fda2f81caf8b07d310c9ec9',
     ],
+    'spaces-around-blockquote-and-pre' => [
+        'desc' => 'line breaks around the blockquote and pre tags: no space at the start of the texts',
+        'html' => "<page>first text\n<blockquote>\nquote\n</blockquote>\nsecond text\n<pre>a  b\n  c</pre>\nthird text</page>",
+        'hash' => 'd5540d6afd4bb7c6adae2c81e5af7456044609dd',
+    ],
 ];
