@@ -42,6 +42,18 @@ return [
         'html' => 'text without page' . $lines . '<page>p</page>after',
         'hash' => '25e3bc63984d125141000c0d1091d447a1b29210',
     ],
+    'without-page-tag-after-style' => [
+        'desc' => 'text without page tag after a style tag and a line break: no space at the start of the lines, and one between two contents',
+        'html' => "<style>b{color:red}</style>\nfirst line<br>\nsecond line",
+        'after' => static fn ($pdf) => $pdf->writeHTML(' <b>end of the second line</b><br>')->writeHTML("\nthird line"),
+        'hash' => 'b386d7887536065465181ab34b9b1d776aa722d7',
+    ],
+    'style-before-page' => [
+        'desc' => 'style tag and line break written alone before the page: no empty page',
+        'html' => "<style>b{color:red}</style>\n",
+        'after' => static fn ($pdf) => $pdf->writeHTML('<page>only <b>one</b> page</page>'),
+        'hash' => 'b15fc0f640456655d81b0c9529f4bfa5e9c3ab12',
+    ],
     'styles-and-late-footer' => [
         'desc' => 'CSS style of the page, the header and the footer, and footer defined after the content: it is only on the last page',
         'html' => "<style>page_header{color:red} .p{font-size:20pt;color:blue}</style>"
