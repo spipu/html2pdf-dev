@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // Check the end of the lines and the width of the spaces in random justified texts, with inline tags, images and &nbsp;.
 // The same seed gives the same texts: two versions of the library can be compared.
-// Usage: php tools/check-justified-lines.php [<library folder>] [<number of texts>] [<seed>]
+// Usage: php scripts/tools/check-justified-lines.php [<library folder>] [<number of texts>] [<seed>]
 
 use Spipu\Html2Pdf\Html2Pdf;
 
@@ -15,7 +15,7 @@ const MM = 25.4 / 72;
 
 error_reporting(E_ALL & ~E_DEPRECATED);
 
-$library = realpath($argv[1] ?? __DIR__ . '/../html2pdf');
+$library = realpath($argv[1] ?? __DIR__ . '/../../html2pdf');
 $nbTexts = (int) ($argv[2] ?? 1000);
 mt_srand((int) ($argv[3] ?? 7));
 

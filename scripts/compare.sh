@@ -24,4 +24,4 @@ mkdir -p ./.results/comparison/library ./.results/comparison/old ./.results/comp
 git -C html2pdf archive "$COMMIT" | tar -x -C ./.results/comparison/library
 cp -r ./html2pdf/vendor ./.results/comparison/library/vendor
 
-ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/include/compare.sh
+ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/container/compare.sh

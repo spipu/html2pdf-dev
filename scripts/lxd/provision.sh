@@ -66,17 +66,17 @@ for PHP_VERSION in $PHP_VERSIONS; do
         php${PHP_VERSION}-zip \
         > /dev/null
 
-    cp /var/www/html2pdf-dev/scripts/conf/php.ini /etc/php/${PHP_VERSION}/cli/conf.d/99-provision.ini
+    cp /var/www/html2pdf-dev/scripts/lxd/php.ini /etc/php/${PHP_VERSION}/cli/conf.d/99-provision.ini
 done
 
 HOUR=$(date +%H:%M:%S)
 echo "[${HOUR}]===[PROVISION][APACHE]==="
 
 apt-get -qq -y install apache2 libapache2-mod-php${APACHE_PHP_VERSION} > /dev/null
-cp /var/www/html2pdf-dev/scripts/conf/php.ini /etc/php/${APACHE_PHP_VERSION}/apache2/conf.d/99-provision.ini
+cp /var/www/html2pdf-dev/scripts/lxd/php.ini /etc/php/${APACHE_PHP_VERSION}/apache2/conf.d/99-provision.ini
 
 rm -f /etc/apache2/sites-available/000-default.conf
-cp /var/www/html2pdf-dev/scripts/conf/virtualhost.conf /etc/apache2/sites-available/000-default.conf
+cp /var/www/html2pdf-dev/scripts/lxd/virtualhost.conf /etc/apache2/sites-available/000-default.conf
 systemctl restart apache2
 
 HOUR=$(date +%H:%M:%S)

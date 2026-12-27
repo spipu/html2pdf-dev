@@ -2,7 +2,7 @@
 
 More than 100 small HTML contents, used in two ways:
 
-* **check the signatures**: `scripts/include/test.sh`, launched by each `test-x.x.sh`, generates the PDF of each case
+* **check the signatures**: `scripts/container/test.sh`, launched by each `test-x.x.sh`, generates the PDF of each case
   and compares its signature with the one saved in the case. It lists the cases that changed, with their description
 * **compare two versions**: `scripts/compare.sh` generates the PDF with two versions of Html2Pdf, and lists the ones that are different.
   Use it to see what changed, or before and after a change of the PDF engine
@@ -63,10 +63,10 @@ The name is `<theme>-<case>`. In `.results/comparison/` (ignored by git, deleted
 * `old.sha1` and `new.sha1`: the signatures, without the random ids of the PDF
 * `library/`: the code of the old version
 
-To see the differences, draw the pages that changed, see [tools/README.md](../../tools/README.md):
+To see the differences, draw the pages that changed, see [tools/README.md](../tools/README.md):
 
 ```bash
-tools/draw-cases.py --all
+scripts/tools/draw-cases.py --all
 ```
 
 ## Add a case

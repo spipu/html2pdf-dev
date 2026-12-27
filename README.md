@@ -24,7 +24,7 @@ The output is shown and written in `.results/test-all.log` and `.results/test-{p
 with the total execution time of each PHP version and the exit code at the end.
 
 The generated PDF are saved in `.results/current/{php-version}/`.
-Each one must have the same signature as the reference PDF (`scripts/conf/signatures.sha1`).
+Each one must have the same signature as the reference PDF (`scripts/reference/signatures.sha1`).
 
 The PDF of the comparison cases are saved in `.results/current/{php-version}/cases/`: more than 100 small HTML contents,
 with their description and their signature, see [scripts/comparison/README.md](scripts/comparison/README.md).
@@ -50,7 +50,7 @@ See [scripts/comparison/README.md](scripts/comparison/README.md).
 ## Work on a display bug
 
 Draw an HTML content before and after a fix, measure the position of each text, list what a fix changes:
-see [tools/README.md](tools/README.md).
+see [scripts/tools/README.md](scripts/tools/README.md).
 
 ## Structure
 
@@ -61,8 +61,13 @@ see [tools/README.md](tools/README.md).
   comparison/         PDF of the last comparison
   test-*.log          log of the last run of each script
 html2pdf/             clone of spipu/html2pdf (ignored by git)
-scripts/              LXD definition, provisioning, install, test, signature and comparison scripts
-tools/                tools to draw and to measure a display bug
+scripts/              commands launched on the host (test, compare, update the signatures, prepare the container)
+  comparison/         comparison cases and their scripts
+  container/          scripts launched in the container: install, test, compare
+  lib/                PHP code shared by the container, the host and the tools
+  lxd/                definition of the container: lxdfile, provisioning, upgrade, PHP and Apache configuration
+  reference/          reference signatures of the examples
+  tools/              tools to draw and to measure a display bug
 ```
 
 ## License

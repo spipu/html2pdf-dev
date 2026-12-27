@@ -39,5 +39,5 @@ fi
 
 echo "====[PHP $PHP_VERSION]========================"
 
-ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/include/install.sh "$PHP_VERSION"
-ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/include/test.sh    "$PHP_VERSION"
+ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/container/install.sh "$PHP_VERSION"
+ssh delivery@html2pdf-dev.lxd /var/www/html2pdf-dev/scripts/container/test.sh    "$PHP_VERSION"

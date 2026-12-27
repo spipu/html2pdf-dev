@@ -13,7 +13,7 @@ In the HTML given to the tools, `LOGO` is replaced by the path of an image.
 Position in mm of each text, image and rectangle. An alignment is checked with these numbers: 1 mm is hard to see on an image.
 
 ```bash
-php tools/measure.php '<div style="width:70mm;background:#FF0000"><ul style="background:#00FF00"><li>a</li></ul></div>'
+php scripts/tools/measure.php '<div style="width:70mm;background:#FF0000"><ul style="background:#00FF00"><li>a</li></ul></div>'
 ```
 
 Only for the standard fonts (helvetica, times, courier).
@@ -24,13 +24,13 @@ Draws `example.png`:
 
 ```bash
 # expected and current display, the expected one is given by another HTML content
-tools/draw-html.py "<title>" "<html>" --expected "<other html>"
+scripts/tools/draw-html.py "<title>" "<html>" --expected "<other html>"
 
 # expected and current display, the expected one is given by a fix tried on a copy of the library
-tools/draw-html.py "<title>" "<html>" --library .tmp.claude/try
+scripts/tools/draw-html.py "<title>" "<html>" --library .tmp.claude/try
 
 # before (last commit) and after (current code)
-tools/draw-html.py "<title>" "<html>"
+scripts/tools/draw-html.py "<title>" "<html>"
 ```
 
 `--height 60` draws the first 60 mm of the page, `--pages 3` draws the first three pages.
@@ -41,7 +41,7 @@ Lists the examples and the comparison cases changed by a fix that is tried on a 
 
 ```bash
 cp -r html2pdf .tmp.claude/try              # then change .tmp.claude/try/src
-tools/measure-impact.py .tmp.claude/try     # about one minute
+scripts/tools/measure-impact.py .tmp.claude/try     # about one minute
 ```
 
 `example09` is ignored, it needs the web server of the container.
@@ -51,8 +51,8 @@ tools/measure-impact.py .tmp.claude/try     # about one minute
 Draws random justified texts, with inline tags, images and `&nbsp;`, and checks the end of each line and the spaces between the texts:
 
 ```bash
-php tools/check-justified-lines.php                             # 1000 texts, a few seconds
-php tools/check-justified-lines.php .tmp.claude/try 3000        # with a copy of the library
+php scripts/tools/check-justified-lines.php                             # 1000 texts, a few seconds
+php scripts/tools/check-justified-lines.php .tmp.claude/try 3000        # with a copy of the library
 ```
 
 To launch after each change of the line breaks or of the alignments: it finds what the examples and the cases do not show.
@@ -63,6 +63,6 @@ Draws `before-after.png`, with the pages that changed since the last commit:
 
 ```bash
 ./scripts/compare.sh HEAD
-tools/draw-cases.py --all
-tools/draw-cases.py lists-nested lists-width
+scripts/tools/draw-cases.py --all
+scripts/tools/draw-cases.py lists-nested lists-width
 ```

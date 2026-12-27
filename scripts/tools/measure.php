@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 // Give the position, in mm, of everything that is drawn for an HTML content: texts, images and rectangles.
 // An alignment is checked with these numbers, not with the eyes. Only for the standard fonts (helvetica, times, courier).
-// Usage: php tools/measure.php <html> [<library folder>]
+// Usage: php scripts/tools/measure.php <html> [<library folder>]
 
 use Spipu\Html2Pdf\Html2Pdf;
 
 error_reporting(E_ALL & ~E_DEPRECATED);
 
-$library = realpath($argv[2] ?? __DIR__ . '/../html2pdf');
+$library = realpath($argv[2] ?? __DIR__ . '/../../html2pdf');
 require $library . '/vendor/autoload.php';
 
 $html2pdf = new Html2Pdf('P', 'A4', 'fr');

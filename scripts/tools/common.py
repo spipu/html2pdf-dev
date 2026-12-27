@@ -6,7 +6,7 @@ import subprocess
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LIBRARY = os.path.join(ROOT, 'html2pdf')
 OUTPUT = os.path.join(ROOT, '.tmp.claude', 'comparison-review')
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'

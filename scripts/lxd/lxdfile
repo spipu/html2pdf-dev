@@ -2,4 +2,4 @@ name=html2pdf-dev
 template=ubuntu-24_04-noble
 host=html2pdf-dev.lxd
 delivery-user=delivery
-mount=..:/var/www/html2pdf-dev
+mount=../..:/var/www/html2pdf-dev

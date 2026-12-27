@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Take the PDF generated with PHP 8.5 as the new reference:
-# copy them into .results/stable/, then compute their signatures into conf/signatures.sha1,
+# copy them into .results/stable/, then compute their signatures into reference/signatures.sha1,
 # and the signatures and the times of the comparison cases into comparison/cases/.
 # To launch on the host, after scripts/test-8.5.sh or scripts/test-all.sh.
 
@@ -11,7 +11,7 @@ cd "$( dirname "${BASH_SOURCE[0]}" )"
 
 SOURCE_FOLDER="../.results/current/8.5"
 STABLE_FOLDER="../.results/stable"
-SIGNATURES="./conf/signatures.sha1"
+SIGNATURES="./reference/signatures.sha1"
 
 NB_EXAMPLES=$(ls ../html2pdf/examples/*.php | wc -l)
 NB_PDF=$(ls "$SOURCE_FOLDER"/*.pdf 2>/dev/null | wc -l)
@@ -31,7 +31,7 @@ mkdir -p "$STABLE_FOLDER"
 rm -f "$STABLE_FOLDER"/*.pdf
 cp "$SOURCE_FOLDER"/*.pdf "$STABLE_FOLDER"/
 
-php ./include/signature.php "$STABLE_FOLDER"/*.pdf > "$SIGNATURES"
+php ./lib/signature.php "$STABLE_FOLDER"/*.pdf > "$SIGNATURES"
 
 echo "$NB_PDF PDF copied into $STABLE_FOLDER, signatures written into $SIGNATURES"
 

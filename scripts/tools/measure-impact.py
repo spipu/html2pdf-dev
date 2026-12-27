@@ -3,7 +3,7 @@
 
 html2pdf/ is not modified, and no container is needed:
     cp -r html2pdf .tmp.claude/try              # then change .tmp.claude/try/src
-    tools/measure-impact.py .tmp.claude/try
+    scripts/tools/measure-impact.py .tmp.claude/try
 
 example09 is ignored: it needs the web server of the container.
 """
@@ -31,7 +31,7 @@ def generate(library, target):
         copy = f'{library}/examples/.measure-impact.php'
         try:
             common.run_php(
-                common.ROOT + '/scripts/include/prepare-example.php', example, copy, '2027-07-14 12:45:30', '42', check=True
+                common.ROOT + '/scripts/lib/prepare-example.php', example, copy, '2027-07-14 12:45:30', '42', check=True
             )
             with open(f'{target}/{name}.pdf', 'wb') as file:
                 common.run_php(
@@ -43,7 +43,7 @@ def generate(library, target):
 
 
 def get_signature(path):
-    result = common.run_php(common.ROOT + '/scripts/include/signature.php', path, check=True, capture_output=True, text=True)
+    result = common.run_php(common.ROOT + '/scripts/lib/signature.php', path, check=True, capture_output=True, text=True)
     return result.stdout.split()[0]
 
 

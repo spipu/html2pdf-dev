@@ -14,7 +14,7 @@ RANDOM_SEED=42
 FAKE_SCRIPT="./.test-fake.php"
 
 # reference signatures of the PDF, written by scripts/update-signatures.sh
-SIGNATURES="/var/www/html2pdf-dev/scripts/conf/signatures.sha1"
+SIGNATURES="/var/www/html2pdf-dev/scripts/reference/signatures.sha1"
 
 RESULTS_FOLDER="/var/www/html2pdf-dev/.results/current/$PHP_VERSION"
 mkdir -p "$RESULTS_FOLDER"
@@ -36,7 +36,7 @@ for PHP_SCRIPT in $(ls ./*.php);
 do
     PDF_FILE="$RESULTS_FOLDER/$(basename "$PHP_SCRIPT" .php).pdf"
     echo "Example $PHP_SCRIPT => $PDF_FILE"
-    $PHP /var/www/html2pdf-dev/scripts/include/prepare-example.php "$PHP_SCRIPT" "$FAKE_SCRIPT" "$GENERATION_DATE_TIME" "$RANDOM_SEED"
+    $PHP /var/www/html2pdf-dev/scripts/lib/prepare-example.php "$PHP_SCRIPT" "$FAKE_SCRIPT" "$GENERATION_DATE_TIME" "$RANDOM_SEED"
     # a PHP failure is reported by the checks below, without stopping the other examples
     $PHP "$FAKE_SCRIPT" > "$PDF_FILE" || true
     rm -f "$FAKE_SCRIPT"
@@ -47,7 +47,7 @@ do
         continue
     fi
 
-    SIGNATURE=$($PHP /var/www/html2pdf-dev/scripts/include/signature.php "$PDF_FILE")
+    SIGNATURE=$($PHP /var/www/html2pdf-dev/scripts/lib/signature.php "$PDF_FILE")
     if ! grep -qxF "$SIGNATURE" "$SIGNATURES"; then
         echo " => ERROR - the signature is not the reference one: $SIGNATURE"
         FAILED_EXAMPLES="$FAILED_EXAMPLES $PHP_SCRIPT"

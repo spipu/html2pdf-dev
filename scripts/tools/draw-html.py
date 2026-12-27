@@ -2,11 +2,11 @@
 """Draw example.png: an HTML content, before and after a change, or the expected display and the current one.
 
 Before and after the changes that are not committed:
-    tools/draw-html.py "<title>" "<html>"
+    scripts/tools/draw-html.py "<title>" "<html>"
 Expected and current display, when another HTML content gives the expected one:
-    tools/draw-html.py "<title>" "<html>" --expected "<other html>"
+    scripts/tools/draw-html.py "<title>" "<html>" --expected "<other html>"
 Expected and current display, when the fix is tried on a copy of the library:
-    tools/draw-html.py "<title>" "<html>" --library <folder>
+    scripts/tools/draw-html.py "<title>" "<html>" --library <folder>
 
 LOGO is replaced by the path of an image in the HTML.
 """
@@ -81,7 +81,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=common.ROOT + '/.tmp.claude') as folder:
         def document(label, color, library, html):
             pdf = os.path.join(folder, label + '.pdf')
-            common.run_php(common.ROOT + '/tools/generate.php', os.path.abspath(library), html, pdf, check=True)
+            common.run_php(common.ROOT + '/scripts/tools/generate.php', os.path.abspath(library), html, pdf, check=True)
             return {'label': label, 'color': color, 'pages': lambda resolution: common.read_pages(pdf, resolution, folder)}
 
         if (arguments.expected is not None) or (arguments.library is not None):

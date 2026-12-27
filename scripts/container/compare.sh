@@ -13,7 +13,7 @@ $PHP ./scripts/comparison/build.php ./html2pdf ./.results/comparison/new
 sign() {
     (
         cd "./.results/comparison/$1"
-        $PHP /var/www/html2pdf-dev/scripts/include/signature.php *
+        $PHP /var/www/html2pdf-dev/scripts/lib/signature.php *
     ) | sort -k2 > "./.results/comparison/$1.sha1"
 }
 sign old

@@ -8,7 +8,7 @@ declare(strict_types=1);
 // Usage: php check.php <folder of the generated files> [--update]
 // --update: write the signatures in the cases, and their times if they were measured, instead of checking them
 
-require dirname(__DIR__) . '/include/signature-function.php';
+require dirname(__DIR__) . '/lib/signature-function.php';
 
 $folder = $argv[1] ?? '';
 $isUpdate = (($argv[2] ?? '') === '--update');

@@ -2,8 +2,8 @@
 """Draw before-after.png: the pages that changed in some comparison cases, before and after.
 
 Launch ./scripts/compare.sh first, then:
-    tools/draw-cases.py <case> [<case>...]
-    tools/draw-cases.py --all    # all the different cases
+    scripts/tools/draw-cases.py <case> [<case>...]
+    scripts/tools/draw-cases.py --all    # all the different cases
 """
 
 import os
