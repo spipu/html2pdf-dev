@@ -170,4 +170,10 @@ return [
             . ') no-repeat center center;background-size:50%">td</td></tr></table></page>',
         'hash' => '40fbca3ebb24ed6c4be21e3bcd5331b121df395e',
     ],
+    'attributes-in-values' => [
+        'desc' => 'a width and a height written inside the values of other attributes are not read: the div has the full width',
+        'html' => '<page><div title="width=300" data-height="40" style="border:solid 1px #900">div without width and height</div>'
+            . '<div style="border:solid 1px #090">next div</div></page>',
+        'hash' => 'f792be1665789f830fda2f81caf8b07d310c9ec9',
+    ],
 ];

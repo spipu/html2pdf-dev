@@ -155,4 +155,9 @@ return [
         'hash' => 'bcf3e5d09939a378b807cd8f7eed702a352775f3',
         'time' => 9.995,
     ],
+    'repeated-attributes' => [
+        'desc' => 'cells with a repeated width attribute: like in HTML, the first value is kept (40 px, then 60 px)',
+        'html' => '<page><table border="1"><tr><td width="40" width="200">a</td><td width=60 width="200">b</td></tr></table></page>',
+        'hash' => 'e9f7a24526a16d9b4af683f72299a1eba9026aff',
+    ],
 ];
