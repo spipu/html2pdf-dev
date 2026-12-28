@@ -57,6 +57,19 @@ php scripts/tools/check-justified-lines.php .tmp.claude/try 3000        # with a
 
 To launch after each change of the line breaks or of the alignments: it finds what the examples and the cases do not show.
 
+## check-random-documents.php: is a text lost or out of the page?
+
+Draws random documents, with paragraphs, blocks, lists, cells without width, floating images, inline tags, `nobreak` and `bookmark`,
+and checks that each word is drawn once, inside the page:
+
+```bash
+php scripts/tools/check-random-documents.php                            # 500 documents, less than one minute
+php scripts/tools/check-random-documents.php .tmp.claude/try 500 3      # with a copy of the library, and another seed
+```
+
+To launch after each change of the line breaks or of the spaces.
+A few texts can be out of the page because of a known limit, a block or a table next to a floating image: compare with the last commit.
+
 ## draw-cases.py: the changed cases, before and after
 
 Draws `before-after.png`, with the pages that changed since the last commit:

@@ -10,10 +10,10 @@ return [
     ],
     'nested' => [
         'desc' => 'nested lists with long items, style given to one item, and many lists on several pages',
-        'html' => '<page>a<ul style="width:60mm"><li>one</li><li>two<ol style="list-style-type:upper-roman"><li>i</li><li>ii '
+        'html' => '<page backtop="10mm">' . $ruler . 'a<ul style="width:60mm;background:#EEE"><li>one</li><li>two<ol style="list-style-type:upper-roman"><li>i</li><li>ii '
             . str_repeat('long ', 30) . '</li></ol></li></ul><ol><li style="list-style:square">sq</li><li>n</li></ol>'
             . str_repeat('<ul><li>'.str_repeat('item ', 80).'</li></ul>', 30) . '</page>',
-        'hash' => '367529adedb7d59d700f9dd86aa5785187bb7bc0',
+        'hash' => 'b8650403b410522ccdc627ae5efac315b253e81b',
     ],
     'styles' => [
         'desc' => 'all the list styles, and an unknown one, for ul and ol, nested, with a start number',
@@ -48,9 +48,9 @@ return [
     ],
     'in-centered-text' => [
         'desc' => 'list in a centered text, item with an image only, and empty item',
-        'html' => '<page><div style="text-align:center">a<ul style="width:50mm"><li>b</li><li><img src="' . $logo
+        'html' => '<page><div style="width:100mm;text-align:center;' . $border . '">a<ul style="width:50mm;background:#EEE"><li>b</li><li><img src="' . $logo
             . '" style="width:10mm"></li></ul></div><ul><li></li><li>x <b>y</b><br>z</li></ul></page>',
-        'hash' => '00f4559924650cd9c7f47c84db99a9beaa46abef',
+        'hash' => 'cb5844eb045dd698f546fa4485210729482a33a9',
     ],
     'roman-limit' => [
         'desc' => 'upper case roman numbers around their limit of 3999',

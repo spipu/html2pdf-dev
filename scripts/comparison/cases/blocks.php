@@ -26,7 +26,7 @@ return [
             . '<div style="position:relative;left:3mm">rel</div></div><div style="display:inline;width:20mm">i1</div>'
             . '<div style="display:inline">i2</div>t<div style="margin:auto;width:50mm;border:solid 1px">auto</div>'
             . '<div style="page-break-before:always">new</div><div style="page-break-after:always">last</div>end</page>',
-        'hash' => '1a3971413c21b7faa907e6f775bc82de3b919fc8',
+        'hash' => '75c47561c8738f36ccac82a154356a5fd22cf4e4',
     ],
     'blocks-on-several-pages' => [
         'desc' => 'div with a fixed height: the ones that do not fit go to the next page, except with the html2pdf-same-page class',
@@ -94,7 +94,7 @@ return [
         'html' => '<page>'
             . '<cert src="/none.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c" style="border:solid 1px;width:50mm">signed <b>x</b></cert>after'
             . '</page>',
-        'hash' => 'c7c337e19d82ae7c35baf47a7107b85f04f9ace2',
+        'hash' => '709911954e60ecc10a3396b84fe65f50d7dfbb6b',
     ],
     'unauthorized-certificate' => [
         'desc' => 'cert tag with a forbidden scheme: an exception is thrown',
@@ -105,10 +105,10 @@ return [
         'desc' => 'pre and code tags with a CSS style, empty, in a div and in cells, and pre that goes to the next page',
         'html' => "<style>pre{color:red;margin:3mm} code{font-size:8pt;background:#EEE}</style><page>a"
             . "<pre style=\"border:solid 1px;padding:2mm\">x  y\n  <b>z</b>\n\tt</pre>b"
-            . "<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table><tr><td>"
-            . "<pre>td\n td2</pre></td><td style=\"text-align:right\">r<code>q  r</code></td></tr></table><pre>"
+            . "<pre></pre><code style=\"color:blue\">c  d\ne</code>f<div><pre>in</pre><code>co</code></div><table border=\"1\"><tr><td>"
+            . "<pre>td\n td2</pre></td><td style=\"width:40mm;text-align:right\">r<code>q  r</code></td></tr></table><pre>"
             . str_repeat("line  x\n", 60) . "</pre>end</page>",
-        'hash' => 'f6529c313cef6b81fdf9a89cf02bc3d6b4c1bbbf',
+        'hash' => 'e71f2abb51be79e63e843cc9baf0c9618a482e8a',
     ],
     'centered-absolute' => [
         'desc' => 'automatic margins on div and draw tags with an absolute or relative position',

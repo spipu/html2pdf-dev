@@ -41,9 +41,9 @@ return [
     ],
     'select-at-the-end-of-line' => [
         'desc' => 'select tag that does not fit at the end of the line, with spaces between its options',
-        'html' => "<page><div style=\"text-align:right;width:51mm\"><input type=\"text\" style=\"width:50mm\">"
+        'html' => "<page><div style=\"text-align:right;width:51mm;$border\"><input type=\"text\" style=\"width:50mm\">"
             . "<select>\n <option value=\"1\">one</option>\n <option value=\"2\">two</option>\n</select></div></page>",
-        'hash' => 'e4c9313026c2325c10a3652b63604bfd9010bb5e',
+        'hash' => 'a0b1a3709a0ec79f28a2c56abeb3ec7bfeaaf09f',
     ],
     'option-without-value' => [
         'desc' => 'option tags without value: all of them are kept',

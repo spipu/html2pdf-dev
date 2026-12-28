@@ -20,9 +20,9 @@ return [
     ],
     'floats' => [
         'desc' => 'texts around images with a float on the left, on the right, and with the align attribute',
-        'html' => '<page>' . $image('float:left;width:40mm;margin:2mm') . $lorem . $image('float:right;width:30mm') . $lorem . 'x'
+        'html' => '<page><hr>' . $image('float:left;width:40mm;margin:2mm') . $lorem . $image('float:right;width:30mm') . $lorem . 'x'
             . $image('float:left;width:20mm') . 'y' . $lorem . $image('width:20mm','align="right"') . $lorem . '</page>',
-        'hash' => '9ca6dff8146e1489c38dd428f2e05b431b9ddc4b',
+        'hash' => 'a16246ebb366d1c51fac56b6eb08fc8d6b91fd42',
     ],
     'aligned-texts-around-floats' => [
         'desc' => 'justified, right and centered texts around a floating image, with a line break between the image and the text in the HTML',
@@ -48,14 +48,14 @@ return [
                 substr($lorem, 0, 83) . ' <div style="display:inline;width:40mm;background:#DFD">div</div> ' . substr($lorem, 0, 55),
             ]
         )) . '</page>',
-        'hash' => '63f4a0be16114c7df32e9e3197d000c476f9b6bc',
+        'hash' => '2d4ed489a6358bd39d45c4ae0e55c5d9af794792',
     ],
     'in-text' => [
         'desc' => 'images in a text on several lines, in a centered text, in a text aligned on the right, and in a div with a hidden overflow',
-        'html' => '<page>' . str_repeat('word '.$image('width:45mm'),30) . '<div style="text-align:center">c' . $image('width:20mm')
-            . '</div><div style="text-align:right">r' . $image('width:20mm') . $image('float:right;width:20mm')
-            . '</div><div style="overflow:hidden;width:30mm;height:10mm">' . $image('width:60mm') . '</div></page>',
-        'hash' => '68bee892cbfd92f9aca975ec94622e7a54417c75',
+        'html' => '<page><hr>' . str_repeat('word '.$image('width:45mm'),30) . '<div style="width:100mm;text-align:center;' . $border . '">c' . $image('width:20mm')
+            . '</div><div style="width:100mm;text-align:right;' . $border . '">r' . $image('width:20mm') . $image('float:right;width:20mm')
+            . '</div><div style="overflow:hidden;width:30mm;height:10mm;' . $border . '">' . $image('width:60mm') . '</div></page>',
+        'hash' => 'a9861e9da738ba9c3b5ca6e9c891a3a8591a8c40',
     ],
     'at-the-start-of-a-line' => [
         'desc' => 'images that do not fit at the end of a line, in texts on the left, on the right, centered and justified',
@@ -64,7 +64,7 @@ return [
                 . $image('width:22mm') . ' and the end</div><br>',
             ['left', 'right', 'center', 'justify']
         )) . '</page>',
-        'hash' => '5146f87ac937e75d15c28da6fbafc840fc04b3ca',
+        'hash' => 'bc65284f906a31605b39f8e066485c5dcacc9b37',
     ],
     'in-containers' => [
         'desc' => 'images in cells, in a list, and as the bullet of a list',
@@ -92,7 +92,7 @@ return [
     'bigger-than-the-page' => [
         'desc' => 'image wider and higher than the page',
         'html' => '<page>a' . $image('width:300mm;height:500mm') . 'b</page>',
-        'hash' => '8d269996f0067843602f8f26a2962f13826ab872',
+        'hash' => 'be400b1fc92d43c472f73e5552bd1e25a00d8773',
     ],
     'height-only' => [
         'desc' => 'image with a height only: its width is calculated, limited by max-width',
@@ -102,8 +102,8 @@ return [
     ],
     'on-several-pages' => [
         'desc' => 'images in a text, paragraphs and horizontal lines, on several pages',
-        'html' => '<page>' . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
-        'hash' => '6333235bfb80f1e9e162aa7c900707e993c4d095',
+        'html' => '<page backtop="10mm">' . $ruler . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
+        'hash' => 'a7966041137243a2f9ca99c08fbf7c84f5e5abb4',
     ],
     'rounded-corners' => [
         'desc' => 'images with rounded corners: distance, percentage, too big radius, one corner, with a border and a padding',
@@ -131,13 +131,13 @@ return [
     'text-after-absolute' => [
         'desc' => 'texts before and after absolute images, and several absolute images in a div: the texts are not moved',
         'html' => '<page>a' . $image('position:absolute;left:50mm;top:30mm;width:20mm') . 'b<br>'
-            . '<div style="text-align:center">c' . $image('position:absolute;right:0;top:30mm;width:20mm') . 'd</div>'
+            . '<div style="text-align:center;width:100mm;' . $border . '">c' . $image('position:absolute;right:0;top:30mm;width:20mm') . 'd</div>'
             . '<p style="text-align:justify;width:60mm">' . str_repeat('some words ', 6)
             . $image('position:absolute;left:0;top:30mm;width:20mm') . str_repeat('some words ', 6) . '</p>'
             . '<div style="position:relative;width:100mm;height:40mm;margin-top:30mm;border:solid 1mm blue">'
             . $image('position:absolute;right:0;top:0;width:30mm') . $image('position:absolute;right:0;bottom:0;width:30mm')
             . $image('position:absolute;left:0;bottom:0;width:30mm') . 'text</div>end</page>',
-        'hash' => 'fd2c43bc8941a9fd9451e1a3ddc819c1fdd6de3d',
+        'hash' => 'ed5b317dac72b7ac8884365ea61204054ababfa3',
     ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
@@ -157,6 +157,20 @@ return [
         'before' => static fn ($pdf) => $pdf->setTestIsImage(false)->setFallbackImage('/missing.gif'),
         'hash' => '64138c50d82e1bdc7e1c31e387fdc927e1125400',
     ],
+    'text-around-wide-floats' => [
+        'desc' => 'texts and long words next to floating images that leave no space, or not enough space: they start under the image',
+        'html' => '<page>' . implode('', array_map(
+            static fn (string $content): string => '<div style="width:60mm;' . $border . '">' . $content . '</div><br>',
+            [
+                $image('float:left;width:100%') . substr($lorem, 0, 90),
+                $image('float:right;width:100%') . substr($lorem, 0, 90),
+                $image('float:left;width:100%') . '<p>' . substr($lorem, 0, 90) . '</p>',
+                $image('float:left;width:45mm') . 'aa ' . substr($longWord, 0, 20) . ' ' . substr($lorem, 0, 54),
+                $image('float:right;width:45mm') . substr($longWord, 0, 20) . ' ' . substr($lorem, 0, 54),
+            ]
+        )) . '</page>',
+        'hash' => '91a2c76084eca63597e38ad69712be3c018d2c3c',
+    ],
     'float-on-two-pages' => [
         'desc' => 'floating image after a line break, then paragraphs on two pages: the float is used only on its page',
         'html' => '<page>intro<br>' . $image('float:left;width:30mm')
@@ -165,7 +179,7 @@ return [
     ],
     'float-paragraph-below' => [
         'desc' => 'paragraph that starts next to a floating image and continues under it: its lines go back to the left',
-        'html' => '<page>' . $image('float:left;width:30mm') . '<p>' . str_repeat('word ', 300) . '</p></page>',
-        'hash' => 'd69256d0e7b5c054fdc8dc4d714a547c2480ade2',
+        'html' => '<page><hr>' . $image('float:left;width:30mm') . '<p>' . str_repeat('word ', 300) . '</p></page>',
+        'hash' => 'fddacf31b55df78918165f118485aa7bf2ac0aad',
     ],
 ];

@@ -2,6 +2,10 @@
 
 // HTML contents shared by the comparison cases
 
+// the limits of the texts must be visible: a border on each block, and a line on the full width of a page, or of each page
+$border = 'border:solid 1px #999';
+$ruler = '<page_header><hr></page_header>';
+
 $logo = dirname(__DIR__, 2).'/html2pdf/examples/res/logo.gif';
 $fields = '<input type="text"><input type="text" name="Foo" value="v" readonly="readonly"><input type="checkbox"><input type="checkbox" name="c" value="x" checked="checked"><input type="radio" name="r" value="1"><input type="radio" name="r" checked="checked"><input type="hidden" name="h" value="1"><br><input type="submit" value="Go"><input type="reset" value="R" style="width:30mm;height:12mm"><input type="button" value="B" onclick="print()"><input type="unknown" value="u"><br><select><option value="1">one</option><option value="2">two</option></select><select name="m" multiple="multiple"><option value="1">one</option></select><select name="s4" size="4" style="width:20mm"><option value="1">one</option></select><textarea>hello</textarea><textarea name="t" rows="2" cols="10" readonly="readonly">world</textarea>';
 $tableRows = fn ($number) => str_repeat('<tr><td style="width:50%">cell '.$number.' lorem ipsum dolor sit amet</td><td>b</td></tr>', $number);
@@ -11,7 +15,7 @@ foreach (['lower-alpha', 'upper-alpha', 'upper-roman', 'lower-roman', 'decimal',
     $lists .= "<ul style=\"list-style-type:$style\"><li>a</li><li>b<ol style=\"list-style-type:$style\"><li>c</li></ol></li></ul>";
     $lists .= "<ol style=\"list-style-type:$style;start:17\">".str_repeat('<li>x</li>', 14).'</ol>';
 }
-$headerFooter = '<page_header>H [[page_cu]]/[[page_nb]]<div style="text-align:right">r</div></page_header><page_footer><table style="width:100%"><tr><td>F</td><td>[[page_cu]]</td></tr></table></page_footer>';
+$headerFooter = '<page_header>H [[page_cu]]/[[page_nb]]<div style="text-align:right;'.$border.'">r</div></page_header><page_footer><table border="1" style="width:100%"><tr><td>F</td><td>[[page_cu]]</td></tr></table></page_footer>';
 $lines = str_repeat('line<br>',130);
 $draw = fn ($style, $content = '<rect x="1mm" y="1mm" w="10mm" h="10mm" style="fill:#F00"></rect>') => "<draw style=\"$style\">$content</draw>";
 $barcodes = 'a<barcode type="EAN13" value="45" style="width:30mm;height:6mm;color:#770000;font-size:4mm"></barcode>b<barcode></barcode><barcode type="c39" value="ABC" label="none"></barcode><barcode type="C128" value="" style="width:20mm"></barcode><barcode dimension="2D" type="DATAMATRIX" value="x y" style="width:20mm;height:20mm"></barcode><barcode dimension="2D" type="QRCODE,H" value="z" label="none" style="height:15mm;width:15mm"></barcode>c<br>';

@@ -35,10 +35,10 @@ return [
     ],
     'draw-in-justified-text' => [
         'desc' => 'draw tag in a justified text, and inline draw tag in a text aligned on the right',
-        'html' => '<page><div style="text-align:justify;width:60mm">' . str_repeat('lorem ipsum ', 12) . '<br>a b c'
-            . $draw('width:10mm;height:5mm') . 'd</div><div style="text-align:right">z '
+        'html' => '<page><div style="text-align:justify;width:60mm;' . $border . '">' . str_repeat('lorem ipsum ', 12) . '<br>a b c'
+            . $draw('width:10mm;height:5mm') . 'd</div><div style="width:60mm;text-align:right;' . $border . '">z '
             . $draw('display:inline;width:10mm;height:5mm') . '</div></page>',
-        'hash' => '1072c9a876450df16dfdc9acf3e97047e0507f66',
+        'hash' => '7921de58fb4c50a2698a2f1623389d546969e46a',
     ],
     'draw-in-draw' => [
         'desc' => 'draw tag in a draw tag: an exception is thrown',

@@ -17,6 +17,11 @@ More than 100 small HTML contents, used in two ways:
 The signatures are the ones of the container: the PDF generated on another computer can be different.
 They do not depend on the version of TCPDF, as long as the content of the PDF is the same.
 
+## Add a case
+
+The limits of each text must be visible, or nobody can see on the PDF if an alignment or a line break is right:
+give a width and a border to each block (`$border`), and use `<hr>`, or `$ruler` for several pages, to show the width of a page.
+
 ## What it checks, and what it does not
 
 * It answers one question: **is the result still the same?** It does not know if the result is right.

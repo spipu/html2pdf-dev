@@ -41,7 +41,12 @@ function getRandomText(string $image): string
         $type = mt_rand(0, 19);
         if ($type < 5) {
             $tag = TAGS[array_rand(TAGS)];
-            $html .= $space . '<' . $tag . '>' . $word . ['', ' word'][mt_rand(0, 1)] . '</' . strtok($tag, ' ') . '>';
+            $end = ['', ' word'][mt_rand(0, 1)];
+            // the spaces of a code tag do not cut the line: with two words, it can be larger than the block
+            if ($tag === 'code') {
+                $end = '';
+            }
+            $html .= $space . '<' . $tag . '>' . $word . $end . '</' . strtok($tag, ' ') . '>';
             continue;
         }
         if ($type === 5) {

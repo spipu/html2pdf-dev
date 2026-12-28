@@ -10,7 +10,7 @@ return [
             . "<page orientation=\"P\" format=\"100x150\" backimg=\"$logo\" backimgx=\"right\" backimgy=\"bottom\" backimgw=\"50%\">x"
             . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\" footer=\"page;date;time;form\">z</page>"
             . "<page orientation=\"bad\" backimg=\"\" backcolor=\"\">w</page>",
-        'hash' => '7bd3b8c1c0701f360dd58028dee2f9dec8d29f5f',
+        'hash' => '3c17e0a12f8ee692d40612783a547f8fdfcff625',
     ],
     'backgrounds' => [
         'desc' => 'background image of a page with its position and its size, background color, image that does not exist (ignored, the images are not tested)',
@@ -29,13 +29,13 @@ return [
         'desc' => 'header and footer hidden on some pages',
         'html' => "<page backtop=\"15mm\" backbottom=\"15mm\" hideheader=\"1,3\" hidefooter=\"2\">$headerFooter$lines$lines</page>"
             . "<page hideheader=\"false\" hidefooter=\"\">$headerFooter x</page>",
-        'hash' => '71edc8edf90d34d1edc998394ec24d20c2eb0f73',
+        'hash' => '02b3339f285d65f373601f4a0032c68e221dc06c',
     ],
     'page-groups' => [
         'desc' => 'groups of pages: the page number starts again in each group',
         'html' => "<page pagegroup=\"new\" backbottom=\"10mm\" footer=\"page\">$headerFooter$lines</page>"
             . "<page pagegroup=\"new\" footer=\"page\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
-        'hash' => '1e511cd1ed7b40bf24391bca8d6b35b49b0bd888',
+        'hash' => '93d21486e93294a609d6be8ddb085981fda60fd9',
     ],
     'without-page-tag' => [
         'desc' => 'texts before and after the page tag',
@@ -45,21 +45,21 @@ return [
     'without-page-tag-after-style' => [
         'desc' => 'text without page tag after a style tag and a line break: no space at the start of the lines',
         'html' => "<style>b{color:red}</style>\nfirst line<br>\nsecond line <b>end of the second line</b><br>\nthird line",
-        'hash' => 'b386d7887536065465181ab34b9b1d776aa722d7',
+        'hash' => 'd37c6359088f007098f84db22b55127fe92c023b',
     ],
     'style-before-page' => [
         'desc' => 'style tag and line break written alone before the page: no empty page',
         'html' => "<style>b{color:red}</style>\n",
         'after' => static fn ($pdf) => $pdf->writeHTML('<page>only <b>one</b> page</page>'),
-        'hash' => 'b15fc0f640456655d81b0c9529f4bfa5e9c3ab12',
+        'hash' => '2c0ca9f2efdd35dc3593e79fdc1ee91363c8f0c3',
     ],
     'styles-and-late-footer' => [
         'desc' => 'CSS style of the page, the header and the footer, and footer defined after the content: it is only on the last page',
         'html' => "<style>page_header{color:red} .p{font-size:20pt;color:blue}</style>"
             . "<page class=\"p\" style=\"font-family:times\" backtop=\"15mm\">"
             . "<page_header style=\"font-size:8pt\">h</page_header>$lines"
-            . "<page_footer style=\"text-align:center\">late footer</page_footer>x</page>",
-        'hash' => 'd1168cc2227fdb5a841cdd67876ae73340a7a628',
+            . "<page_footer style=\"text-align:center\"><hr>late footer</page_footer>x</page>",
+        'hash' => 'b138e58b5e43bf44ffd4da9024f8b619e82410ba',
     ],
     'nobreak' => [
         'desc' => 'nobreak tags: content that fits on the page, and content higher than the page',
@@ -71,16 +71,16 @@ return [
         'desc' => 'end_last_page tags with a div, after a long text, and with a height in percent',
         'html' => "<page>aaa<end_last_page end_height=\"30mm\"><div style=\"border:solid 1px;height:29mm\">end</div></end_last_page>"
             . "</page><page>" . str_repeat('l<br>', 55)
-            . "<end_last_page end_height=\"60mm\">end</end_last_page></page><page><div style=\"text-align:center\">c</div>"
+            . "<end_last_page end_height=\"60mm\">end</end_last_page></page><page><div style=\"width:100mm;text-align:center;$border\">c</div>"
             . "<end_last_page end_height=\"10%\">e</end_last_page></page>",
-        'hash' => 'f09e5ab6a8ceb33abd1e937888eb4ce303a79148',
+        'hash' => 'ce5a099081aa17d33472082f505229a3dc5a4729',
     ],
     'end-last-page-after-aligned-text' => [
         'desc' => 'end_last_page tags in a justified text and in a text aligned on the right',
-        'html' => '<page><div style="text-align:justify;width:60mm">' . str_repeat('lorem ipsum ', 12)
-            . '<br>to be justified<end_last_page end_height="20mm">e f g</end_last_page></div><p style="text-align:right">r s'
+        'html' => '<page><div style="text-align:justify;width:60mm;' . $border . '">' . str_repeat('lorem ipsum ', 12)
+            . '<br>to be justified<end_last_page end_height="20mm">e f g</end_last_page></div><hr><p style="text-align:right">r s'
             . '<end_last_page end_height="10mm">t</end_last_page></p></page>',
-        'hash' => '8afbf94c57454c24e68b1ece5dfe85530fcacbc0',
+        'hash' => '1affed7e9c9e5c64cfec02f4a5c1cec5c368be46',
     ],
     'rich-header' => [
         'desc' => 'header with an image, a list and a drawing, above a table on several pages',
