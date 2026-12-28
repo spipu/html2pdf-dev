@@ -114,6 +114,20 @@ return [
             . $image('width:30mm;height:20mm;border:solid 1mm red;padding:2mm;border-radius:20%') . $image('padding:2mm;width:20mm') . 'x</page>',
         'hash' => '8ac41f756cc59710e2d2f6eecf35b3e0a918dcd3',
     ],
+    'absolute-right-bottom' => [
+        'desc' => 'images on the right or on the bottom of a div, without width, without size, and with a max-width',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($style) => '<div style="position:relative;width:150mm;height:40mm;border:solid 1mm blue">'
+                . $image('position:absolute;' . $style) . '</div>',
+            [
+                'right:0;top:0;height:10mm',
+                'right:0;bottom:0',
+                'left:0;bottom:0;width:50mm;max-width:30mm;border:solid 1mm red',
+                'right:0;top:20mm;width:50mm;max-width:30mm;border:solid 1mm red',
+            ]
+        )) . '</page>',
+        'hash' => 'fc3f00931c839b61f8c70e44831c53a148416c65',
+    ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
         'html' => $missingImages,
