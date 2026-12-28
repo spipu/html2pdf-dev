@@ -126,7 +126,18 @@ return [
                 'right:0;top:20mm;width:50mm;max-width:30mm;border:solid 1mm red',
             ]
         )) . '</page>',
-        'hash' => 'fc3f00931c839b61f8c70e44831c53a148416c65',
+        'hash' => '6efb7896a05f95c4b1e4aa61bd852f4fb6417e8c',
+    ],
+    'text-after-absolute' => [
+        'desc' => 'texts before and after absolute images, and several absolute images in a div: the texts are not moved',
+        'html' => '<page>a' . $image('position:absolute;left:50mm;top:30mm;width:20mm') . 'b<br>'
+            . '<div style="text-align:center">c' . $image('position:absolute;right:0;top:30mm;width:20mm') . 'd</div>'
+            . '<p style="text-align:justify;width:60mm">' . str_repeat('some words ', 6)
+            . $image('position:absolute;left:0;top:30mm;width:20mm') . str_repeat('some words ', 6) . '</p>'
+            . '<div style="position:relative;width:100mm;height:40mm;margin-top:30mm;border:solid 1mm blue">'
+            . $image('position:absolute;right:0;top:0;width:30mm') . $image('position:absolute;right:0;bottom:0;width:30mm')
+            . $image('position:absolute;left:0;bottom:0;width:30mm') . 'text</div>end</page>',
+        'hash' => 'fd2c43bc8941a9fd9451e1a3ddc819c1fdd6de3d',
     ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
