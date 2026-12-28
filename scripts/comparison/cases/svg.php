@@ -50,6 +50,13 @@ return [
         'html' => '<page>' . $draw('height:20mm') . 'x</page>',
         'hash' => '91f111fbfe91ed7db54ed2db900ad0ffa5cd3c52',
     ],
+    'draw-with-rounded-corners' => [
+        'desc' => 'draw tags with a border-radius: the drawing is cut on the rounded corners',
+        'html' => '<page><draw style="width:30mm;height:20mm;border:solid 1mm red;border-radius:8mm">'
+            . '<rect x="0" y="0" w="30mm" h="20mm" style="fill:#0AF"></rect></draw>'
+            . '<draw style="width:30mm;height:20mm;border-radius:50%"><rect x="0" y="0" w="30mm" h="20mm" style="fill:#0AF"></rect></draw></page>',
+        'hash' => '8b8d978bc723d637ff804e8ee05833a30a9f62f4',
+    ],
     'draw-inline-wrap' => [
         'desc' => 'inline draw tags in a text, that do not all fit on the same line',
         'html' => '<page>' . str_repeat('some words '.$draw('display:inline;width:55mm;height:10mm;background:#EEE'),9) . '</page>',

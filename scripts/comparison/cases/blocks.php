@@ -43,6 +43,26 @@ return [
             . "<pre>a  b\n c</pre><code>x   y</code></page>",
         'hash' => '83127a1979e37f767fada0ea3d94d2b2d6ee21f2',
     ],
+    'border-radius-values' => [
+        'desc' => 'border-radius with one, two, three and four values, in two directions, in percent, and too big for the block',
+        'html' => '<page>' . implode('', array_map(
+            static fn ($radius) => '<div style="border:solid 1mm red;background:#CCF;width:60mm;height:15mm;border-radius:' . $radius . '">'
+                . $radius . '</div>',
+            ['5mm', '5mm 0', '5mm 0 2mm', '5mm 0 2mm 7mm', '10mm 2mm / 5mm', '50%', '10% / 50%', '100mm', '20mm 5mm 5mm 5mm']
+        )) . '</page>',
+        'hash' => '521897b98a4af42deae10606ce40cfc92e92054d',
+    ],
+    'overflow-hidden-with-rounded-corners' => [
+        'desc' => 'images and texts bigger than a div with a hidden overflow: they are cut on its rounded corners, with borders, paddings and a rotation',
+        'html' => '<page><div style="overflow:hidden;width:30mm;height:20mm;border:solid 1mm red;border-radius:8mm">'
+            . '<img src="' . $logo . '" style="width:50mm"></div>'
+            . '<div style="overflow:hidden;width:30mm;height:20mm;border:solid 1mm red;border-radius:8mm;padding:2mm">'
+            . '<img src="' . $logo . '" style="width:50mm"></div>'
+            . '<div style="overflow:hidden;width:20mm;height:20mm;border-radius:50%;background:#CCF">' . str_repeat('text ', 60) . '</div>'
+            . '<div style="overflow:hidden;width:30mm;height:20mm;border:solid 1mm red;border-radius:8mm;rotate:90">'
+            . '<img src="' . $logo . '" style="width:50mm"></div></page>',
+        'hash' => '3b0dd76877e75b50f8395fe283257d18f6ce3680',
+    ],
     'blocks-in-cells' => [
         'desc' => 'div with a hidden overflow, with an absolute position or with a rotation, and fieldset, in the cells of a table',
         'html' => '<page><table style="width:100%"><tr><td style="width:50%">'
@@ -50,7 +70,7 @@ return [
             . '</div><div style="position:absolute;right:0;bottom:0">abs</div></td><td style="text-align:right">'
             . '<div style="rotate:270;border:solid 1px">rot</div><fieldset>pre<legend>L</legend>c</fieldset></td></tr></table>'
             . '</page>',
-        'hash' => '34bf23efc1f9bfbf87e1a7e6641a603408d73901',
+        'hash' => 'd0bbf90700910f2216fe8bce484aea26a6767975',
     ],
     'higher-than-the-page' => [
         'desc' => 'div with a content higher than the page: an exception is thrown',

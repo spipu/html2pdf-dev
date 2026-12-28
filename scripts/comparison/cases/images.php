@@ -16,7 +16,7 @@ return [
             . $image('max-width:15mm') . $image('width:50mm;max-height:8mm')
             . $image('width:50mm;max-width:30mm;height:20mm;max-height:10mm') . $image('','width="50" height="20"') . 'c<br>'
             . $image('width:10mm;margin:3mm;border:solid 1mm red') . $image('width:50%') . '</page>',
-        'hash' => 'e70e013c578542a43261a89fc3e0113aac07a743',
+        'hash' => '2f7241e15c9f129b9ecf9fce771091e2fbe2c1b9',
     ],
     'floats' => [
         'desc' => 'texts around images with a float on the left, on the right, and with the align attribute',
@@ -104,6 +104,15 @@ return [
         'desc' => 'images in a text, paragraphs and horizontal lines, on several pages',
         'html' => '<page>' . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
         'hash' => '6333235bfb80f1e9e162aa7c900707e993c4d095',
+    ],
+    'rounded-corners' => [
+        'desc' => 'images with rounded corners: distance, percentage, too big radius, one corner, with a border and a padding',
+        'html' => '<page>' . $image('width:30mm;height:20mm;border-radius:5mm') . $image('width:20mm;height:20mm;border-radius:50%')
+            . $image('width:30mm;height:20mm;border-radius:50%') . $image('width:30mm;height:20mm;border-radius:999px')
+            . $image('width:30mm;height:20mm;border-top-left-radius:50%') . '<br>'
+            . $image('width:20mm;height:20mm;border:solid 1mm red;border-radius:50%')
+            . $image('width:30mm;height:20mm;border:solid 1mm red;padding:2mm;border-radius:20%') . $image('padding:2mm;width:20mm') . 'x</page>',
+        'hash' => '8ac41f756cc59710e2d2f6eecf35b3e0a918dcd3',
     ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
