@@ -232,4 +232,29 @@ return [
             . '</table></page>',
         'hash' => '0b0dda2af2e429dcde2f609ebf5dd21eea762a5e',
     ],
+    'borders-changed-by-side' => [
+        'desc' => 'border of 1 mm on the four sides, changed by the properties written on the left',
+        'html' => '<style>td{border:solid 1px #999} div,input{width:40mm;border:solid 1mm red}</style><page><table>'
+            . implode(
+                '',
+                array_map(
+                    static fn ($style) => "<tr><td style=\"width:80mm\">$style</td><td style=\"width:50mm\"><div style=\"$style\">text</div></td>"
+                        . "<td style=\"width:50mm\"><input type=\"text\" name=\"field\" value=\"text\" style=\"$style\"></td></tr>",
+                    [
+                        'border-width:0',
+                        'border-top-width:0',
+                        'border-width:1mm 0',
+                        'border-width:50%',
+                        'border-style:none',
+                        'border-style:none;border-width:2mm',
+                        'border-left-style:hidden',
+                        'border-style:double',
+                        'border-color:blue green',
+                        'border-top:none',
+                    ]
+                )
+            )
+            . '</table></page>',
+        'hash' => '45e85cec8c264862bf8b0a70a6bed8ee41110f14',
+    ],
 ];
