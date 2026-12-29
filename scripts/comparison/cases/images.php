@@ -103,7 +103,7 @@ return [
     'on-several-pages' => [
         'desc' => 'images in a text, paragraphs and horizontal lines, on several pages',
         'html' => '<page backtop="10mm">' . $ruler . str_repeat('text ' . $image('width:30mm'), 90) . str_repeat('<p>par</p><hr>', 60) . '</page>',
-        'hash' => 'a7966041137243a2f9ca99c08fbf7c84f5e5abb4',
+        'hash' => 'aa83ecbc139bbe52cb3050d80be5820139b66aad',
     ],
     'rounded-corners' => [
         'desc' => 'images with rounded corners: distance, percentage, too big radius, one corner, with a border and a padding',

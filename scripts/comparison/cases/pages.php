@@ -10,7 +10,7 @@ return [
             . "<page orientation=\"P\" format=\"100x150\" backimg=\"$logo\" backimgx=\"right\" backimgy=\"bottom\" backimgw=\"50%\">x"
             . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\">z</page>"
             . "<page orientation=\"bad\" backimg=\"\" backcolor=\"\">w</page>",
-        'hash' => '98bc3e15cc35b2e7d3b709b14c89a9b0723374c7',
+        'hash' => 'df6dac6a2e88abe7d7a1e77655d54d1309dc90ca',
     ],
     'backgrounds' => [
         'desc' => 'background image of a page with its position and its size, background color, image that does not exist (ignored, the images are not tested)',
@@ -29,13 +29,13 @@ return [
         'desc' => 'header and footer hidden on some pages',
         'html' => "<page backtop=\"15mm\" backbottom=\"15mm\" hideheader=\"1,3\" hidefooter=\"2\">$headerFooter$lines$lines</page>"
             . "<page hideheader=\"false\" hidefooter=\"\">$headerFooter x</page>",
-        'hash' => '02b3339f285d65f373601f4a0032c68e221dc06c',
+        'hash' => '6e2adce0396524cf2873cd9a4b3d738c5ba75c12',
     ],
     'page-groups' => [
         'desc' => 'groups of pages: the page number starts again in each group',
         'html' => "<page pagegroup=\"new\" backbottom=\"10mm\">$headerFooter$lines</page>"
             . "<page pagegroup=\"new\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
-        'hash' => '20169a3b3c2165fea8c803a169996f44f8f20753',
+        'hash' => '1dac961fc62a5551c380fd0a16379ef8ced5c8ad',
     ],
     'without-page-tag' => [
         'desc' => 'texts before and after the page tag',
@@ -59,7 +59,7 @@ return [
             . "<page class=\"p\" style=\"font-family:times\" backtop=\"15mm\">"
             . "<page_header style=\"font-size:8pt\">h</page_header>$lines"
             . "<page_footer style=\"text-align:center\"><hr>late footer</page_footer>x</page>",
-        'hash' => 'd96efb854735b0b7ecb18c88bf6b58253a5f89fd',
+        'hash' => 'f6c67a66a3546c98e313fac1ae0a392242279802',
     ],
     'nobreak' => [
         'desc' => 'nobreak tags: content that fits on the page, and content higher than the page',
@@ -87,20 +87,20 @@ return [
         'html' => "<page backtop=\"30mm\"><page_header><img src=\"$logo\" style=\"width:20mm\"><ul><li>x</li></ul>"
             . "<draw style=\"width:10mm;height:5mm;background:#EEE\"></draw></page_header><table border=\"1\"><thead><tr>"
             . "<td>t</td></tr></thead>" . str_repeat('<tr><td>r<br>r</td></tr>', 70) . "</table></page>",
-        'hash' => '1730e2a4f3f0e7b41ee045b516fa893d39aa4b96',
+        'hash' => '847cb3060029223ee8eb78f5d575659076e1f0ba',
     ],
     'header-with-default-font' => [
         'desc' => 'header and footer with the default font given by setDefaultFont()',
         'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
             . '<p>content</p></page>',
         'before' => static fn ($pdf) => $pdf->setDefaultFont('courier'),
-        'hash' => 'd7d515509d9857dd23c3b6e278321c3734c38461',
+        'hash' => '45fee9f13e74dce4b47dc57b923f12b797682b3d',
     ],
     'watermark-default' => [
         'desc' => 'watermark with the default style, over the content, on two pages with a header and a footer',
         'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
             . '<page_watermark>CONFIDENTIAL</page_watermark>' . str_repeat('<p>Some text of the page.</p>', 50) . '</page>',
-        'hash' => '633bb867466d10cacf478e671888f353b39d8bf6',
+        'hash' => '3fe3031d9ce26786ee92052e559f240168e84b15',
     ],
     'watermark-styles' => [
         'desc' => 'watermark under the content with a style, hidden on page 2 and kept by pageset old, then a rotated one in landscape',
@@ -109,6 +109,27 @@ return [
             . '<div style="background:#EEE;height:148mm">background</div>' . str_repeat('<div style="height:250mm">a</div>', 2) . '</page>'
             . '<page pageset="old">b</page>'
             . '<page orientation="L"><page_watermark rotate="-30" style="font-family:courier;font-style:italic">LANDSCAPE</page_watermark>c</page>',
-        'hash' => '40f7ad4529a096109c64cfaaecad270be58794f9',
+        'hash' => '75ba5bf33669be361b6d931665142e0e232efb99',
+    ],
+    'first-line-after-header' => [
+        'desc' => 'the first line after a header, a footer and a watermark is at the same place as in the block next to it',
+        'html' => implode(
+            '',
+            array_map(
+                static fn ($align) => "<page backtop=\"20mm\" backleft=\"20mm\" backright=\"100mm\" style=\"text-align:$align\">"
+                    . '<page_header style="font-size:20pt">header<hr></page_header><page_footer style="font-size:20pt"><hr>footer</page_footer>'
+                    . '<page_watermark>w</page_watermark>'
+                    . 'the first line with a <span style="font-size:16pt">big</span> word of the page, then two other lines to see the alignment of the texts<br>'
+                    . "<div style=\"position:absolute;left:90mm;top:0;width:80mm;border:solid 1px #999\">"
+                    . 'the first line with a <span style="font-size:16pt">big</span> word of the page, then two other lines to see the alignment of the texts</div></page>',
+                [
+                    'left',
+                    'center',
+                    'right',
+                    'justify',
+                ]
+            )
+        ),
+        'hash' => '9a469fee74c45459778cafb6f0200631818fdd73',
     ],
 ];

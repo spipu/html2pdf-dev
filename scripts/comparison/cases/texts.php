@@ -32,7 +32,7 @@ return [
         'html' => "<page backtop=\"10mm\" backbottom=\"15mm\">$ruler<page_footer>" . str_repeat('foot ', 60) . "</page_footer>" . str_repeat($lorem, 14)
             . "<div style=\"overflow:hidden;height:20mm;text-align:justify;$border\">" . str_repeat($lorem, 3)
             . "</div><p style=\"text-align:justify\">" . str_repeat("$lorem [[page_cu]] ", 9) . "</p></page>",
-        'hash' => '12df4628ec208960088596b8f6825d4bb347daaa',
+        'hash' => '24a11786fd1c17b692be48be1a79f748f27ed549',
     ],
     'in-cells' => [
         'desc' => 'long texts, long word and multiple spaces in cells, and justified text around a floating image',
@@ -95,7 +95,7 @@ return [
     'narrow-paragraph-on-several-pages' => [
         'desc' => 'paragraph with the width of some words, on many pages',
         'html' => '<page backtop="10mm">' . $ruler . '<p style="margin-left:150mm">' . $words . '</p></page>',
-        'hash' => 'c7845f402fe3ff00755c639f9c21db56f5562ea1',
+        'hash' => 'd2aaebe7b42c1c39deb00e3e547ff8e640b86a2a',
     ],
     'multiple-spaces' => [
         'desc' => 'multiple spaces in narrow div, justified or not, and div with spaces only',
@@ -115,13 +115,13 @@ return [
         'html' => '<page backtop="10mm">' . $ruler . '<p style="text-align:right;margin:0 60mm">' . str_repeat($lorem, 9)
             . '</p><p style="text-align:justify">' . str_repeat($lorem, 12)
             . '</p><p style="text-align:center">' . str_repeat('aa bb cccccc ', 900) . '</p></page>',
-        'hash' => 'f947de6670cf838b422877e95cbe190a81f53bf9',
+        'hash' => '793d5c81bbf51bb25d75d2bee1b39050eb1ef627',
     ],
     'containers-on-several-pages' => [
         'desc' => 'long texts in a list, a title, and a span with a background, on several pages',
         'html' => '<page backtop="10mm">' . $ruler . '<ul><li>' . str_repeat($lorem, 4) . '</li></ul><h1>' . str_repeat('title ', 300)
             . '</h1><span style="background:yellow">' . str_repeat('span ', 2500) . '</span></page>',
-        'hash' => '0dcaaa1b0322ccae473436e156aad5d93211694b',
+        'hash' => '17f3f1077303261a3e1eb8522d567e1edde0eacb',
     ],
     'lines-cut-next-to-inline-tags' => [
         'desc' => 'lines cut just before and just after each inline tag, in justified, right and centered texts, and with non breaking spaces',
@@ -203,6 +203,6 @@ return [
             . '<ul><li><i>red: direct child of the li</i></li><li><b><i>black: not a direct child</i></b></li></ul>'
             . '<p><span id="id" class="c">red: the id has priority over the class</span></p>'
             . '<p><span class="d">red: the class has priority over the tag</span></p></page>',
-        'hash' => 'f1cfaa2ac3156ab4c77bda13e7a00dce99fc1607',
+        'hash' => 'b860933e9be0e1f3f3f77a4e6e630e0c1090e507',
     ],
 ];

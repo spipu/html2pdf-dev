@@ -25,7 +25,7 @@ return [
         'desc' => 'index of 120 bookmarks on 3 levels, on new pages at the end of the document, with titles that are too long',
         'html' => $html,
         'after' => $index('Idx', 25, 12, false, true),
-        'hash' => 'f771894fd0d3ac55fc8d721a220395608ea99049',
+        'hash' => '16be8a181cf36f085f9ce7029e1fe0f6dcfce2e0',
     ],
     'long-titles-with-accents' => [
         'desc' => 'index with titles that are too long, on 3 levels, cut on a letter with an accent',
@@ -45,25 +45,25 @@ return [
         'desc' => 'index written on an existing page, and on the next ones',
         'html' => $html,
         'after' => $index('Idx', 25, 12, false, true, 1),
-        'hash' => '42f7cf5f3a3d6d162f10892def176c3088a6c4c4',
+        'hash' => 'ae05ebd943d4f9003c1c15b7c4249f5da7b93a32',
     ],
     'without-page-number' => [
         'desc' => 'index without the page numbers, with another font',
         'html' => $html,
         'after' => $index('Idx', 20, 15, true, false, null, 'times'),
-        'hash' => 'a3aaa60e18981489e2bd4729baf2e61d23d1858f',
+        'hash' => '0835e0730002b15afaa3ac3e87b4fde123ab6694',
     ],
     'with-margin' => [
         'desc' => 'index on an existing page, with a top margin and its own bookmark',
         'html' => $html,
         'after' => $index('Idx', 30, 12, true, true, 2, null, '20mm'),
-        'hash' => '8d67a070370ba70a92c2d3d594acd36b98536bff',
+        'hash' => '3e312ff92eaac7edeb6e0da5fc0c70b980862084',
     ],
     'default' => [
         'desc' => 'index with the default parameters',
         'html' => $html,
         'after' => $index(),
-        'hash' => '01288b515b0d1fc05704fc7494734d4d56e1f806',
+        'hash' => '57f64feb752dfac14597a5cef13f4c905002ce1d',
     ],
     'without-bookmark' => [
         'desc' => 'index of a document without bookmark',

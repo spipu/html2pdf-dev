@@ -34,7 +34,7 @@ return [
             . '<page_footer>foot [[page_cu]]/[[page_nb]]</page_footer>'
             . str_repeat('<div style="height:40mm;border:solid 1px red">block</div>', 15)
             . '<div class="html2pdf-same-page" style="height:60mm">same</div></page>',
-        'hash' => '7b1c11768ec38a0fdaceea0dc9a8606c488b8e89',
+        'hash' => '6b86833c21da47b45f872dfa447fab3ef68065af',
     ],
     'fieldset-blockquote-pre-code' => [
         'desc' => 'fieldset with its legend, nested fieldset, fieldset without legend, blockquote, pre and code',

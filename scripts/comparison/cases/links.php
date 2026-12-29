@@ -15,7 +15,7 @@ return [
         'desc' => 'internal and external links in the header of each page',
         'html' => "<page backtop=\"15mm\"><page_header><a href=\"#e\">h</a>"
             . "<a href=\"http://h\">u</a><hr></page_header>$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem<a name=\"e\">e</a></page>",
-        'hash' => '7d178f72f1d5d6102fa81a2b6db5ad7e422e0b50',
+        'hash' => '8a8d15a079c1135393386405993549bcfd54b3d2',
     ],
     'nested-links' => [
         'desc' => 'links and anchors in a link',

@@ -13,7 +13,7 @@ return [
         'html' => '<page backtop="10mm">' . $ruler . 'a<ul style="width:60mm;background:#EEE"><li>one</li><li>two<ol style="list-style-type:upper-roman"><li>i</li><li>ii '
             . str_repeat('long ', 30) . '</li></ol></li></ul><ol><li style="list-style:square">sq</li><li>n</li></ol>'
             . str_repeat('<ul><li>'.str_repeat('item ', 80).'</li></ul>', 30) . '</page>',
-        'hash' => 'b8650403b410522ccdc627ae5efac315b253e81b',
+        'hash' => '17a532d986c4e6459410f61c8c4f0bac43b64302',
     ],
     'styles' => [
         'desc' => 'all the list styles, and an unknown one, for ul and ol, nested, with a start number',

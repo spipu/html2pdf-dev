@@ -26,7 +26,7 @@ return [
         'html' => "<page backtop=\"10mm\" backbottom=\"10mm\">"
             . "$ruler<p style=\"margin-left:20mm;text-indent:10mm\">$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem$lorem</p>"
             . "<h1>" . str_repeat('big title ', 80) . "</h1>" . str_repeat('<h3>h</h3><p>p</p>', 40) . "</page>",
-        'hash' => '76bd18d57394a47fd7475d6effaed071d23fc6e7',
+        'hash' => 'a1ceba96c125a5e9e30f84b680b07fd6f8bcd0d3',
     ],
     'with-floats' => [
         'desc' => 'floating images at the start of paragraphs, and image in a title',

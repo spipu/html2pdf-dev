@@ -100,7 +100,7 @@ return [
             . '<td style="width:50%">H</td><td>[[page_cu]]</td></tr></table></page_header><page_footer>'
             . '<div style="border:solid 1px red">F</div></page_footer><table border="1"><thead><tr><th>t</th></tr></thead>'
             . str_repeat('<tr><td>row<br>row</td></tr>', 60) . '</table></page>',
-        'hash' => 'f764af7e23c0c9af9120175080a970ee4208ccaf',
+        'hash' => '01cba5fb5abeae11fe77ad54be0c6e1aebdcf4b7',
     ],
     'colgroup' => [
         'desc' => 'widths and background given by the col tags of a colgroup, with colspan',
