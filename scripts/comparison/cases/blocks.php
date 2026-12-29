@@ -218,4 +218,18 @@ return [
         'html' => "<page>first text\n<blockquote>\nquote\n</blockquote>\nsecond text\n<pre>a  b\n  c</pre>\nthird text</page>",
         'hash' => 'd5540d6afd4bb7c6adae2c81e5af7456044609dd',
     ],
+    'colors' => [
+        'desc' => 'texts, backgrounds, borders and drawing with opacity, !important, spaces in the colors, and colors that are not valid (ignored)',
+        'html' => '<style>td{width:90mm;border:solid 1px #999;color:blue} .important{color:red !important;font-weight:bold !important}</style><page><table>'
+            . '<tr><td>half red text</td><td><span style="color:rgba(255, 0, 0, 0.5)">text</span></td></tr>'
+            . '<tr><td>bold red text</td><td><span class="important">text</span></td></tr>'
+            . '<tr><td>blue texts: colors not valid</td><td><span style="color:inherit">text</span> <span style="color:rouge">text</span></td></tr>'
+            . '<tr><td>light gray background</td><td><div style="background:rgba(0, 0, 0, 10%)">text</div></td></tr>'
+            . '<tr><td>no background</td><td><div style="background:rgba(0,0,0,0)">text</div><div style="background-color:gris">text</div></td></tr>'
+            . '<tr><td>red border</td><td><div style="border:solid 1mm rgb(255, 0, 0)">text</div></td></tr>'
+            . '<tr><td>half red border</td><td><div style="border:solid 1mm rgba(255, 0, 0, 0.5)">text</div></td></tr>'
+            . '<tr><td>red line, no fill</td><td><draw style="width:20mm;height:6mm"><rect x="1mm" y="1mm" w="15mm" h="4mm" style="fill:gris;stroke:red"></rect></draw></td></tr>'
+            . '</table></page>',
+        'hash' => '0b0dda2af2e429dcde2f609ebf5dd21eea762a5e',
+    ],
 ];
