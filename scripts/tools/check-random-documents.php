@@ -165,7 +165,7 @@ for ($index = 0; $index < $nbDocuments; $index++) {
     $html = $document->getHtml();
     $description = str_replace($library, '', $html);
 
-    $html2pdf = new Html2Pdf('P', 'A4', 'en');
+    $html2pdf = new Html2Pdf('P', 'A4');
     $html2pdf->getTcpdf()->setCompression(false);
     try {
         $html2pdf->writeHTML('<page>' . $html . '</page>');

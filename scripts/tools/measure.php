@@ -13,7 +13,7 @@ error_reporting(E_ALL & ~E_DEPRECATED);
 $library = realpath($argv[2] ?? __DIR__ . '/../../html2pdf');
 require $library . '/vendor/autoload.php';
 
-$html2pdf = new Html2Pdf('P', 'A4', 'fr');
+$html2pdf = new Html2Pdf('P', 'A4');
 $pdf = $html2pdf->getTcpdf();
 $pdf->setCompression(false);
 $html2pdf->writeHTML('<page>' . str_replace('LOGO', $library . '/examples/res/logo.gif', $argv[1]) . '</page>');

@@ -157,7 +157,7 @@ for ($index = 0; $index < $nbTexts; $index++) {
     $html = getRandomText($image);
     $width = mt_rand(40, 120);
 
-    $html2pdf = new Html2Pdf('P', 'A4', 'fr');
+    $html2pdf = new Html2Pdf('P', 'A4');
     $html2pdf->getTcpdf()->setCompression(false);
     $html2pdf->writeHTML('<page><div style="text-align:justify;width:' . $width . 'mm">' . $html . '</div></page>');
 

@@ -20,11 +20,11 @@ if (!str_contains($html, '<page')) {
 }
 
 try {
-    $html2pdf = new Html2Pdf('P', 'A4', 'fr');
+    $html2pdf = new Html2Pdf('P', 'A4');
     $html2pdf->writeHTML($html);
     $content = $html2pdf->output('document.pdf', 'S');
 } catch (Throwable $e) {
-    $html2pdf = new Html2Pdf('P', 'A4', 'fr');
+    $html2pdf = new Html2Pdf('P', 'A4');
     $html2pdf->writeHTML('<page>' . htmlspecialchars(get_class($e) . ': ' . $e->getMessage()) . '</page>');
     $content = $html2pdf->output('document.pdf', 'S');
 }

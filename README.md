@@ -36,6 +36,8 @@ When a change of the PDF is wanted, take the PHP 8.5 PDF as the new reference:
 ./scripts/update-signatures.sh   # copies .results/current/8.5/ into .results/stable/, and writes the signatures of the examples and the signatures and times of the cases
 ```
 
+The last update of each day is also kept in `.results/history/{yyyy-mm-dd}/`, to compare the PDF between two dates.
+
 ## Compare two versions of the library
 
 Before and after a refactoring, compare more than 100 small documents between a git version of the library and its current code,
@@ -58,6 +60,7 @@ see [scripts/tools/README.md](scripts/tools/README.md).
 .results/             generated files (ignored by git)
   current/            generated PDF, one folder per PHP version
   stable/             reference PDF
+  history/            reference PDF of each day, one folder per date
   comparison/         PDF of the last comparison
   test-*.log          log of the last run of each script
 html2pdf/             clone of spipu/html2pdf (ignored by git)

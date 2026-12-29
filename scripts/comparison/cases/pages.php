@@ -4,13 +4,13 @@ require dirname(__DIR__).'/fixtures.php';
 
 return [
     'formats-and-orientations' => [
-        'desc' => 'formats and orientations of the pages, margins, page that keeps the settings of the previous one, automatic footer, invalid values',
+        'desc' => 'formats and orientations of the pages, margins, page that keeps the settings of the previous one, invalid values',
         'html' => "<page orientation=\"paysage\" format=\"A5\" backtop=\"15mm\" backbottom=\"15\" backleft=\"5%\" backright=\"10mm\" backcolor=\"#EEF\">$headerFooter$lines"
             . "</page>"
             . "<page orientation=\"P\" format=\"100x150\" backimg=\"$logo\" backimgx=\"right\" backimgy=\"bottom\" backimgw=\"50%\">x"
-            . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\" footer=\"page;date;time;form\">z</page>"
+            . "</page><page pageset=\"old\">y</page><page orientation=\"Landscape\">z</page>"
             . "<page orientation=\"bad\" backimg=\"\" backcolor=\"\">w</page>",
-        'hash' => '3c17e0a12f8ee692d40612783a547f8fdfcff625',
+        'hash' => '98bc3e15cc35b2e7d3b709b14c89a9b0723374c7',
     ],
     'backgrounds' => [
         'desc' => 'background image of a page with its position and its size, background color, image that does not exist (ignored, the images are not tested)',
@@ -33,9 +33,9 @@ return [
     ],
     'page-groups' => [
         'desc' => 'groups of pages: the page number starts again in each group',
-        'html' => "<page pagegroup=\"new\" backbottom=\"10mm\" footer=\"page\">$headerFooter$lines</page>"
-            . "<page pagegroup=\"new\" footer=\"page\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
-        'hash' => '93d21486e93294a609d6be8ddb085981fda60fd9',
+        'html' => "<page pagegroup=\"new\" backbottom=\"10mm\">$headerFooter$lines</page>"
+            . "<page pagegroup=\"new\">$headerFooter$lines</page><page pageset=\"old\" pagegroup=\"new\">z</page>",
+        'hash' => '20169a3b3c2165fea8c803a169996f44f8f20753',
     ],
     'without-page-tag' => [
         'desc' => 'texts before and after the page tag',
