@@ -42,7 +42,7 @@ return [
     'bad-number-of-columns' => [
         'desc' => 'rows with different numbers of cells',
         'html' => '<page><table><tr><td>a</td></tr><tr><td colspan="2">b</td><td>c</td></tr></table></page>',
-        'hash' => '82c48a07300f1bea6f00aa30514180a27d61402d',
+        'hash' => '01efc320bd0bbc737aa03781937a5a19395b4922',
     ],
     'empty-table' => [
         'desc' => 'table without row',
@@ -138,6 +138,32 @@ return [
             . '<tfoot><tr><td>tfoot</td></tr></tfoot><tbody>' . str_repeat('<tr class="big"><td>row</td></tr><tr><td>row</td></tr>', 12)
             . '</tbody></table></page>',
         'hash' => '12eae47d42743ae9a504e284642cb01582b039b8',
+    ],
+    'rows-of-different-lengths' => [
+        'desc' => 'the border of the table is around all the cells, whatever the length of the rows, and a too large colspan ends at the last column',
+        'html' => '<page>' . implode(
+            '',
+            array_map(
+                static fn ($rows) => '<table border="1" style="margin-bottom:5mm"><tr>'
+                    . implode(
+                        '</tr><tr>',
+                        array_map(
+                            static fn ($cells) => implode('', array_map(static fn ($span) => "<td colspan=\"$span\" style=\"width:20mm\">colspan $span</td>", $cells)),
+                            $rows
+                        )
+                    )
+                    . '</tr></table><br>',
+                [
+                    [[1], [1, 1, 1]],
+                    [[1, 1], [1, 1, 1, 1], [1, 1, 1]],
+                    [[5], [1, 1]],
+                    [[1, 1], [5]],
+                    [[1, 5], [1, 1, 1]],
+                    [[3], [1, 1, 1]],
+                ]
+            )
+        ) . '</page>',
+        'hash' => '6812283108b3ee512bcb71c3143bdae3cfaa6284',
     ],
     'many-rows-100' => [
         'desc' => 'table with 100 rows of 4 cells, to follow the generation time',
