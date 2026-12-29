@@ -38,7 +38,7 @@ return [
         'html' => '<page><ol style="start:1985;list-style-type:lower-roman">' . str_repeat('<li>r</li>', 10)
             . '</ol><ol style="start:3999;list-style-type:upper-roman"><li>r</li><li>s</li></ol><ol style="start:-3">'
             . '<li>n</li></ol></page>',
-        'hash' => '975c8f88f3a9200b962b57eccf842cb2fa83e42a',
+        'hash' => '15812cf28c158aaf7f4e90dc4c864a27ec249ecd',
     ],
     'long-numbers' => [
         'desc' => 'alphabetic numbers after z, and roman numbers up to 120, on several pages',
@@ -80,5 +80,15 @@ return [
         'html' => '<style>li{padding-bottom:2mm}</style><page><ul>' . str_repeat('<li>line</li>', 48) . '</ul></page>'
             . '<page pageset="old">next</page><page><ul>' . str_repeat('<li>line</li>', 48) . '</ul></page>',
         'hash' => 'dd47aad07a0b7f1dfc5c3e5bc76d54f520065713',
+    ],
+    'first-number' => [
+        'desc' => 'lists that start with the number written on their items: the letters and the roman numbers start at 1, the numbers under it are decimal',
+        'html' => '<style>li{border:solid 1px #999}</style><page>'
+            . '<ol start="0"><li>0</li><li>1</li><li>2</li></ol>'
+            . '<ol start="-1"><li>-1</li><li>0</li><li>1</li></ol>'
+            . '<ol start="abc"><li>1</li><li>2</li></ol>'
+            . '<ol start="-1" style="list-style-type:lower-alpha"><li>-1</li><li>0</li><li>a</li><li>b</li></ol>'
+            . '<ol start="-1" style="list-style-type:upper-roman"><li>-1</li><li>0</li><li>I</li><li>II</li></ol></page>',
+        'hash' => 'ea03d638013a28978875315108b92249980f0186',
     ],
 ];
