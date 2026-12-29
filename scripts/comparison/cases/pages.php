@@ -87,7 +87,7 @@ return [
         'html' => "<page backtop=\"30mm\"><page_header><img src=\"$logo\" style=\"width:20mm\"><ul><li>x</li></ul>"
             . "<draw style=\"width:10mm;height:5mm;background:#EEE\"></draw></page_header><table border=\"1\"><thead><tr>"
             . "<td>t</td></tr></thead>" . str_repeat('<tr><td>r<br>r</td></tr>', 70) . "</table></page>",
-        'hash' => '1d6cc641a00a7fd0c6a84a78686c09e32059b4e1',
+        'hash' => '1730e2a4f3f0e7b41ee045b516fa893d39aa4b96',
     ],
     'header-with-default-font' => [
         'desc' => 'header and footer with the default font given by setDefaultFont()',

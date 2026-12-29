@@ -11,7 +11,7 @@ return [
             . '<th colspan="2">h2</th></tr></thead><tfoot><tr><td colspan="3">foot</td></tr></tfoot><tbody><tr>'
             . '<td rowspan="2" style="vertical-align:middle">r</td><td>b</td><td style="vertical-align:bottom">c</td></tr><tr>'
             . '<td colspan="2">d<br>e</td></tr></tbody></table><table align="right"><tr><td>right</td></tr></table></page>',
-        'hash' => '3cce016e1f6097af3a3edef097e33de8b481e5a3',
+        'hash' => '6998dc4000af82dda62c9442b417d7519eba2a34',
     ],
     'border-collapse' => [
         'desc' => 'table with collapsed borders',
@@ -19,20 +19,20 @@ return [
             . '<th style="border:solid 1px">i</th></tr></thead><tr><td style="border:solid 1px">1</td>'
             . '<td style="border:solid 1px;width:30mm">2</td></tr><tr><td style="border:solid 1px">3</td>'
             . '<td style="border:solid 1px">4</td></tr></table></page>',
-        'hash' => '5159381bc8f84a3ec086d26c233149832ea25d2f',
+        'hash' => 'ce70cba67f2be529bf2f9e1feb22af0af42afa82',
     ],
     'table-on-several-pages' => [
         'desc' => 'table with a border and a background on several pages: the header and the footer are on each page',
         'html' => '<page backtop="10mm"><table style="width:100%;border:solid 1px blue;background:#FFE"><thead><tr><th>H</th>'
             . '<th>I</th></tr></thead><tfoot><tr><td>F</td><td>G</td></tr></tfoot>' . $tableRows(70) . '</table>after</page>',
-        'hash' => '39a5955c8104df174669ca1e685a2d63ed30040a',
+        'hash' => 'de309a0d4c535cac5e10b2e7e774fd1d05c8928e',
     ],
     'nested-tables-and-lists' => [
         'desc' => 'table in a cell, with a list, and table in a div in a cell',
         'html' => '<page>txt<table border="1"><tr><td><table border="1"><thead><tr><td>nh</td></tr></thead><tr><td><ul><li>x<ol>'
             . '<li>y</li></ol></li></ul></td></tr></table></td><td><div style="border:solid 1px red;width:30mm">d<table><tr>'
             . '<td>z</td></tr></table></div></td></tr></table></page>',
-        'hash' => 'f7c1b543360fbcc3709571e76208c498c382f99f',
+        'hash' => '4111f7b2457df9bad305878e8523cf9da2f90499',
     ],
     'cell-too-long' => [
         'desc' => 'cell higher than the page: an exception is thrown',
@@ -64,7 +64,7 @@ return [
             . '<tfoot><tr><td>foot</td></tr></tfoot><tr><td>row 1</td></tr><tr><td>row 2</td></tr></table>after</page>'
             . '<page>' . str_repeat('a<br>', 72) . '<table border="1" style="background:#EEE"><thead><tr><td>head</td></tr></thead>'
             . '<tfoot><tr><td>foot</td></tr></tfoot><tr><td>row 1</td></tr><tr><td>row 2</td></tr></table>after</page>',
-        'hash' => 'cd05f507b1369dd47d1969a283f1252656af01f3',
+        'hash' => '284b889c9ccf9d926f6fb89aa340b848e5870282',
     ],
     'border-collapse-on-several-pages' => [
         'desc' => 'table with collapsed borders, header and footer, on several pages',
@@ -73,7 +73,7 @@ return [
             . '<td colspan="2" style="border:solid 1px">f</td></tr></tfoot>'
             . str_repeat('<tr style="background:#EEE"><td style="border:solid 1px">1</td><td style="border:solid 1px;vertical-align:middle">2<br>3</td></tr>', 60)
             . '</table></page>',
-        'hash' => 'a6c00499af6e3bf025dddb621f0bfe0ddba406bb',
+        'hash' => 'f6ddd3c989154d536c07e4407b59f8917ee9ab04',
     ],
     'rowspan-on-several-pages' => [
         'desc' => 'cells on 3 rows, in a table on several pages: they are not cut',
@@ -86,13 +86,13 @@ return [
         'desc' => 'table with its own header in the header of a table, on several pages',
         'html' => '<page><table border="1"><thead><tr><td><table border="1"><thead><tr><td>in</td></tr></thead><tr>'
             . '<td>x</td></tr></table></td></tr></thead>' . str_repeat('<tr><td>row<br>row</td></tr>', 50) . '</table></page>',
-        'hash' => '2c902868758a3389422d8658af845f9e9d7daf9b',
+        'hash' => '851df2af30e4bb36db35892ffe5b29ba0101ef42',
     ],
     'table-in-tfoot' => [
         'desc' => 'table with its own footer in the footer of a table, on several pages',
         'html' => '<page><table border="1"><tfoot><tr><td><table border="1"><tfoot><tr><td>in</td></tr></tfoot>'
             . '<tr><td>x</td></tr></table></td></tr></tfoot>' . str_repeat('<tr><td>row<br>row</td></tr>', 50) . '</table></page>',
-        'hash' => '133df42af49e8dd6484c38d87dba29d8a647f451',
+        'hash' => '29ae068ba130b49799c59efa2b556ed15ccb9c62',
     ],
     'table-in-page-header' => [
         'desc' => 'table in the header of the page, above a table on several pages',
@@ -100,7 +100,7 @@ return [
             . '<td style="width:50%">H</td><td>[[page_cu]]</td></tr></table></page_header><page_footer>'
             . '<div style="border:solid 1px red">F</div></page_footer><table border="1"><thead><tr><th>t</th></tr></thead>'
             . str_repeat('<tr><td>row<br>row</td></tr>', 60) . '</table></page>',
-        'hash' => 'cc3285fd3baba4dda2424bf651d3c663f86046a8',
+        'hash' => 'f764af7e23c0c9af9120175080a970ee4208ccaf',
     ],
     'colgroup' => [
         'desc' => 'widths and background given by the col tags of a colgroup, with colspan',
@@ -130,6 +130,14 @@ return [
             ['padding:0', 'padding:5mm', 'padding:0;border:solid 1mm #900', 'padding:2mm 4mm 1mm 3mm;border:solid 1mm #900']
         )) . '<table><tr><th style="width:20mm;border:solid 1px">a</th><td style="width:20mm;border:solid 1px">b</td></tr></table></page>',
         'hash' => 'e4fc92f658474871fcaaf2ae2ca99d93d8c2c89a',
+    ],
+    'thead-tfoot-with-styled-rows' => [
+        'desc' => 'the thead and the tfoot are the same on the two pages, whatever the style of the tbody and of the rows next to them',
+        'html' => '<style>tbody{color:blue;font-style:italic} .big{color:red;font-size:20pt;text-align:right}</style><page backbottom="150mm">'
+            . '<table border="1" style="width:100mm"><thead><tr><th style="width:100%">thead</th></tr></thead>'
+            . '<tfoot><tr><td>tfoot</td></tr></tfoot><tbody>' . str_repeat('<tr class="big"><td>row</td></tr><tr><td>row</td></tr>', 12)
+            . '</tbody></table></page>',
+        'hash' => '12eae47d42743ae9a504e284642cb01582b039b8',
     ],
     'many-rows-100' => [
         'desc' => 'table with 100 rows of 4 cells, to follow the generation time',
