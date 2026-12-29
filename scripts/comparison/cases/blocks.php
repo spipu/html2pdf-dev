@@ -228,9 +228,11 @@ return [
             . '<tr><td>no background</td><td><div style="background:rgba(0,0,0,0)">text</div><div style="background-color:gris">text</div></td></tr>'
             . '<tr><td>red border</td><td><div style="border:solid 1mm rgb(255, 0, 0)">text</div></td></tr>'
             . '<tr><td>half red border</td><td><div style="border:solid 1mm rgba(255, 0, 0, 0.5)">text</div></td></tr>'
+            . '<tr><td>almost black, then dark red background</td><td><div style="background:rgb(1, 2, 3);color:white">text</div>'
+            . '<div style="background:rgb(128, 1, 1);color:white">text</div></td></tr>'
             . '<tr><td>red line, no fill</td><td><draw style="width:20mm;height:6mm"><rect x="1mm" y="1mm" w="15mm" h="4mm" style="fill:gris;stroke:red"></rect></draw></td></tr>'
             . '</table></page>',
-        'hash' => '0b0dda2af2e429dcde2f609ebf5dd21eea762a5e',
+        'hash' => '37d4f1bb278ecb42d5a0eab3d87601165ff54a20',
     ],
     'borders-changed-by-side' => [
         'desc' => 'border of 1 mm on the four sides, changed by the properties written on the left',
