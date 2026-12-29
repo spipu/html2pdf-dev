@@ -70,7 +70,7 @@ return [
             . '</div><div style="position:absolute;right:0;bottom:0">abs</div></td><td style="text-align:right">'
             . '<div style="rotate:270;border:solid 1px">rot</div><fieldset>pre<legend>L</legend>c</fieldset></td></tr></table>'
             . '</page>',
-        'hash' => 'd0bbf90700910f2216fe8bce484aea26a6767975',
+        'hash' => '71d4ac02d4c5fbda8e319f57691877bfb0378498',
     ],
     'higher-than-the-page' => [
         'desc' => 'div with a content higher than the page: an exception is thrown',
@@ -285,5 +285,46 @@ return [
             )
             . '</table></page>',
         'hash' => '91dce94812da2e84b2a1b61b5f4d0eb5932d6eac',
+    ],
+    'opposite-sides' => [
+        'desc' => 'absolute blocks in absolute blocks of 90 mm x 20 mm, with their opposite sides: stretched if they have no size, on the left and on the top if not. The gray blocks have no position: they are not used',
+        'html' => '<page style="font-size:7pt">'
+            . implode(
+                '',
+                array_map(
+                    static fn ($index, $style) => '<div style="position:absolute;left:' . (5 + ($index % 2) * 100) . 'mm;top:' . (5 + intdiv($index, 2) * 25)
+                        . "mm;width:90mm;height:20mm;border:solid 1px #999\"><div style=\"position:absolute;background:#FBB;$style\">$style</div></div>",
+                    range(0, 11),
+                    [
+                        'width:50mm;height:5mm;left:0;right:0',
+                        'width:50mm;height:5mm;left:10mm;right:0',
+                        'width:50mm;height:5mm;top:0;bottom:0',
+                        'width:50mm;height:5mm;right:0;bottom:0',
+                        'left:0;right:0',
+                        'left:10mm;right:5mm',
+                        'left:0;right:0;top:0;bottom:0',
+                        'left:5mm;right:5mm;top:2mm;bottom:2mm',
+                        'width:50%;top:0;bottom:0',
+                        'left:0;right:0;margin:1mm 3mm;padding:2mm;border:solid 1mm red',
+                        'left:0;right:0;top:0;bottom:0;vertical-align:middle;text-align:center',
+                        'left:60mm;right:60mm',
+                    ]
+                )
+            )
+            . implode(
+                '',
+                array_map(
+                    static fn ($index, $style) => '<div style="position:absolute;left:' . (5 + $index * 65) . 'mm;top:160mm;width:60mm;height:20mm;border:solid 1px #999">'
+                        . "<div style=\"margin-left:10mm;width:30mm;height:12mm;background:#CCC\"><div style=\"background:#FBB;$style;position:absolute\">$style</div></div></div>",
+                    range(0, 2),
+                    [
+                        'left:0;right:0',
+                        'width:50%;bottom:0',
+                        'right:0;bottom:0',
+                    ]
+                )
+            )
+            . '</page>',
+        'hash' => 'e9ab48024c95c1dd765a7e4ce05a121c9ac01fd0',
     ],
 ];

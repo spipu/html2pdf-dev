@@ -137,7 +137,7 @@ return [
             . '<div style="position:relative;width:100mm;height:40mm;margin-top:30mm;border:solid 1mm blue">'
             . $image('position:absolute;right:0;top:0;width:30mm') . $image('position:absolute;right:0;bottom:0;width:30mm')
             . $image('position:absolute;left:0;bottom:0;width:30mm') . 'text</div>end</page>',
-        'hash' => 'ed5b317dac72b7ac8884365ea61204054ababfa3',
+        'hash' => '3ea240ca4cacc84ac51691f990cc3a261192017c',
     ],
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
