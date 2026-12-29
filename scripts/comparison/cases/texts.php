@@ -193,4 +193,16 @@ return [
             . '</table></page>',
         'hash' => 'babf47ad23c90ba706ae94d8c2c80c24cd74508c',
     ],
+    'css-selectors' => [
+        'desc' => 'CSS selectors with several classes and with a direct parent, and priority of the rules: each red text says why it is red',
+        'html' => '<style>td,li{border:solid 1px #999} .a.b{color:red} .outer > tr > td > b{color:red} ul > li > i{color:red}'
+            . ' #id{color:red} .c{color:blue} span.d{color:red} span{color:blue} page_header b{color:red}</style>'
+            . '<page backtop="10mm"><page_header><b>red: page_header b</b></page_header>'
+            . '<p><span class="a b">red: two classes</span> <span class="a">blue: only one of them</span></p>'
+            . '<table class="outer"><tr><td style="width:90mm"><b>red: direct child</b><table><tr><td><b>black: in a table inside</b></td></tr></table></td></tr></table>'
+            . '<ul><li><i>red: direct child of the li</i></li><li><b><i>black: not a direct child</i></b></li></ul>'
+            . '<p><span id="id" class="c">red: the id has priority over the class</span></p>'
+            . '<p><span class="d">red: the class has priority over the tag</span></p></page>',
+        'hash' => 'f1cfaa2ac3156ab4c77bda13e7a00dce99fc1607',
+    ],
 ];

@@ -59,7 +59,7 @@ return [
             . "<page class=\"p\" style=\"font-family:times\" backtop=\"15mm\">"
             . "<page_header style=\"font-size:8pt\">h</page_header>$lines"
             . "<page_footer style=\"text-align:center\"><hr>late footer</page_footer>x</page>",
-        'hash' => 'b138e58b5e43bf44ffd4da9024f8b619e82410ba',
+        'hash' => 'd96efb854735b0b7ecb18c88bf6b58253a5f89fd',
     ],
     'nobreak' => [
         'desc' => 'nobreak tags: content that fits on the page, and content higher than the page',
