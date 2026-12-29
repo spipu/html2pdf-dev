@@ -259,4 +259,31 @@ return [
             . '</table></page>',
         'hash' => '45e85cec8c264862bf8b0a70a6bed8ee41110f14',
     ],
+    'image-addresses' => [
+        'desc' => 'image of a background and of a bullet, with an address without quote, with quotes, with spaces, then with the data of the image',
+        'html' => '<style>td{border:solid 1px #999} div{width:70mm;height:20mm;border:solid 1px #900}</style><page><table>'
+            . implode(
+                '',
+                array_map(
+                    static fn ($title, $url) => "<tr><td style=\"width:40mm\">$title</td><td><div style='background:#EEE $url no-repeat'>text</div></td>"
+                        . "<td style=\"width:50mm\"><ul style='list-style-image:$url'><li>text</li></ul></td></tr>",
+                    [
+                        'no quote',
+                        'quotes',
+                        'spaces and quotes',
+                        'data',
+                        'none',
+                    ],
+                    [
+                        "url($logo)",
+                        "url(\"$logo\")",
+                        "url( \"$logo\" )",
+                        'url(data:image/gif;base64,' . base64_encode(file_get_contents($logo)) . ')',
+                        'none',
+                    ]
+                )
+            )
+            . '</table></page>',
+        'hash' => '91dce94812da2e84b2a1b61b5f4d0eb5932d6eac',
+    ],
 ];
