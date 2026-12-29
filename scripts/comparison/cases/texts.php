@@ -159,4 +159,38 @@ return [
         'html' => '<span style="color:red">red</span> text <span>span</span> end',
         'hash' => '91e7a724b13359d406f8655ffbaaf2b69b288d8e',
     ],
+    'font-weights-and-styles' => [
+        'desc' => 'bold and italic written in several ways, in a normal text, then in a bold, italic, underlined and centered one: the values that are not valid are ignored',
+        'html' => '<style>td{border:solid 1px #999}</style><page><table>'
+            . implode(
+                '',
+                array_map(
+                    static fn ($style) => "<tr><td style=\"width:70mm\">$style</td><td style=\"width:50mm\"><div style=\"$style\">Some text</div></td>"
+                        . "<td style=\"width:50mm;font-weight:bold;font-style:italic;text-decoration:underline;text-transform:capitalize;text-align:center\"><div style=\"$style\">Some text</div></td></tr>",
+                    [
+                        'font-weight:bold',
+                        'font-weight:Bolder',
+                        'font-weight:600',
+                        'font-weight:500',
+                        'font-weight:normal',
+                        'font-weight:inherit',
+                        'font-style:Italic',
+                        'font-style:oblique',
+                        'font-style:normal',
+                        'font-style:abc',
+                        'text-align:end',
+                        'text-align:inherit',
+                        'text-align:start',
+                        'text-decoration:Overline',
+                        'text-decoration:inherit',
+                        'text-decoration:none',
+                        'text-transform:Uppercase',
+                        'text-transform:inherit',
+                        'text-transform:none',
+                    ]
+                )
+            )
+            . '</table></page>',
+        'hash' => 'babf47ad23c90ba706ae94d8c2c80c24cd74508c',
+    ],
 ];
