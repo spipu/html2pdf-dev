@@ -95,6 +95,34 @@ return [
         ) . '</draw></page>',
         'hash' => '47b5d4909783d77663cff417f00940e5afd615c5',
     ],
+    'points' => [
+        'desc' => 'polygon then polyline tags: usual points, units, values without separator, lone last coordinate, only one coordinate, value that is not valid',
+        'html' => '<page><draw style="width:180mm;height:60mm">' . implode(
+            '',
+            array_map(
+                static fn ($index, $points) => '<g transform="translate(' . ($index * 30) . 'mm 0)">' . implode(
+                    '',
+                    array_map(
+                        static fn ($tag, $y) => "<g transform=\"translate(0 {$y}mm)\">"
+                            . '<rect x="0" y="0" w="100" h="100" style="stroke:#999;stroke-width:0.1mm;fill:none"></rect>'
+                            . "<$tag style=\"fill:#FCC;stroke:#C00;stroke-width:0.4mm\" points=\"$points\"></$tag></g>",
+                        ['polygon', 'polyline'],
+                        [0, 30]
+                    )
+                ) . '</g>',
+                range(0, 5),
+                [
+                    '10,10 80,10 80,60 40,90',
+                    '5mm 10%, 20mm 10%, 20mm 20mm',
+                    '10 80.5.5 20 60-5 80 50',
+                    '10 10 80 10 80 60 30',
+                    '50',
+                    '10 10 80 10 a 60',
+                ]
+            )
+        ) . '</draw></page>',
+        'hash' => 'fd3a00676a879df3a278c0e236e5e56448943071',
+    ],
     'styles-and-rotations' => [
         'desc' => 'no fill, then no stroke, in a group that has them, opacity of one shape only, null opacity, rotations around the center of the red squares',
         'html' => '<page><draw style="width:180mm;height:60mm;border:solid 1px #999">'
