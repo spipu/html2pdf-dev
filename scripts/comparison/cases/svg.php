@@ -62,4 +62,58 @@ return [
         'html' => '<page>' . str_repeat('some words '.$draw('display:inline;width:55mm;height:10mm;background:#EEE'),9) . '</page>',
         'hash' => 'f97a581fc45be27f7f17273dfedacd7fc520868d',
     ],
+    'paths' => [
+        'desc' => 'path tags: lines without letter, end of a relative path, curves that continue the previous one, turned arcs, too small arcs',
+        'html' => '<page><draw style="width:180mm;height:120mm">' . implode(
+            '',
+            array_map(
+                static fn ($index, $path) => '<g transform="translate(' . ($index % 6 * 30) . 'mm ' . (intdiv($index, 6) * 30) . 'mm)">'
+                    . '<rect x="0" y="0" w="100" h="100" style="stroke:#999;stroke-width:0.1mm;fill:none"></rect>'
+                    . '<path style="fill:#FCC;stroke:#C00;stroke-width:0.4mm" d="' . $path . '"></path></g>',
+                range(0, 17),
+                [
+                    'M 10 10 l 20 0 m 20 30 l 30 0 l 0 30 z l -30 20',
+                    'm 20 20 l 20 0 l 0 20 z m 30 30 l 20 0 l 0 20 z',
+                    'M 10 10 50 20 80 80',
+                    'm 10 10 40 10 30 60 z',
+                    'M 10 80 Q 50 0 90 80',
+                    'M 10 50 q 10 -40 20 0 t 20 0 T 70 50 t 20 0',
+                    'M 10 50 T 50 20 T 90 80',
+                    'M 10 50 C 10 10 40 10 40 50 S 70 90 90 50',
+                    'M 10 50 c 0 -30 20 -30 25 0 s 20 30 25 0 s 20 -30 25 0',
+                    'M 10 80 S 50 0 90 80',
+                    'M 20 50 A 40 20 0 0 0 80 50',
+                    'M 20 50 A 40 20 45 0 1 80 50',
+                    'M 30 50 A 30 15 45 1 0 60 60',
+                    'M 30 50 a 30 15 -30 1 1 20 10',
+                    'M 20 50 A 10 5 30 0 1 80 60',
+                    'M 20 50 A 0 5 30 0 1 80 60',
+                    'M 20 50 A 30 30 0 1 1 50 80 Z',
+                    'M 10 10 H 80 v 30 h -40 V 80 z',
+                ]
+            )
+        ) . '</draw></page>',
+        'hash' => '47b5d4909783d77663cff417f00940e5afd615c5',
+    ],
+    'styles-and-rotations' => [
+        'desc' => 'no fill, then no stroke, in a group that has them, opacity of one shape only, null opacity, rotations around the center of the red squares',
+        'html' => '<page><draw style="width:180mm;height:60mm;border:solid 1px #999">'
+            . '<g style="fill:#00F;stroke:#C00;stroke-width:1mm"><rect x="5mm" y="5mm" w="20mm" h="15mm" style="fill:none"></rect>'
+            . '<rect x="35mm" y="5mm" w="20mm" h="15mm" style="stroke:none"></rect><line x1="35mm" y1="25mm" x2="55mm" y2="25mm" style="stroke:none"></line></g>'
+            . '<rect x="62mm" y="10mm" w="46mm" h="5mm" style="fill:#000"></rect>'
+            . '<rect x="65mm" y="5mm" w="15mm" h="15mm" style="fill:#F00;fill-opacity:0.5;stroke:#00F;stroke-width:1mm"></rect>'
+            . '<rect x="90mm" y="5mm" w="15mm" h="15mm" style="fill:#0A0"></rect>'
+            . '<rect x="115mm" y="5mm" w="20mm" h="15mm" style="fill:#00F;fill-opacity:0;stroke:#C00"></rect>'
+            . implode(
+                '',
+                array_map(
+                    static fn ($x, $angle) => "<rect x=\"{$x}mm\" y=\"35mm\" w=\"15mm\" h=\"15mm\" style=\"stroke:#C00;fill:none\"></rect>"
+                        . "<rect x=\"{$x}mm\" y=\"35mm\" w=\"15mm\" h=\"15mm\" style=\"stroke:#00F;fill:none\" transform=\"rotate($angle " . ($x + 7.5) . 'mm 42.5mm)"></rect>',
+                    [10, 45, 80, 115],
+                    [0, 20, 45, -70]
+                )
+            )
+            . '</draw></page>',
+        'hash' => '5cfaa48fd524661795d7efb161fa10b50f06528e',
+    ],
 ];
