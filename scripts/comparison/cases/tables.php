@@ -165,6 +165,24 @@ return [
         ) . '</page>',
         'hash' => '6812283108b3ee512bcb71c3143bdae3cfaa6284',
     ],
+    'rows-with-only-rowspans' => [
+        'desc' => 'rows with only cells on several rows, and too large rowspans: each text is in its cell, and the last text is under the table',
+        'html' => '<page>' . implode(
+            '',
+            array_map(
+                static fn ($rows) => "<table border=\"1\">$rows</table>after<br><br>",
+                [
+                    '<tr><td rowspan="2">rowspan 2</td></tr><tr><td>row 2</td></tr>',
+                    '<tr><td rowspan="2">rowspan 2 of 1</td></tr>',
+                    '<tr><td rowspan="2">rowspan 2</td><td rowspan="2">rowspan 2</td></tr><tr></tr>',
+                    '<tr><td>row 1</td><td>row 1</td></tr><tr><td rowspan="5">rowspan 5 of 1</td><td rowspan="5">two<br>lines</td></tr>',
+                    '<tr><td rowspan="2">rowspan 2</td></tr><tr><td rowspan="2">rowspan 2</td></tr><tr><td>row 3</td></tr>',
+                    '<thead><tr><th rowspan="2">head</th></tr><tr></tr></thead><tr><td>row</td></tr>',
+                ]
+            )
+        ) . '</page>',
+        'hash' => 'ae729ea2038418e9bb2f47f570c799306d55ed44',
+    ],
     'many-rows-100' => [
         'desc' => 'table with 100 rows of 4 cells, to follow the generation time',
         'html' => '<page><table border="1">' . $invoiceRows(100) . '</table></page>',
