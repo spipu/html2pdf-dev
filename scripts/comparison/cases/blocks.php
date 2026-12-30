@@ -327,4 +327,31 @@ return [
             . '</page>',
         'hash' => 'e9ab48024c95c1dd765a7e4ce05a121c9ac01fd0',
     ],
+    'background-position-keywords' => [
+        'desc' => 'the image is at the place written in each block: a keyword alone is centered in the other direction, and the keywords can be in any order',
+        'html' => '<style>td{border:solid 1px #999;width:58mm}</style><page><table><tr>'
+            . implode(
+                '</tr><tr>',
+                array_map(
+                    static fn ($positions) => implode(
+                        '',
+                        array_map(
+                            static fn ($position) => '<td><div style="width:56mm;height:18mm;background:url(' . $logo . ') no-repeat;background-size:12mm;'
+                                . "background-position:$position\">$position</div></td>",
+                            $positions
+                        )
+                    ),
+                    [
+                        ['top left', 'top', 'top right'],
+                        ['left', 'center', 'right'],
+                        ['bottom left', 'bottom', 'bottom right'],
+                        ['left top', 'top center', 'right top'],
+                        ['center left', '20mm 5mm', 'center right'],
+                        ['5mm bottom', 'center bottom', '80% bottom'],
+                    ]
+                )
+            )
+            . '</tr></table></page>',
+        'hash' => '9a877fceabf97a72ba984da2b40a63d40eb5e952',
+    ],
 ];
