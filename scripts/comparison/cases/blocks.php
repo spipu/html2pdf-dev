@@ -354,4 +354,22 @@ return [
             . '</tr></table></page>',
         'hash' => '9a877fceabf97a72ba984da2b40a63d40eb5e952',
     ],
+    'upper-case-keywords' => [
+        'desc' => 'the keywords in upper case give the same result as in lower case: each line is drawn twice',
+        'html' => '<style>div{width:60mm}</style><page>' . implode(
+            '',
+            array_map(
+                static fn ($style) => "<div style=\"$style\">text</div><div style=\"" . strtoupper($style) . '">text</div><br>',
+                [
+                    'border: 1mm dashed red',
+                    'border: 1mm double blue',
+                    'border: solid 1mm green; border-left: none',
+                    'border: solid 1px gray; margin: auto; font-size: x-large',
+                    'border: solid 1px gray; position: relative; left: 20mm',
+                    'border: solid 1px gray; height: 15mm; vertical-align: bottom',
+                ]
+            )
+        ) . '</page>',
+        'hash' => '475f091eb81124da950e7d29a982d7161220a867',
+    ],
 ];
