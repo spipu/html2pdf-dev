@@ -13,13 +13,27 @@ $code = (string) file_get_contents($source);
 // the seed is set before the creation of the Html2Pdf object, which already calls rand()
 $code = (string) preg_replace('/^<\?php/', '<?php mt_srand(' . (int) $randomSeed . ');', $code, 1, $seedCount);
 
-$code = (string) preg_replace(
-    '/(\$html2pdf\s*=\s*new Html2Pdf\([^;]*\);)/',
-    '$1 $html2pdf->setGenerationDateTime(new DateTimeImmutable(\'' . $generationDateTime . '\'));',
+$date = "new DateTimeImmutable('$generationDateTime')";
+$code = str_replace(
+    ['(new Config())', '->create()'],
+    [
+        "(new Config())->setGenerationDateTime($date)",
+        "->create((new \\Spipu\\Html2Pdf\\Model\\Config())->setGenerationDateTime($date))",
+    ],
     $code,
-    -1,
     $dateCount
 );
+
+// example of a version before Html2PdfFactory
+if ($dateCount === 0) {
+    $code = (string) preg_replace(
+        '/(\$html2pdf\s*=\s*new Html2Pdf\([^;]*\);)/',
+        "$1 \$html2pdf->setGenerationDateTime($date);",
+        $code,
+        -1,
+        $dateCount
+    );
+}
 
 if (($seedCount !== 1) || ($dateCount !== 1)) {
     fwrite(STDERR, "ERROR - cannot prepare $source (seed: $seedCount, date: $dateCount)\n");

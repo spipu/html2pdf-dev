@@ -6,8 +6,6 @@ declare(strict_types=1);
 // The same seed gives the same documents: two versions of the library can be compared.
 // Usage: php scripts/tools/check-random-documents.php [<library folder>] [<number of documents>] [<seed>]
 
-use Spipu\Html2Pdf\Html2Pdf;
-
 const TAGS = ['a href="#a"', 'b', 'big', 'i', 'small', 'span', 'sub', 'u'];
 const ALIGNS = ['left', 'right', 'center', 'justify'];
 const MAX_X = 205.;   // right margin of the page, in mm
@@ -21,6 +19,7 @@ $nbDocuments = (int) ($argv[2] ?? 500);
 mt_srand((int) ($argv[3] ?? 7));
 
 require $library . '/vendor/autoload.php';
+require dirname(__DIR__) . '/lib/create-document.php';
 
 class RandomDocument
 {
@@ -121,7 +120,7 @@ class RandomDocument
 /**
  * Texts of the document, with the position of their start and of their end, in mm
  */
-function getTexts(Html2Pdf $html2pdf): array
+function getTexts(object $html2pdf): array
 {
     $pdf = $html2pdf->getTcpdf();
     $fonts = [];
@@ -165,7 +164,7 @@ for ($index = 0; $index < $nbDocuments; $index++) {
     $html = $document->getHtml();
     $description = str_replace($library, '', $html);
 
-    $html2pdf = new Html2Pdf('P', 'A4');
+    $html2pdf = createDocument();
     $html2pdf->getTcpdf()->setCompression(false);
     try {
         $html2pdf->writeHTML('<page>' . $html . '</page>');

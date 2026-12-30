@@ -17,7 +17,7 @@ return [
         'html' => "<page backimg=\"$logo\" backimgx=\"left\" backimgy=\"top\">a</page><page backimg=\"$logo\">b</page>"
             . "<page backimg=\"$logo\" backimgx=\"10mm\" backimgy=\"20%\" backimgw=\"30mm\" backcolor=\"red\">c</page>"
             . "<page backimg=\"/none.gif\" backtop=\"30mm\">d</page>",
-        'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
+        'settings' => ['setImageRequired' => false],
         'hash' => '29020de5abf8dad6b8c584a72fb933e66f327c99',
     ],
     'background-missing' => [
@@ -93,7 +93,7 @@ return [
         'desc' => 'header and footer with the default font given by setDefaultFont()',
         'html' => '<page backtop="15mm" backbottom="15mm"><page_header>header</page_header><page_footer>footer</page_footer>'
             . '<p>content</p></page>',
-        'before' => static fn ($pdf) => $pdf->setDefaultFont('courier'),
+        'settings' => ['setDefaultFont' => 'courier'],
         'hash' => '45fee9f13e74dce4b47dc57b923f12b797682b3d',
     ],
     'watermark-default' => [

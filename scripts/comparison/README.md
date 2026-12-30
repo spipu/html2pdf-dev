@@ -47,7 +47,7 @@ and because the content of a PDF depends on the environment (PHP, zlib, GD): bot
 ./scripts/compare.sh HEAD~1    # the last commit too
 ```
 
-The git version must have the `setGenerationDateTime` and `getTcpdf` methods of `Html2Pdf` (not the case of v5.4.0).
+The git version must have `Html2PdfFactory`, or the `setGenerationDateTime` and `getTcpdf` methods of `Html2Pdf` (not the case of v5.4.0).
 Both versions use the current `html2pdf/vendor/` folder: the comparison is only about the code of Html2Pdf.
 
 The exit code is 0 if all the cases are identical, else 1.
@@ -88,6 +88,7 @@ The cases are in `cases/`, one file per theme. Each case is an array, with one k
 
 * `desc`: what the case tests. If the result is wrong because of a bug that is not fixed yet, add `(known bug: ...)`
 * `html`: the HTML content, cut on several lines if it is long
+* `settings` (optional): settings of the document, the value of each method of `Model\Config`
 * `before` and `after` (optional): functions that call methods of Html2Pdf, before or after `writeHTML`
 * `hash`: the signature of the right result. Leave it empty, look at the PDF, then launch `scripts/update-signatures.sh`
 * `time` (optional): the average generation time, in seconds, with PHP 8.5. With this version only, after `build.php`,
@@ -101,7 +102,7 @@ The cases are in `cases/`, one file per theme. Each case is an array, with one k
 'missing-image' => [
     'desc' => 'image that does not exist, without the test of the images',
     'html' => '<img src="/missing.gif">',
-    'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
+    'settings' => ['setImageRequired' => false],
     'hash' => '',
 ],
 ```

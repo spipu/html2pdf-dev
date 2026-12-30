@@ -2,6 +2,8 @@
 
 // Functions shared by build.php and timing.php
 
+require_once dirname(__DIR__).'/lib/create-document.php';
+
 /**
  * @return array[] all the comparison cases, by name: <theme>-<case>
  */
@@ -27,8 +29,7 @@ function buildCase(array $case): array
     mt_srand(42);
 
     try {
-        $html2pdf = new Spipu\Html2Pdf\Html2Pdf('P', 'A4');
-        $html2pdf->setGenerationDateTime(new DateTimeImmutable('2027-07-14 12:45:30'));
+        $html2pdf = createDocument($case['settings'] ?? [], new DateTimeImmutable('2027-07-14 12:45:30'));
         $html2pdf->getTcpdf()->setCompression(false);
         if (isset($case['before'])) {
             $case['before']($html2pdf);

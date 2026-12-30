@@ -142,19 +142,19 @@ return [
     'missing-gray-area' => [
         'desc' => 'images that do not exist, without the test of the images: a colored area is drawn',
         'html' => $missingImages,
-        'before' => static fn ($pdf) => $pdf->setTestIsImage(false),
+        'settings' => ['setImageRequired' => false],
         'hash' => 'd7d541c64a43a8a13a3f96b9ab125eb0643bd1bc',
     ],
     'missing-with-fallback' => [
         'desc' => 'images that do not exist, replaced by the fallback image',
         'html' => $missingImages,
-        'before' => static fn ($pdf) => $pdf->setTestIsImage(false)->setFallbackImage($logo),
+        'settings' => ['setImageRequired' => false, 'setFallbackImage' => $logo],
         'hash' => '43459e71e1d8965ab41cded0393fbe60119b8842',
     ],
     'missing-fallback' => [
         'desc' => 'images that do not exist, with a fallback image that does not exist: an exception is thrown',
         'html' => $missingImages,
-        'before' => static fn ($pdf) => $pdf->setTestIsImage(false)->setFallbackImage('/missing.gif'),
+        'settings' => ['setImageRequired' => false, 'setFallbackImage' => '/missing.gif'],
         'hash' => '64138c50d82e1bdc7e1c31e387fdc927e1125400',
     ],
     'text-around-wide-floats' => [

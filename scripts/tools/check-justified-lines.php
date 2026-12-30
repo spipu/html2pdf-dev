@@ -6,8 +6,6 @@ declare(strict_types=1);
 // The same seed gives the same texts: two versions of the library can be compared.
 // Usage: php scripts/tools/check-justified-lines.php [<library folder>] [<number of texts>] [<seed>]
 
-use Spipu\Html2Pdf\Html2Pdf;
-
 const TAGS = ['a href="#a"', 'b', 'i', 'u', 'span', 'del', 'small', 'big', 'code', 'sub', 'label', 'font'];
 const TOLERANCE = 0.1; // in mm
 const MARGIN = 5.;     // left margin of the page, in mm
@@ -20,6 +18,7 @@ $nbTexts = (int) ($argv[2] ?? 1000);
 mt_srand((int) ($argv[3] ?? 7));
 
 require $library . '/vendor/autoload.php';
+require dirname(__DIR__) . '/lib/create-document.php';
 
 function getRandomText(string $image): string
 {
@@ -66,7 +65,7 @@ function getRandomText(string $image): string
 /**
  * Texts and images of the document, in the order of their drawing: position of their start and of their end, in mm
  */
-function getElements(Html2Pdf $html2pdf): array
+function getElements(object $html2pdf): array
 {
     $pdf = $html2pdf->getTcpdf();
     $fonts = [];
@@ -157,7 +156,7 @@ for ($index = 0; $index < $nbTexts; $index++) {
     $html = getRandomText($image);
     $width = mt_rand(40, 120);
 
-    $html2pdf = new Html2Pdf('P', 'A4');
+    $html2pdf = createDocument();
     $html2pdf->getTcpdf()->setCompression(false);
     $html2pdf->writeHTML('<page><div style="text-align:justify;width:' . $width . 'mm">' . $html . '</div></page>');
 
