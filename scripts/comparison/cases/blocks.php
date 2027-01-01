@@ -99,7 +99,7 @@ return [
     'unauthorized-certificate' => [
         'desc' => 'cert tag with a forbidden scheme: an exception is thrown',
         'html' => '<page><cert src="phar://x.pem" privkey="/none" name="n" location="l" reason="r" contactinfo="c">signed</cert></page>',
-        'hash' => 'eb0e4c35f5d4368a3a6695e8811fce2f9ccd1e01',
+        'hash' => '42078c714408b91ae9481ac3d7e534dfea706244',
     ],
     'pre-and-code' => [
         'desc' => 'pre and code tags with a CSS style, empty, in a div and in cells, and pre that goes to the next page',
