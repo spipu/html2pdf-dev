@@ -372,4 +372,111 @@ return [
         ) . '</page>',
         'hash' => '475f091eb81124da950e7d29a982d7161220a867',
     ],
+    'borders-by-side' => [
+        'desc' => 'color, style, width and radius of each side of a border',
+        'html' => '<page>' . implode(
+            '<br>',
+            array_map(
+                static fn ($name, $style) => "<div style=\"width:60mm;height:20mm;border:solid 1mm #000;$style\">$name</div>",
+                ['colors', 'styles', 'widths', 'corners'],
+                [
+                    'border-top-color:#F00;border-right-color:#0F0;border-bottom-color:#00F;border-left-color:#FF0',
+                    'border-top-style:dashed;border-right-style:dotted;border-bottom-style:double;border-left-style:none',
+                    'border-top-width:0.5mm;border-right-width:2mm;border-bottom-width:3mm;border-left-width:4mm',
+                    'border-top-left-radius:2mm;border-top-right-radius:4mm 2mm;border-bottom-right-radius:6mm;border-bottom-left-radius:8mm 3mm',
+                ]
+            )
+        ) . '</page>',
+        'hash' => '8e020290c53ab0e9ab911b3fef64a78e313fa20b',
+    ],
+    'shorthand-after-longhand' => [
+        'desc' => 'the last property written is used: a side then all the sides, and the color and the border of a hr in both orders',
+        'html' => '<page>' . implode(
+            '<br>',
+            array_map(
+                static fn ($style) => "<div style=\"width:60mm;height:15mm;$style\">text</div>",
+                [
+                    'border-top:solid 3mm #F00;border:dashed 1mm #00F',
+                    'border:dashed 1mm #00F;border-top:solid 3mm #F00',
+                    "$border;margin-left:20mm;margin:5mm",
+                    "$border;padding-left:20mm;padding:2mm",
+                    "$border;background-color:#F00;background:#0F0",
+                    'border:solid 1mm #000;border-top-left-radius:8mm;border-radius:2mm',
+                ]
+            )
+        ) . '<hr style="border:solid 1mm #00F;color:#F00"><hr style="color:#F00;border:solid 1mm #00F"></page>',
+        'hash' => 'eb6da4778a786c1181d9ed8d34ad8d9f1c50bd2c',
+    ],
+    'sides-in-percent' => [
+        'desc' => 'absolute blocks placed in percent and in other units, in a block with a padding and a border, with margins on the right and on the bottom',
+        'html' => '<page><div style="position:relative;width:100mm;height:50mm;padding:10mm;border:solid 5mm #CCC">'
+            . '<div style="position:absolute;top:50%;left:50%;width:10mm;height:10mm;background:#F00"></div>'
+            . '<div style="position:absolute;bottom:25%;right:25%;width:10mm;height:10mm;background:#00F"></div>'
+            . '<div style="position:absolute;right:5mm;bottom:5mm;margin-right:10mm;margin-bottom:10mm;width:20mm;height:10mm;' . $border . '">m</div>'
+            . '<div style="position:absolute;left:10%;right:20px;top:5%;bottom:70pt;' . $border . '">units</div></div></page>',
+        'hash' => '930d5c174c28580b4e1b11065f0ffc3f1f36f3f4',
+    ],
+    'stretched-blocks' => [
+        'desc' => 'each kind of absolute block stretched between its opposite sides',
+        'html' => '<page><div style="position:relative;width:150mm;height:100mm;' . $border . '">' . implode(
+            '',
+            array_map(
+                static fn ($tag, $top) => "<$tag style=\"position:absolute;left:10mm;right:20mm;top:{$top}mm;bottom:" . (80 - $top) . "mm;$border\">$tag</$tag>",
+                ['div', 'blockquote', 'fieldset', 'pre'],
+                [5, 30, 55, 75]
+            )
+        ) . '</div></page>',
+        'hash' => 'd8ab273dd11767be9991901d701c3afc94584a3d',
+    ],
+    'sizes-in-percent' => [
+        'desc' => 'maximum sizes, height and margins in percent, null and negative paddings and indents',
+        'html' => '<page><div style="width:150mm;height:120mm;' . $border . '">' . implode(
+            '',
+            array_map(
+                static fn ($style) => "<div style=\"$border;$style\">$style</div>",
+                [
+                    'width:50%;height:10%',
+                    'width:50%;margin-top:5%',
+                    'width:50%;margin-left:10%;margin-bottom:5%',
+                    'width:60mm;padding:5%',
+                    'width:60mm;padding-left:-2mm',
+                    'width:60mm;text-indent:10%',
+                    'width:60mm;text-indent:-2mm',
+                ]
+            )
+        ) . '<img src="' . $logo . '" style="max-width:20%"><img src="' . $logo . '" style="max-height:5%"></div></page>',
+        'hash' => '9a849be68c2fc0d2b8db68a1260f77e9451a382c',
+    ],
+    'wrong-borders' => [
+        'desc' => 'borders without width, without style, with a null width, with a wrong color, and with too many values',
+        'html' => '<page>' . implode(
+            '<br>',
+            array_map(
+                static fn ($style) => "<div style=\"width:80mm;border:solid 1mm #00F;$style\">$style</div>",
+                [
+                    'border:solid',
+                    'border:hidden',
+                    'border:solid 0 #F00',
+                    'border:solid 1mm wrong',
+                    'border-width:1mm 2mm 3mm 4mm 5mm',
+                    'border-left:hidden',
+                    'border-radius:1mm 2mm 3mm 4mm 5mm',
+                    'border-radius:1mm / 2mm / 3mm',
+                    'border-top-left-radius:1mm 2mm 3mm',
+                ]
+            )
+        ) . '</page>',
+        'hash' => '7bf62bec01da39dbfc03f8bb14ac8a8599dfdeef',
+    ],
+    'displays' => [
+        'desc' => 'inline, block and none displays, and an unknown one',
+        'html' => '<page>' . implode(
+            '',
+            array_map(
+                static fn ($display) => "before<div style=\"width:30mm;$border;display:$display\">$display</div>after<br>",
+                ['inline', 'block', 'none', 'unknown']
+            )
+        ) . '</page>',
+        'hash' => '0f803eca5f950159af7e8f28bb7b50a46687d2fa',
+    ],
 ];

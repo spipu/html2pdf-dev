@@ -144,4 +144,17 @@ return [
             . '</draw></page>',
         'hash' => '5cfaa48fd524661795d7efb161fa10b50f06528e',
     ],
+    'wrong-values' => [
+        'desc' => 'colors and opacities that are not valid, and none in upper case: the values of the group are kept',
+        'html' => '<page><draw style="width:180mm;height:30mm;border:solid 1px #999">'
+            . '<g style="fill:#00F;stroke:#C00;stroke-width:1mm;fill-opacity:0.5">' . implode(
+                '',
+                array_map(
+                    static fn ($index, $style) => '<rect x="' . (5 + 30 * $index) . "mm\" y=\"5mm\" w=\"20mm\" h=\"15mm\" style=\"$style\"></rect>",
+                    range(0, 4),
+                    ['fill:NONE', 'fill:wrong', 'stroke:wrong', 'fill-opacity:wrong', 'stroke-width:3mm']
+                )
+            ) . '</g></draw></page>',
+        'hash' => '92b3ad36a5c43104991bd4dbb0c0ed798ebe35b3',
+    ],
 ];

@@ -71,4 +71,24 @@ return [
             . '<select name="d" multiple size="2"><option value="1">x</option></select></form></page>',
         'hash' => 'ed0c5adcddf309a04b7ce7a5781e9e922601566e',
     ],
+    'styles-of-the-fields' => [
+        'desc' => 'color, size and alignment of the text, and borders of the fields: a thin one does not disappear',
+        'html' => '<page><form action="">' . implode(
+            '<br>',
+            array_map(
+                static fn ($index, $style) => "<input type=\"text\" name=\"f$index\" value=\"$style\" style=\"width:120mm;$style\">",
+                range(0, 6),
+                [
+                    'color:#F00',
+                    'font-size:16pt',
+                    'text-align:right',
+                    'border:solid 0.1mm #00F',
+                    'border:dashed 1mm #0A0',
+                    'border-width:0',
+                    'background:#FF0;border:dotted 1mm #F00',
+                ]
+            )
+        ) . '<br><textarea name="t" rows="2" cols="30" style="color:#00F;border:solid 0.1mm #F00">text</textarea></form></page>',
+        'hash' => '09d24089693c8f3a3eb382fae66d5f76324f2fb8',
+    ],
 ];

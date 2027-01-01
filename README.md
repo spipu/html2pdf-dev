@@ -10,7 +10,15 @@ it is built again when its provisioning changes or when it is more than one week
 ## Requirements
 
 * LXD and [lxd-tools](https://github.com/spipu/lxd-tools) (`lxd-deploy`, `lxd-remove`, `lxd-start`)
-* SSH access to `github.com` (the library is cloned into `html2pdf/` on the first run)
+* SSH access to `github.com`
+
+## Installation
+
+```bash
+./scripts/init.sh
+```
+
+It clones the library into `html2pdf/` and its fonts into `html2pdf-fonts/` if they are missing, checks that the LXD tools are installed, then proposes to launch all the tests.
 
 ## Usage
 
@@ -64,7 +72,8 @@ see [scripts/tools/README.md](scripts/tools/README.md).
   comparison/         PDF of the last comparison
   test-*.log          log of the last run of each script
 html2pdf/             clone of spipu/html2pdf (ignored by git)
-scripts/              commands launched on the host (test, compare, update the signatures, prepare the container)
+html2pdf-fonts/       clone of spipu/html2pdf-fonts (ignored by git)
+scripts/              commands launched on the host (init, test, compare, update the signatures, prepare the container)
   comparison/         comparison cases and their scripts
   container/          scripts launched in the container: install, test, compare
   lib/                PHP code shared by the container, the host and the tools

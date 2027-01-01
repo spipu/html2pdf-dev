@@ -1,7 +1,8 @@
 /.idea
-/html2pdf
 /.results
 /.claude
 /.report
 /.tmp.claude
 __pycache__
+/html2pdf
+/html2pdf-fonts

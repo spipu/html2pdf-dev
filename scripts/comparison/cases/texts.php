@@ -205,4 +205,29 @@ return [
             . '<p><span class="d">red: the class has priority over the tag</span></p></page>',
         'hash' => 'b860933e9be0e1f3f3f77a4e6e630e0c1090e507',
     ],
+    'font-family-and-line-height' => [
+        'desc' => 'names of fonts between quotes, in a list and inherited, and line heights without unit, in percent, and with a unit that is not handled',
+        'html' => '<page style="font-family:times">' . implode(
+            '',
+            array_map(
+                static fn ($style) => "<p style=\"width:80mm;$style\">$style<br>second line</p>",
+                [
+                    "font-family:'courier'",
+                    'font-family:courier, times',
+                    'font-family:inherit',
+                    'font-family:',
+                    'line-height:2',
+                    'line-height:150%',
+                    'line-height:8mm',
+                    'line-height:2em',
+                ]
+            )
+        ) . '</page>',
+        'hash' => '234194ee5ad8f2cd1481e767153d3b5e52c2301e',
+    ],
+    'selectors-in-upper-case' => [
+        'desc' => 'an id in upper case, and the first number of a list given by a CSS rule',
+        'html' => '<style>#Total{color:red} .list{start:5}</style><page><p id="TOTAL">red</p><ol class="list"><li>5</li><li>6</li></ol></page>',
+        'hash' => '69393884be0a624c5594ae4d812ae05f8333257d',
+    ],
 ];

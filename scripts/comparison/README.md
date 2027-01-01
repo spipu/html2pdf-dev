@@ -64,7 +64,7 @@ ERROR - 2 different cases / 114
 The name is `<theme>-<case>`. In `.results/comparison/` (ignored by git, deleted at each comparison):
 
 * `old/` and `new/`: the PDF of each version, not compressed, so `diff -a` can be used on them
-* a `.txt` file instead of the PDF when the case raises an error, with its message
+* a `.txt` file instead of the PDF when the case raises an error, with its message. A PHP warning is an error too
 * `old.sha1` and `new.sha1`: the signatures, without the random ids of the PDF
 * `library/`: the code of the old version
 

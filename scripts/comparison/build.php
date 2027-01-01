@@ -10,8 +10,19 @@
 // same timezone as the container, for the dates of the PDF
 date_default_timezone_set('Europe/Paris');
 
-// TCPDF displays a deprecation in its constructor, and some cases are wrong HTML on purpose
-error_reporting(0);
+// TCPDF displays a deprecation in its constructor
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
+// a PHP warning is an error of the library: the case gives its message instead of a PDF
+set_error_handler(
+    static function (int $level, string $message, string $file, int $line): bool {
+        if ((error_reporting() & $level) === 0) {
+            return false;
+        }
+
+        throw new ErrorException($message, 0, $level, $file, $line);
+    }
+);
 
 require $library.'/vendor/autoload.php';
 require __DIR__.'/functions.php';
